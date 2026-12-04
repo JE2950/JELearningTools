@@ -226,7 +226,7 @@
         "Bass"
       ],
       "status": "",
-      "hidden": true,
+      "hidden": false,
       "repo": "RevisionPage",
       "added": "2026-12-04"
     },

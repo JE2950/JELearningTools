@@ -1,6 +1,7 @@
 // Adds any public repo with a live GitHub Pages site that is not yet in links.json.
 // Run by .github/workflows/catalogue.yml every hour. Also refreshes the fallback copy inside index.html.
-// New entries go on the "New arrivals" shelf, visible straight away. Repos in settings.ignore are skipped.
+// New entries go on the "New arrivals" shelf. They stay hidden from pupils unless settings.autoPublish is true.
+// Repos in settings.ignore are skipped.
 
 import fs from "node:fs";
 
@@ -70,7 +71,7 @@ for (const r of fresh) {
   while (data.items.some(x => x.id === id)) id += "-2";
   data.items.push({
     id, title, name: "", desc, url, subject: "new", type: guessType(`${title} ${desc}`),
-    years: "", tags: [], status: "", hidden: false, repo: r.name, added: today
+    years: "", tags: [], status: "", hidden: !data.settings.autoPublish, repo: r.name, added: today
   });
   console.log(`+ ${r.name} -> ${title}`);
 }

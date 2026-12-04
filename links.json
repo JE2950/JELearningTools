@@ -4,6 +4,7 @@
     "owner": "JE2950",
     "repo": "JELearningTools",
     "branch": "main",
+    "autoPublish": false,
     "subjects": [
       {
         "id": "latin",
@@ -168,7 +169,7 @@
         "translation"
       ],
       "status": "",
-      "hidden": false,
+      "hidden": true,
       "repo": "TranslationTutor.v1",
       "added": "2026-12-04"
     },
@@ -187,7 +188,7 @@
         "3D"
       ],
       "status": "In progress",
-      "hidden": false,
+      "hidden": true,
       "repo": "TheLibrary",
       "added": "2026-12-04"
     },
@@ -206,7 +207,7 @@
         "vocabulary"
       ],
       "status": "",
-      "hidden": false,
+      "hidden": true,
       "repo": "nounsanimation",
       "added": "2026-12-04"
     },
@@ -226,7 +227,7 @@
         "Bass"
       ],
       "status": "",
-      "hidden": false,
+      "hidden": true,
       "repo": "RevisionPage",
       "added": "2026-12-04"
     },
@@ -397,7 +398,7 @@
         "wordplay"
       ],
       "status": "",
-      "hidden": false,
+      "hidden": true,
       "repo": "Cryptics",
       "added": "2026-12-04"
     },
@@ -415,7 +416,7 @@
         "verbal reasoning"
       ],
       "status": "",
-      "hidden": false,
+      "hidden": true,
       "repo": "TheLexiconIsle",
       "added": "2026-12-04"
     },
@@ -435,7 +436,7 @@
         "dictionary"
       ],
       "status": "",
-      "hidden": false,
+      "hidden": true,
       "repo": "CreativeWriting",
       "added": "2026-12-04"
     },
@@ -455,7 +456,7 @@
         "adjectives"
       ],
       "status": "",
-      "hidden": false,
+      "hidden": true,
       "repo": "POS",
       "added": "2026-12-04"
     },
@@ -475,7 +476,7 @@
         "quiz"
       ],
       "status": "",
-      "hidden": false,
+      "hidden": true,
       "repo": "PlayLudus",
       "added": "2026-12-04"
     },
@@ -492,7 +493,7 @@
         "videos"
       ],
       "status": "",
-      "hidden": false,
+      "hidden": true,
       "repo": "explainers",
       "added": "2026-12-04"
     }

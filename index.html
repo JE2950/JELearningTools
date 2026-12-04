@@ -154,41 +154,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .linkbtn{background:none;border:0;padding:0;font-size:12px;color:var(--text-2);cursor:pointer}
 .linkbtn:hover{color:var(--text);text-decoration:underline}
 
-/* Librarian */
-.dock{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);z-index:40;background:var(--bar);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);
-  border:1px solid var(--hair);border-radius:20px;padding:8px;display:flex;gap:4px;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.18);transition:transform .45s var(--ease);max-width:calc(100% - 24px);overflow-x:auto}
-body.admin .dock{transform:translate(-50%,0)}
-.dock button,.dock label{border:0;background:transparent;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
-.dock button:hover,.dock label:hover{background:var(--surface-2)}
-.dock .save{background:var(--accent);color:#fff}
-.dock .save:hover{background:var(--accent);filter:brightness(1.08)}
-.dock .sep{width:1px;height:22px;background:var(--hair-2);margin:0 4px;flex:0 0 auto}
-.count{background:#fff;color:var(--accent);border-radius:999px;font-size:11px;font-weight:700;padding:1px 6px}
-.tools{position:absolute;top:12px;right:12px;z-index:3;display:none;gap:6px}
-body.admin .tools{display:flex}
-.tools button{border:0;border-radius:999px;background:rgba(29,29,31,.72);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;cursor:pointer;backdrop-filter:blur(10px)}
-body.admin .badge.status{top:auto;bottom:14px}
-
-dialog{border:0;border-radius:22px;padding:0;max-width:600px;width:calc(100% - 28px);background:var(--surface);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(0,0,0,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-dialog form{padding:28px}
-dialog h2{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}
-dialog p{margin:0 0 16px;color:var(--text-2);font-size:15px}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.f label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--text-2)}
-.f .full{grid-column:1/-1}
-.f input,.f textarea,.f select{font-size:15px;font-weight:400;color:var(--text);background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:10px 12px;outline:none}
-.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--accent);background:var(--surface)}
-.f textarea{min-height:76px;resize:vertical}
-.f .check{flex-direction:row;align-items:center;gap:10px;font-weight:500;color:var(--text)}
-.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
-.actions .left{margin-right:auto}
-.msg{font-size:14px;color:var(--text-2);margin:14px 0 0;min-height:1em}
-.log{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);border-radius:12px;padding:14px;max-height:260px;overflow:auto;white-space:pre-wrap}
-.toast{position:fixed;left:50%;top:66px;transform:translate(-50%,-20px);opacity:0;z-index:50;background:var(--bar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1px solid var(--hair);color:var(--text);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,.12);transition:all .35s var(--ease);pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
 .reveal{animation:rise .6s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:720px){
@@ -202,7 +167,6 @@ dialog p{margin:0 0 16px;color:var(--text-2);font-size:15px}
   .info{padding:14px 14px 16px}
   .card h3{font-size:17px}
   .desc,.tags{display:none}
-  .f{grid-template-columns:1fr}
 }
 @media (max-width:340px){ .grid{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
@@ -258,84 +222,9 @@ dialog p{margin:0 0 16px;color:var(--text-2);font-size:15px}
 <footer>
   <div class="wrap">
     <span id="updated"></span>
-    <span><button class="linkbtn" id="copyLink" type="button">Copy link to this view</button> &nbsp;·&nbsp; <button class="linkbtn" id="librarianLink" type="button">Librarian</button></span>
+    <span><button class="linkbtn" id="copyLink" type="button">Copy link to this view</button></span>
   </div>
 </footer>
-
-<div class="dock" id="dock" aria-label="Librarian">
-  <button id="aAdd" type="button">＋ Add</button>
-  <button id="aSync" type="button">Check GitHub</button>
-  <label><input type="checkbox" id="aShowHidden"> Show hidden</label>
-  <button id="aSettings" type="button">Settings</button>
-  <button id="aDownload" type="button">Download</button>
-  <span class="sep"></span>
-  <button class="save" id="aSave" type="button">Save <span class="count" id="dirty" hidden></span></button>
-  <button id="aOut" type="button">Sign out</button>
-</div>
-
-<dialog id="dlgSignIn">
-  <form method="dialog" id="signInForm">
-    <h2>Librarian</h2>
-    <p>Paste a GitHub fine-grained token with Contents read and write access to this repository. It stays in this browser only.</p>
-    <div class="f">
-      <label class="full">Repository <input id="siRepo" required></label>
-      <label class="full">Token <input id="siToken" type="password" autocomplete="off" required></label>
-    </div>
-    <p class="msg" id="siMsg"></p>
-    <div class="actions">
-      <button class="pill secondary" value="cancel" formnovalidate>Cancel</button>
-      <button class="pill" id="siGo" value="ok">Sign in</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog id="dlgEdit">
-  <form method="dialog" id="editForm">
-    <h2 id="edHead">Edit</h2>
-    <div class="f">
-      <label>Title <input id="edTitle" required></label>
-      <label>Subtitle <input id="edName"></label>
-      <label class="full">Description <textarea id="edDesc"></textarea></label>
-      <label class="full">Link <input id="edUrl" placeholder="https://je2950.github.io/…" required></label>
-      <label class="full">Or upload a single HTML file <input id="edFile" type="file" accept=".html,.htm,text/html"></label>
-      <label>Subject <select id="edSubject"></select></label>
-      <label>Type <select id="edType"></select></label>
-      <label>Year groups <input id="edYears" placeholder="Years 4–6"></label>
-      <label>Status <input id="edStatus" placeholder="In progress"></label>
-      <label class="full">Tags <input id="edTags" placeholder="CE Level 1, vocabulary"></label>
-      <label>Picture <input id="edImage" placeholder="optional: img/tools/…jpg"></label>
-      <label>GitHub repo <input id="edRepo"></label>
-      <label>Date added <input id="edAdded" type="date"></label>
-      <label class="check"><input type="checkbox" id="edHidden"> Hidden from pupils</label>
-    </div>
-    <p class="msg" id="edMsg"></p>
-    <div class="actions">
-      <button class="pill danger left" id="edDelete" type="button">Delete</button>
-      <button class="pill secondary" value="cancel" formnovalidate>Cancel</button>
-      <button class="pill" value="ok">Done</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog id="dlgSettings">
-  <form method="dialog">
-    <h2>Settings</h2>
-    <p>Repos listed here are never added by the hourly check. One per line.</p>
-    <div class="f"><label class="full">Never list <textarea id="stIgnore" style="min-height:240px;font-family:ui-monospace,Menlo,monospace;font-size:13px"></textarea></label></div>
-    <div class="actions">
-      <button class="pill secondary" value="cancel" formnovalidate>Cancel</button>
-      <button class="pill" value="ok">Done</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog id="dlgSync">
-  <form method="dialog">
-    <h2>Check GitHub</h2>
-    <div class="log" id="syncLog"></div>
-    <div class="actions"><button class="pill" value="ok">Close</button></div>
-  </form>
-</dialog>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -346,7 +235,6 @@ dialog p{margin:0 0 16px;color:var(--text-2);font-size:15px}
     "owner": "JE2950",
     "repo": "JELearningTools",
     "branch": "main",
-    "autoPublish": false,
     "subjects": [
       {
         "id": "latin",
@@ -870,12 +758,9 @@ function toast(msg, ms = 2600){
   const t = $("#toast"); t.textContent = msg; t.classList.add("on");
   clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), ms);
 }
-const b64 = str => btoa(unescape(encodeURIComponent(str)));
-const unb64 = str => decodeURIComponent(escape(atob(str.replace(/\n/g, ""))));
 
 let DATA = null;
-const S = { q: "", shelf: "all", type: "all", sort: "shelf", showHidden: false, admin: false, dirty: 0 };
-const LS_TOKEN = "jelt.token", LS_REPO = "jelt.repo";
+const S = { q: "", shelf: "all", type: "all", sort: "shelf" };
 const subjects = () => DATA.settings.subjects;
 const subj = id => subjects().find(s => s.id === id) || { id, name: id, colour: "#8e8e93", colour2: "#636366" };
 
@@ -903,7 +788,7 @@ function writeURL(){
   history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
 }
 
-const visibleItems = () => DATA.items.filter(i => !i.hidden || (S.admin && S.showHidden));
+const visibleItems = () => DATA.items.filter(i => !i.hidden);
 const haystack = i => norm([i.title, i.name, i.desc, (i.tags || []).join(" "), i.years, i.type, subj(i.subject).name, i.status].join(" "));
 function score(i, terms){
   const t = norm(i.title + " " + i.name), h = haystack(i); let s = 0;
@@ -965,19 +850,14 @@ function card(i){
   const s = subj(i.subject);
   const external = /^https?:/i.test(i.url);
   const kicker = [i.type, i.years].filter(Boolean).join(" · ");
-  return el("article", { class: "card" + (i.hidden ? " is-hidden" : ""), style: `--k:${s.colour}` },
+  return el("article", { class: "card", style: `--k:${s.colour}` },
     media(i),
     el("div", { class: "info" },
       kicker ? el("div", { class: "kicker" }, kicker) : null,
       el("h3", {}, el("a", { href: i.url, target: external ? "_blank" : null, rel: external ? "noopener" : null }, i.title)),
       i.name && i.name !== i.title ? el("p", { class: "sub" }, i.name) : null,
       i.desc ? el("p", { class: "desc" }, i.desc) : null,
-      (i.tags || []).length ? el("div", { class: "tags" }, i.tags.slice(0, 3).map(t => el("span", { class: "tag" }, t))) : null),
-    el("div", { class: "tools" },
-      el("button", { type: "button", title: "Move earlier", onclick: () => move(i, -1) }, "←"),
-      el("button", { type: "button", title: "Move later", onclick: () => move(i, 1) }, "→"),
-      el("button", { type: "button", onclick: () => { i.hidden = !i.hidden; markDirty(); render(); } }, i.hidden ? "Show" : "Hide"),
-      el("button", { type: "button", onclick: () => openEditor(i) }, "Edit")));
+      (i.tags || []).length ? el("div", { class: "tags" }, i.tags.slice(0, 3).map(t => el("span", { class: "tag" }, t))) : null));
 }
 
 function renderSeg(){
@@ -1068,187 +948,13 @@ function bindPublic(){
   applyTheme(root.getAttribute("data-theme") || "light", false);
   themeBtn.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { if (!store.get("jelt.theme")) applyTheme(e.matches ? "dark" : "light", false); });
-  $("#librarianLink").addEventListener("click", () => S.admin ? toast("Already signed in") : openSignIn());
 }
-
-/* GitHub */
-const GH = {
-  get repo(){ return store.get(LS_REPO) || `${DATA.settings.owner}/${DATA.settings.repo}`; },
-  get token(){ return store.get(LS_TOKEN); },
-  async call(path, opts = {}){
-    const r = await fetch("https://api.github.com" + path, { ...opts,
-      headers: { Accept: "application/vnd.github+json", ...(this.token ? { Authorization: "Bearer " + this.token } : {}), ...(opts.headers || {}) } });
-    if (!r.ok) { const e = new Error(`${r.status} ${path}`); e.status = r.status; throw e; }
-    return r.status === 204 ? null : r.json();
-  },
-  async getFile(path){
-    try { return await this.call(`/repos/${this.repo}/contents/${encodeURI(path)}?ref=${DATA.settings.branch || "main"}&t=${Date.now()}`); }
-    catch(e) { if (e.status === 404) return null; throw e; }
-  },
-  putFile(path, base64, message, sha){
-    return this.call(`/repos/${this.repo}/contents/${encodeURI(path)}`, { method: "PUT",
-      body: JSON.stringify({ message, content: base64, branch: DATA.settings.branch || "main", ...(sha ? { sha } : {}) }) });
-  }
-};
-
-/* Librarian */
-function openSignIn(){ $("#siRepo").value = GH.repo; $("#siToken").value = ""; $("#siMsg").textContent = ""; $("#dlgSignIn").showModal(); }
-$("#signInForm").addEventListener("submit", async e => {
-  if (e.submitter && e.submitter.value === "cancel") return;
-  e.preventDefault();
-  const repo = $("#siRepo").value.trim(), token = $("#siToken").value.trim();
-  $("#siMsg").textContent = "Checking…";
-  store.set(LS_REPO, repo); store.set(LS_TOKEN, token);
-  try {
-    const r = await GH.call(`/repos/${repo}`);
-    if (!r.permissions || !r.permissions.push) throw new Error("This token cannot write to " + repo + ".");
-    $("#dlgSignIn").close(); enterAdmin();
-  } catch(err) {
-    store.del(LS_TOKEN);
-    $("#siMsg").textContent = err.status === 401 ? "GitHub did not accept that token." : err.status === 404 ? "Repository not found, or the token cannot see it." : err.message;
-  }
-});
-function enterAdmin(){ S.admin = true; document.body.classList.add("admin"); update(); }
-$("#aOut").addEventListener("click", () => {
-  if (S.dirty && !confirm("You have unsaved changes. Sign out anyway?")) return;
-  store.del(LS_TOKEN); S.admin = false; S.showHidden = false; $("#aShowHidden").checked = false;
-  document.body.classList.remove("admin"); update();
-});
-$("#aShowHidden").addEventListener("change", e => { S.showHidden = e.target.checked; update(); });
-function markDirty(){ S.dirty++; const d = $("#dirty"); d.hidden = false; d.textContent = S.dirty; }
-addEventListener("beforeunload", e => { if (S.admin && S.dirty) { e.preventDefault(); e.returnValue = ""; } });
-function move(i, dir){
-  const same = DATA.items.filter(x => x.subject === i.subject), other = same[same.indexOf(i) + dir];
-  if (!other) return;
-  const a = DATA.items.indexOf(i), b = DATA.items.indexOf(other);
-  [DATA.items[a], DATA.items[b]] = [DATA.items[b], DATA.items[a]];
-  markDirty(); render();
-}
-
-let editing = null;
-const fillSelect = (sel, opts) => { sel.innerHTML = ""; opts.forEach(([v, t]) => sel.append(el("option", { value: v }, t))); };
-function openEditor(item){
-  editing = item || null;
-  const i = item || { title: "", name: "", desc: "", url: "", subject: S.shelf !== "all" ? S.shelf : subjects()[0].id, type: "Game", years: "", tags: [], status: "", hidden: false, repo: "", added: today() };
-  $("#edHead").textContent = item ? "Edit" : "Add a tool";
-  fillSelect($("#edSubject"), subjects().map(s => [s.id, s.name]));
-  fillSelect($("#edType"), (DATA.settings.types || []).map(t => [t, t]));
-  $("#edTitle").value = i.title; $("#edName").value = i.name || ""; $("#edDesc").value = i.desc || "";
-  $("#edUrl").value = i.url; $("#edSubject").value = i.subject; $("#edType").value = i.type || "Tool";
-  $("#edYears").value = i.years || ""; $("#edStatus").value = i.status || ""; $("#edTags").value = (i.tags || []).join(", ");
-  $("#edImage").value = i.image || ""; $("#edRepo").value = i.repo || ""; $("#edAdded").value = i.added || today(); $("#edHidden").checked = !!i.hidden;
-  $("#edFile").value = ""; $("#edMsg").textContent = "";
-  $("#edDelete").style.visibility = item ? "visible" : "hidden";
-  $("#dlgEdit").showModal();
-}
-$("#aAdd").addEventListener("click", () => openEditor(null));
-$("#edFile").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  const path = "tools/" + f.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "_");
-  $("#edMsg").textContent = "Uploading…";
-  try {
-    const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
-    const existing = await GH.getFile(path);
-    await GH.putFile(path, dataUrl.split(",")[1], (existing ? "Update " : "Add ") + path, existing && existing.sha);
-    $("#edUrl").value = path;
-    $("#edMsg").textContent = "Uploaded to " + path + ". Live in about a minute.";
-    if (!$("#edTitle").value) { const m = (await f.text()).match(/<title>([^<]*)<\/title>/i); if (m) $("#edTitle").value = m[1].trim(); }
-  } catch(err) { $("#edMsg").textContent = "Upload failed: " + err.message; }
-});
-$("#editForm").addEventListener("submit", e => {
-  if (e.submitter && e.submitter.value === "cancel") { editing = null; return; }
-  const v = {
-    title: $("#edTitle").value.trim(), name: $("#edName").value.trim(), desc: $("#edDesc").value.trim(),
-    url: $("#edUrl").value.trim(), subject: $("#edSubject").value, type: $("#edType").value,
-    years: $("#edYears").value.trim(), status: $("#edStatus").value.trim(),
-    tags: $("#edTags").value.split(",").map(s => s.trim()).filter(Boolean),
-    repo: $("#edRepo").value.trim(), added: $("#edAdded").value || today(), hidden: $("#edHidden").checked
-  };
-  const image = $("#edImage").value.trim();
-  if (editing) { Object.assign(editing, v); if (image) editing.image = image; else delete editing.image; }
-  else { let id = slug(v.title); while (DATA.items.some(x => x.id === id)) id += "-2"; DATA.items.push({ id, ...v, ...(image ? { image } : {}) }); }
-  editing = null; markDirty(); update();
-});
-$("#edDelete").addEventListener("click", () => {
-  if (!editing || !confirm(`Delete “${editing.title}”?`)) return;
-  if (editing.repo) {
-    const ig = DATA.settings.ignore || (DATA.settings.ignore = []);
-    if (!ig.some(x => x.toLowerCase() === editing.repo.toLowerCase())) ig.push(editing.repo);
-  }
-  DATA.items.splice(DATA.items.indexOf(editing), 1);
-  editing = null; $("#dlgEdit").close("cancel"); markDirty(); update();
-});
-$("#aSettings").addEventListener("click", () => { $("#stIgnore").value = (DATA.settings.ignore || []).join("\n"); $("#dlgSettings").showModal(); });
-$("#dlgSettings").addEventListener("close", () => {
-  if ($("#dlgSettings").returnValue !== "ok") return;
-  DATA.settings.ignore = $("#stIgnore").value.split(/\n+/).map(s => s.trim()).filter(Boolean); markDirty();
-});
-$("#aDownload").addEventListener("click", () => {
-  const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(DATA, null, 2) + "\n"], { type: "application/json" })), download: "links.json" });
-  document.body.append(a); a.click(); a.remove();
-});
-/* Save: copy the live links.json into backups/ first, then replace it. */
-$("#aSave").addEventListener("click", async () => {
-  const btn = $("#aSave"); btn.disabled = true;
-  try {
-    DATA.updated = today();
-    const live = await GH.getFile("links.json");
-    if (live) {
-      const stamp = new Date().toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15);
-      await GH.putFile(`backups/links-${stamp}.json`, live.content.replace(/\n/g, ""), "Back up links.json before save");
-    }
-    await GH.putFile("links.json", b64(JSON.stringify(DATA, null, 2) + "\n"), "Update catalogue", live && live.sha);
-    S.dirty = 0; $("#dirty").hidden = true; render();
-    toast("Saved. Live in a few minutes.", 3500);
-  } catch(err) {
-    toast("Save failed: " + err.message + (err.status === 409 ? ". Reload and try again." : ""), 6000);
-  } finally { btn.disabled = false; }
-});
-
-/* Check GitHub for new repos: the same rules as the hourly workflow. */
-const decodeEntities = s => { const t = document.createElement("textarea"); t.innerHTML = s; return t.value; };
-function guessType(text){
-  if (/\b(video|animation|animated)\b/i.test(text)) return "Video";
-  if (/\bquiz\b/i.test(text)) return "Quiz";
-  if (/\b(game|escape|adventure|quest|play)\b/i.test(text)) return "Game";
-  if (/\b(revision|revise)\b/i.test(text)) return "Revision";
-  return "Tool";
-}
-$("#aSync").addEventListener("click", async () => {
-  const log = $("#syncLog"); log.textContent = ""; $("#dlgSync").showModal();
-  const say = s => { log.textContent += s + "\n"; log.scrollTop = log.scrollHeight; };
-  const owner = DATA.settings.owner, self = (DATA.settings.repo || "").toLowerCase();
-  const listed = new Set(DATA.items.map(i => (i.repo || "").toLowerCase()).filter(Boolean));
-  const ignore = new Set((DATA.settings.ignore || []).map(s => s.toLowerCase()));
-  try {
-    say("Reading repos for " + owner + "…");
-    const repos = [];
-    for (let page = 1; ; page++) { const b = await GH.call(`/users/${owner}/repos?per_page=100&page=${page}&type=owner`); repos.push(...b); if (b.length < 100) break; }
-    const fresh = repos.filter(r => !r.private && !r.fork && !r.archived && r.has_pages &&
-      r.name.toLowerCase() !== self && !listed.has(r.name.toLowerCase()) && !ignore.has(r.name.toLowerCase()));
-    say(`${repos.length} repos. ${fresh.length} new with a live page.`);
-    for (const r of fresh) {
-      let title = r.name, desc = r.description || "", url = `https://${owner.toLowerCase()}.github.io/${r.name}/`;
-      try { const p = await GH.call(`/repos/${owner}/${r.name}/pages`); if (p && p.html_url) url = p.html_url; } catch(e) {}
-      try {
-        const html = unb64((await GH.call(`/repos/${owner}/${r.name}/contents/index.html`)).content);
-        const m = html.match(/<title[^>]*>([^<]*)<\/title>/i); if (m && m[1].trim()) title = decodeEntities(m[1].trim());
-        const d = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i); if (!desc && d) desc = decodeEntities(d[1]);
-      } catch(e) {}
-      let id = slug(title); while (DATA.items.some(x => x.id === id)) id += "-2";
-      DATA.items.push({ id, title, name: "", desc, url, subject: "new", type: guessType(title + " " + desc), years: "", tags: [], status: "", hidden: !DATA.settings.autoPublish, repo: r.name, added: today() });
-      say("+ " + r.name + "  →  " + title);
-    }
-    if (fresh.length) { markDirty(); update(); say("\nAdded to New arrivals" + (DATA.settings.autoPublish ? "" : " (hidden: tick Show hidden, then Show on each one you want live)") + ". Press Save to keep them."); } else say("Nothing new.");
-  } catch(err) { say("Failed: " + err.message); }
-});
 
 (async function start(){
   readURL();
   await load();
   bindPublic();
   update();
-  if (GH.token) { try { const r = await GH.call(`/repos/${GH.repo}`); if (r.permissions && r.permissions.push) enterAdmin(); } catch(e) {} }
 })();
 })();
 </script>

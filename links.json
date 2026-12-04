@@ -4,7 +4,6 @@
     "owner": "JE2950",
     "repo": "JELearningTools",
     "branch": "main",
-    "autoPublish": false,
     "subjects": [
       {
         "id": "latin",

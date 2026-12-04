@@ -1,6 +1,6 @@
 # JE Learning Tools: Gemini image prompts
 
-Generate each image in Gemini, then save it with the exact filename and folder shown. Upload the files to the repo, or send them to me and I will push them. Until an image exists, its card shows the subject's colour gradient and line icon. Each image appears as soon as its file is in place.
+Generate each image in Gemini, then save it with the exact filename and folder shown. Send them to Claude to push. Until an image exists, its card shows the subject's colour gradient and line icon. Each image appears as soon as its file is in place.
 
 Save as JPG (the icon as PNG), about 1600 px wide, ideally under 300 KB (squoosh.app does this in seconds).
 

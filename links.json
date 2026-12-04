@@ -1,0 +1,500 @@
+{
+  "settings": {
+    "title": "Learning Tools",
+    "owner": "JE2950",
+    "repo": "JELearningTools",
+    "branch": "main",
+    "subjects": [
+      {
+        "id": "latin",
+        "name": "Latin",
+        "code": "LAT",
+        "colour": "#e0475b",
+        "colour2": "#9b1c3a"
+      },
+      {
+        "id": "french",
+        "name": "French",
+        "code": "FRE",
+        "colour": "#4f8bff",
+        "colour2": "#2343c4"
+      },
+      {
+        "id": "geography",
+        "name": "Geography",
+        "code": "GEO",
+        "colour": "#2fc18c",
+        "colour2": "#0b7a63"
+      },
+      {
+        "id": "english",
+        "name": "English & Pre-test",
+        "code": "ENG",
+        "colour": "#a07bff",
+        "colour2": "#5b35c9"
+      },
+      {
+        "id": "general",
+        "name": "Across subjects",
+        "code": "GEN",
+        "colour": "#ffb340",
+        "colour2": "#ea6a12"
+      },
+      {
+        "id": "new",
+        "name": "New arrivals",
+        "code": "NEW",
+        "colour": "#3cc3e6",
+        "colour2": "#1c6fd0"
+      }
+    ],
+    "types": [
+      "Game",
+      "Reference",
+      "Revision",
+      "Tutor",
+      "Video",
+      "Quiz",
+      "Tool"
+    ],
+    "ignore": [
+      "JELearningTools",
+      "Latinbeyond",
+      "PrepLife",
+      "wedding-site",
+      "wedding-site2",
+      "JETutoring",
+      "LUDGROVEAWARD",
+      "Ludgrove",
+      "prep-school-hub",
+      "class_grouping_clustered",
+      "class_grouping_4",
+      "class-grouping-generator",
+      "SchoolSignOutSystem",
+      "grammaticusapp",
+      "onlyconnect",
+      "ce-latin-sentence-maker-v2",
+      "Escape-room",
+      "Escaperoom2"
+    ]
+  },
+  "updated": "2026-12-04",
+  "items": [
+    {
+      "id": "fuga-romana",
+      "title": "Minecraft style Escape Room L1",
+      "name": "Fuga Romana",
+      "desc": "Escape room game for CE Level 1 Latin.",
+      "url": "https://je2950.github.io/escaperoom3/",
+      "subject": "latin",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "CE Level 1",
+        "escape room"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "escaperoom3",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "ce-wordlist",
+      "title": "CE Wordlist + Grammar reference",
+      "name": "Latin, made clearer.",
+      "desc": "The CE vocabulary list with a grammar reference.",
+      "url": "https://je2950.github.io/CEWORDLIST/",
+      "subject": "latin",
+      "type": "Reference",
+      "years": "",
+      "tags": [
+        "vocabulary",
+        "grammar",
+        "CE"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "CEWORDLIST",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "urbs-sepulta",
+      "title": "More extensive escape room style game L1",
+      "name": "Urbs Sepulta",
+      "desc": "3D Latin mystery game for CE Level 1.",
+      "url": "https://je2950.github.io/Escaperoom4/",
+      "subject": "latin",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "CE Level 1",
+        "escape room"
+      ],
+      "status": "In progress",
+      "hidden": false,
+      "repo": "Escaperoom4",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "bass-psl",
+      "title": "Prep School Latin - Robert Bass",
+      "name": "Prep School Latin — Interactive Edition",
+      "desc": "All rights to Robert Bass for this excellent textbook, adapted here as a web page for on-the-go revision use.",
+      "url": "https://je2950.github.io/BASSPSL/#p1",
+      "subject": "latin",
+      "type": "Revision",
+      "years": "",
+      "tags": [
+        "textbook",
+        "Bass",
+        "CE"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "BASSPSL",
+      "added": "2026-11-04"
+    },
+    {
+      "id": "translation-tutor",
+      "title": "Translation Tutor",
+      "name": "Translation Tutor — Latin",
+      "desc": "Type a Latin or English sentence and work through the translation one step at a time. CE vocabulary and grammar only.",
+      "url": "https://je2950.github.io/TranslationTutor.v1/",
+      "subject": "latin",
+      "type": "Tutor",
+      "years": "",
+      "tags": [
+        "CE Level 1",
+        "translation"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "TranslationTutor.v1",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "bibliotheca",
+      "title": "Bibliotheca",
+      "name": "The Latin library",
+      "desc": "First-person 3D library for CE Latin grammar and vocabulary.",
+      "url": "https://je2950.github.io/TheLibrary/",
+      "subject": "latin",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "3D"
+      ],
+      "status": "In progress",
+      "hidden": false,
+      "repo": "TheLibrary",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "ad-villam",
+      "title": "Ad Villam",
+      "name": "A tour of a Roman villa",
+      "desc": "Animated tour of a Roman villa. Chapter 19 vocabulary: first declension nouns.",
+      "url": "https://je2950.github.io/nounsanimation/",
+      "subject": "latin",
+      "type": "Video",
+      "years": "",
+      "tags": [
+        "nouns",
+        "first declension",
+        "vocabulary"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "nounsanimation",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "revision-page",
+      "title": "Latin Revision Page",
+      "name": "Exercise-book revision page",
+      "desc": "Choose up to six topics from Prep School Latin Levels 1 to 3 and lay them out on a double page.",
+      "url": "https://je2950.github.io/RevisionPage/",
+      "subject": "latin",
+      "type": "Revision",
+      "years": "",
+      "tags": [
+        "CE Level 1",
+        "CE Level 2",
+        "CE Level 3",
+        "Bass"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "RevisionPage",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "french-verbs",
+      "title": "French verbs",
+      "name": "La Cuisine de Chef Gaston",
+      "desc": "Verb game set in Chef Gaston's kitchen.",
+      "url": "https://je2950.github.io/Frenchverbs1/",
+      "subject": "french",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "verbs",
+        "conjugation"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "Frenchverbs1",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "french-mini-games",
+      "title": "French mini games",
+      "name": "Les Mini-Jeux Français",
+      "desc": "Adjectival agreements, school vocabulary, and prepositions/directions",
+      "url": "https://je2950.github.io/frenchminigames/",
+      "subject": "french",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "adjectives",
+        "school subjects",
+        "prepositions",
+        "directions"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "frenchminigames",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "le-petit-bistro",
+      "title": "Le petit Bistro",
+      "name": "Le Petit Bistro",
+      "desc": "Numbers, food, conversational practice. Single player mode works well, multiplayer in development.",
+      "url": "https://je2950.github.io/lebistro/",
+      "subject": "french",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "numbers",
+        "food",
+        "ordering",
+        "speaking"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "lebistro",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "rivers",
+      "title": "Rivers",
+      "name": "Source to Sea: The Great Pebble Escape",
+      "desc": "Rivers game: follow a pebble from source to sea.",
+      "url": "https://je2950.github.io/geogriversgame1/",
+      "subject": "geography",
+      "type": "Game",
+      "years": "Year 7",
+      "tags": [
+        "rivers",
+        "physical geography"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "geogriversgame1",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "vocabulary",
+      "title": "Vocabulary",
+      "name": "The Enchanted Block Tower",
+      "desc": "Word definitions in ISEB Common Pre-test style.",
+      "url": "https://je2950.github.io/VOCAB/",
+      "subject": "english",
+      "type": "Game",
+      "years": "Year 6",
+      "tags": [
+        "ISEB Pre-test",
+        "vocabulary",
+        "definitions"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "VOCAB",
+      "added": "2026-11-04"
+    },
+    {
+      "id": "vr-nvr",
+      "title": "VR & NVR",
+      "name": "Station Zero",
+      "desc": "Verbal and non-verbal reasoning questions. Choose your topics.",
+      "url": "https://je2950.github.io/VR/",
+      "subject": "english",
+      "type": "Game",
+      "years": "Years 4–6",
+      "tags": [
+        "ISEB Pre-test",
+        "verbal reasoning",
+        "non-verbal reasoning"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "VR",
+      "added": "2026-11-04"
+    },
+    {
+      "id": "pedantry",
+      "title": "Pedantry. For the best of times.",
+      "name": "Pedantry, the Game",
+      "desc": "Grammar games: less or fewer, I, me or myself, and more.",
+      "url": "https://je2950.github.io/Pedantry/",
+      "subject": "english",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "grammar",
+        "usage"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "Pedantry",
+      "added": "2026-11-04"
+    },
+    {
+      "id": "net-to-cube",
+      "title": "Net to cube",
+      "name": "One net, one cube",
+      "desc": "Fold a net into a cube.",
+      "url": "tools/one_net_one_cube.html",
+      "subject": "english",
+      "type": "Tool",
+      "years": "",
+      "tags": [
+        "ISEB Pre-test",
+        "non-verbal reasoning",
+        "nets",
+        "cubes"
+      ],
+      "status": "",
+      "hidden": true,
+      "repo": "",
+      "added": "2026-11-22"
+    },
+    {
+      "id": "cryptics",
+      "title": "Cryptics, the Game",
+      "name": "The Cruciverbal Society",
+      "desc": "Cryptic crossword clues. Pick the indicator, then the definition, then the first letter.",
+      "url": "https://je2950.github.io/Cryptics/",
+      "subject": "english",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "cryptic crosswords",
+        "scholarship",
+        "wordplay"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "Cryptics",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "lexicon-isle",
+      "title": "The Lexicon Isle",
+      "name": "A verbal reasoning adventure",
+      "desc": "Point-and-click verbal reasoning adventure. Find the stolen words in six places on the island.",
+      "url": "https://je2950.github.io/TheLexiconIsle/",
+      "subject": "english",
+      "type": "Game",
+      "years": "Years 4–6",
+      "tags": [
+        "ISEB Pre-test",
+        "verbal reasoning"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "TheLexiconIsle",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "synonym-studio",
+      "title": "Synonym Studio",
+      "name": "Thesaurus and dictionary activities",
+      "desc": "Ten thesaurus units and ten dictionary units for creative writing.",
+      "url": "https://je2950.github.io/CreativeWriting/",
+      "subject": "english",
+      "type": "Tool",
+      "years": "",
+      "tags": [
+        "creative writing",
+        "synonyms",
+        "thesaurus",
+        "dictionary"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "CreativeWriting",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "word-jumble",
+      "title": "Word Jumble",
+      "name": "Mr Easton's Word Jumble",
+      "desc": "Sort words into parts of speech.",
+      "url": "https://je2950.github.io/POS/",
+      "subject": "english",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "parts of speech",
+        "nouns",
+        "verbs",
+        "adjectives"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "POS",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "ludus",
+      "title": "Ludus",
+      "name": "Live class quiz",
+      "desc": "Join a live class quiz with the code on the board.",
+      "url": "https://playludus.co.uk/",
+      "subject": "general",
+      "type": "Quiz",
+      "years": "",
+      "tags": [
+        "Latin",
+        "French",
+        "Geography",
+        "quiz"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "PlayLudus",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "explainers",
+      "title": "Explainer Videos",
+      "name": "Short animated explainers",
+      "desc": "Short animated explainer videos.",
+      "url": "https://je2950.github.io/explainers/",
+      "subject": "general",
+      "type": "Video",
+      "years": "",
+      "tags": [
+        "videos"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "explainers",
+      "added": "2026-12-04"
+    }
+  ]
+}

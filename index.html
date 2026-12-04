@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning Tools · Mr J Easton</title>
+<meta name="description" content="Mr J Easton's learning tools: games, revision and reference for Latin, French, Geography, English and the Pre-test.">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var t = null; try { t = localStorage.getItem("jelt.theme"); } catch(e) {}
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<style>
+:root{
+  --bg:#fbfbfd; --surface:#ffffff; --surface-2:#f5f5f7; --text:#1d1d1f; --text-2:#6e6e73; --text-3:#86868b;
+  --hair:rgba(0,0,0,.08); --hair-2:rgba(0,0,0,.12); --accent:#0071e3; --accent-text:#0066cc;
+  --bar:rgba(251,251,253,.72); --shadow:0 2px 6px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);
+  --shadow-hover:0 4px 10px rgba(0,0,0,.05),0 22px 48px rgba(0,0,0,.12);
+  --r-card:22px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.25,.1,.25,1);
+}
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark; --bg:#000; --surface:#1c1c1e; --surface-2:#161617; --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#86868b;
+    --hair:rgba(255,255,255,.1); --hair-2:rgba(255,255,255,.16); --accent:#2997ff; --accent-text:#2997ff;
+    --bar:rgba(18,18,20,.78); --shadow:0 0 0 1px rgba(255,255,255,.06); --shadow-hover:0 0 0 1px rgba(255,255,255,.12),0 20px 40px rgba(0,0,0,.6); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:#3a3a3c}
+:root[data-theme="dark"] .kicker{color:color-mix(in srgb,var(--k) 55%,#fff)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.47;letter-spacing:-.022em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px;border-radius:10px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Frosted bar */
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
+.bar.scrolled{background:var(--bar)}
+.bar .wrap{height:52px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:600;font-size:17px;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand img{width:22px;height:22px;border-radius:6px}
+.brand span{color:var(--text-3);font-weight:500}
+.bar-search{opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.bar.scrolled .bar-search{opacity:1;pointer-events:auto;transform:none}
+.iconbtn{border:0;background:var(--surface-2);height:32px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;color:var(--text-2)}
+.iconbtn svg{width:15px;height:15px}
+.right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.bar-search{margin-left:0}
+.theme{width:32px;padding:0;justify-content:center}
+.theme svg{width:17px;height:17px}
+.theme .moon{display:none}
+:root[data-theme="dark"] .theme .sun{display:none}
+:root[data-theme="dark"] .theme .moon{display:block}
+
+/* Hero */
+.hero{padding:72px 0 28px;text-align:center}
+.eyebrow{font-size:17px;font-weight:600;color:var(--text-2);margin:0 0 6px;letter-spacing:-.01em}
+h1{font-size:clamp(44px,7.4vw,80px);line-height:1.04;font-weight:700;letter-spacing:-.045em;margin:0}
+.lede{font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--text-2);font-weight:500;margin:14px auto 0;max-width:640px;letter-spacing:-.02em}
+.search{position:relative;max-width:620px;margin:34px auto 0}
+.search input{width:100%;height:56px;border-radius:999px;border:1px solid var(--hair-2);background:var(--surface);padding:0 52px 0 54px;font-size:18px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);outline:none;transition:box-shadow .2s var(--ease),border-color .2s var(--ease)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.search input::placeholder{color:var(--text-3)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search .mag{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--text-3)}
+.search .clear{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:var(--text-3);color:var(--surface);
+  display:none;align-items:center;justify-content:center;cursor:pointer;font-size:13px;line-height:1;opacity:.7}
+.search.has .clear{display:flex}
+.hero-art{display:block;width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:28px;margin:48px auto 0}
+
+/* Segmented control and menus */
+.filters{position:sticky;top:52px;z-index:20;padding:12px 0;background:transparent;border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background-color .3s var(--ease)}
+.filters.stuck{background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom-color:var(--hair)}
+.bar.scrolled{border-bottom-color:transparent}
+.filters .wrap{display:flex;align-items:center;gap:12px}
+.seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;background:var(--surface-2);border-radius:999px;max-width:100%}
+.seg::-webkit-scrollbar{display:none}
+.seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-size:15px;font-weight:500;color:var(--text-2);cursor:pointer;white-space:nowrap;
+  transition:background .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08),0 3px 10px rgba(0,0,0,.06)}
+.seg .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.menus{margin-left:auto;display:flex;gap:8px;flex:0 0 auto}
+.menu{position:relative}
+.menu select{appearance:none;-webkit-appearance:none;border:0;background:var(--surface-2);border-radius:999px;height:38px;padding:0 34px 0 16px;font-size:15px;font-weight:500;color:var(--text);cursor:pointer}
+.menu::after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--text-2);border-bottom:1.6px solid var(--text-2);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+
+/* Sections */
+main{padding:8px 0 80px;min-height:50vh}
+.section{margin-top:56px}
+.section:first-child{margin-top:24px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 20px}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.035em;margin:0}
+.sec-head h2 small{font-size:17px;font-weight:500;color:var(--text-3);letter-spacing:-.01em;margin-left:10px}
+.more{border:0;background:none;padding:0;color:var(--accent-text);font-size:17px;cursor:pointer;white-space:nowrap}
+.more:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,440px);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:4px 2px 28px;margin:0 calc((100% - 100vw)/2) 0 -2px;padding-right:calc((100vw - 100%)/2);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail > *{scroll-snap-align:start}
+.rail-nav{display:flex;gap:10px}
+.rail-nav button{width:36px;height:36px;border-radius:50%;border:0;background:var(--surface-2);cursor:pointer;font-size:22px;line-height:1;color:var(--text);padding-bottom:3px}
+.rail-nav button:disabled{opacity:.35;cursor:default}
+
+/* Card */
+.card{position:relative;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.card.is-hidden{opacity:.5}
+.media{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.rail .media{aspect-ratio:16/10}
+.media::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 18% 8%,rgba(255,255,255,.38),transparent 55%),radial-gradient(90% 80% at 100% 100%,rgba(0,0,0,.18),transparent 60%)}
+.media{background:linear-gradient(var(--ang,135deg),var(--c1),var(--c2));filter:hue-rotate(var(--hue,0deg))}
+.media .glyph{position:absolute;left:50%;top:50%;width:34%;max-width:132px;transform:translate(-50%,-50%);color:#fff;opacity:.92;transition:opacity .4s var(--ease),transform .6s var(--ease);
+  filter:drop-shadow(0 6px 18px rgba(0,0,0,.12))}
+.card:hover .media .glyph{transform:translate(-50%,-50%) scale(1.06)}
+.media img.ready{filter:hue-rotate(calc(-1 * var(--hue,0deg)))}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),opacity .4s var(--ease);opacity:0}
+.media img.ready{opacity:1}
+.card:hover .media img{transform:scale(1.04)}
+.badge{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.85);color:#1d1d1f;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.badge.status{left:auto;right:14px;background:rgba(29,29,31,.66);color:#fff}
+.info{padding:18px 22px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--k)}
+.card h3{font-size:21px;line-height:1.19;font-weight:600;letter-spacing:-.025em;margin:2px 0 0}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.sub{font-size:15px;color:var(--text-2);margin:0;letter-spacing:-.015em}
+.desc{font-size:15px;line-height:1.47;color:var(--text-2);margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
+.tag{font-size:12px;font-weight:500;color:var(--text-2);background:var(--surface-2);border-radius:999px;padding:3px 10px}
+
+.empty{text-align:center;padding:90px 20px;color:var(--text-2)}
+.empty h2{font-size:28px;color:var(--text);margin:0 0 8px;letter-spacing:-.03em}
+.pill{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:500;cursor:pointer}
+.pill.secondary{background:var(--surface-2);color:var(--text)}
+.pill.danger{background:transparent;color:#d70015;padding-left:0}
+
+footer{border-top:1px solid var(--hair);padding:22px 0 100px;font-size:12px;color:var(--text-3);letter-spacing:-.01em}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:0;font-size:12px;color:var(--text-2);cursor:pointer}
+.linkbtn:hover{color:var(--text);text-decoration:underline}
+
+/* Librarian */
+.dock{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);z-index:40;background:var(--bar);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);
+  border:1px solid var(--hair);border-radius:20px;padding:8px;display:flex;gap:4px;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.18);transition:transform .45s var(--ease);max-width:calc(100% - 24px);overflow-x:auto}
+body.admin .dock{transform:translate(-50%,0)}
+.dock button,.dock label{border:0;background:transparent;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.dock button:hover,.dock label:hover{background:var(--surface-2)}
+.dock .save{background:var(--accent);color:#fff}
+.dock .save:hover{background:var(--accent);filter:brightness(1.08)}
+.dock .sep{width:1px;height:22px;background:var(--hair-2);margin:0 4px;flex:0 0 auto}
+.count{background:#fff;color:var(--accent);border-radius:999px;font-size:11px;font-weight:700;padding:1px 6px}
+.tools{position:absolute;top:12px;right:12px;z-index:3;display:none;gap:6px}
+body.admin .tools{display:flex}
+.tools button{border:0;border-radius:999px;background:rgba(29,29,31,.72);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;cursor:pointer;backdrop-filter:blur(10px)}
+body.admin .badge.status{top:auto;bottom:14px}
+
+dialog{border:0;border-radius:22px;padding:0;max-width:600px;width:calc(100% - 28px);background:var(--surface);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog form{padding:28px}
+dialog h2{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}
+dialog p{margin:0 0 16px;color:var(--text-2);font-size:15px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--text-2)}
+.f .full{grid-column:1/-1}
+.f input,.f textarea,.f select{font-size:15px;font-weight:400;color:var(--text);background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:10px 12px;outline:none}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--accent);background:var(--surface)}
+.f textarea{min-height:76px;resize:vertical}
+.f .check{flex-direction:row;align-items:center;gap:10px;font-weight:500;color:var(--text)}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.actions .left{margin-right:auto}
+.msg{font-size:14px;color:var(--text-2);margin:14px 0 0;min-height:1em}
+.log{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);border-radius:12px;padding:14px;max-height:260px;overflow:auto;white-space:pre-wrap}
+.toast{position:fixed;left:50%;top:66px;transform:translate(-50%,-20px);opacity:0;z-index:50;background:var(--bar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--hair);color:var(--text);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,.12);transition:all .35s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.reveal{animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:720px){
+  .hero{padding:44px 0 12px}
+  .filters .wrap{gap:8px}
+  .seg{flex:1 1 auto;min-width:0}
+  .menus .menu:last-child{display:none}
+  .menu select{padding:0 28px 0 12px;font-size:14px;height:36px}
+  .brand span{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .info{padding:14px 14px 16px}
+  .card h3{font-size:17px}
+  .desc,.tags{display:none}
+  .f{grid-template-columns:1fr}
+}
+@media (max-width:340px){ .grid{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" onerror="this.remove()">Learning Tools <span>Mr J Easton</span></a>
+    <div class="right">
+      <div class="bar-search">
+        <button class="iconbtn" id="barSearch" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search
+        </button>
+      </div>
+      <button class="iconbtn theme" id="themeBtn" type="button" aria-label="Switch to dark mode">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Mr J Easton</p>
+    <h1 id="siteTitle">Learning Tools.</h1>
+    <p class="lede" id="lede">Games, revision and reference for Latin, French, Geography and English.</p>
+    <div class="search" id="searchBox" role="search">
+      <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <label class="sr" for="q">Search</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, topics or subjects">
+      <button class="clear" id="clearQ" type="button" aria-label="Clear search">✕</button>
+    </div>
+    <img class="hero-art" src="img/hero.jpg" alt="" onerror="this.remove()">
+  </div>
+</header>
+
+<nav class="filters" aria-label="Filters">
+  <div class="wrap">
+    <div class="seg" id="seg" role="group" aria-label="Subject"></div>
+    <div class="menus">
+      <div class="menu"><label class="sr" for="type">Type</label><select id="type"></select></div>
+      <div class="menu"><label class="sr" for="sort">Sort</label>
+        <select id="sort"><option value="shelf">Featured</option><option value="new">Newest</option><option value="az">A–Z</option></select></div>
+    </div>
+  </div>
+</nav>
+
+<main><div class="wrap" id="results" aria-live="polite"></div></main>
+
+<footer>
+  <div class="wrap">
+    <span id="updated"></span>
+    <span><button class="linkbtn" id="copyLink" type="button">Copy link to this view</button> &nbsp;·&nbsp; <button class="linkbtn" id="librarianLink" type="button">Librarian</button></span>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-label="Librarian">
+  <button id="aAdd" type="button">＋ Add</button>
+  <button id="aSync" type="button">Check GitHub</button>
+  <label><input type="checkbox" id="aShowHidden"> Show hidden</label>
+  <button id="aSettings" type="button">Settings</button>
+  <button id="aDownload" type="button">Download</button>
+  <span class="sep"></span>
+  <button class="save" id="aSave" type="button">Save <span class="count" id="dirty" hidden></span></button>
+  <button id="aOut" type="button">Sign out</button>
+</div>
+
+<dialog id="dlgSignIn">
+  <form method="dialog" id="signInForm">
+    <h2>Librarian</h2>
+    <p>Paste a GitHub fine-grained token with Contents read and write access to this repository. It stays in this browser only.</p>
+    <div class="f">
+      <label class="full">Repository <input id="siRepo" required></label>
+      <label class="full">Token <input id="siToken" type="password" autocomplete="off" required></label>
+    </div>
+    <p class="msg" id="siMsg"></p>
+    <div class="actions">
+      <button class="pill secondary" value="cancel" formnovalidate>Cancel</button>
+      <button class="pill" id="siGo" value="ok">Sign in</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgEdit">
+  <form method="dialog" id="editForm">
+    <h2 id="edHead">Edit</h2>
+    <div class="f">
+      <label>Title <input id="edTitle" required></label>
+      <label>Subtitle <input id="edName"></label>
+      <label class="full">Description <textarea id="edDesc"></textarea></label>
+      <label class="full">Link <input id="edUrl" placeholder="https://je2950.github.io/…" required></label>
+      <label class="full">Or upload a single HTML file <input id="edFile" type="file" accept=".html,.htm,text/html"></label>
+      <label>Subject <select id="edSubject"></select></label>
+      <label>Type <select id="edType"></select></label>
+      <label>Year groups <input id="edYears" placeholder="Years 4–6"></label>
+      <label>Status <input id="edStatus" placeholder="In progress"></label>
+      <label class="full">Tags <input id="edTags" placeholder="CE Level 1, vocabulary"></label>
+      <label>Picture <input id="edImage" placeholder="optional: img/tools/…jpg"></label>
+      <label>GitHub repo <input id="edRepo"></label>
+      <label>Date added <input id="edAdded" type="date"></label>
+      <label class="check"><input type="checkbox" id="edHidden"> Hidden from pupils</label>
+    </div>
+    <p class="msg" id="edMsg"></p>
+    <div class="actions">
+      <button class="pill danger left" id="edDelete" type="button">Delete</button>
+      <button class="pill secondary" value="cancel" formnovalidate>Cancel</button>
+      <button class="pill" value="ok">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgSettings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <p>Repos listed here are never added by the hourly check. One per line.</p>
+    <div class="f"><label class="full">Never list <textarea id="stIgnore" style="min-height:240px;font-family:ui-monospace,Menlo,monospace;font-size:13px"></textarea></label></div>
+    <div class="actions">
+      <button class="pill secondary" value="cancel" formnovalidate>Cancel</button>
+      <button class="pill" value="ok">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgSync">
+  <form method="dialog">
+    <h2>Check GitHub</h2>
+    <div class="log" id="syncLog"></div>
+    <div class="actions"><button class="pill" value="ok">Close</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Offline copy of links.json; used only if links.json cannot be fetched. -->
+<script type="application/json" id="fallback">{
+  "settings": {
+    "title": "Learning Tools",
+    "owner": "JE2950",
+    "repo": "JELearningTools",
+    "branch": "main",
+    "subjects": [
+      {
+        "id": "latin",
+        "name": "Latin",
+        "code": "LAT",
+        "colour": "#e0475b",
+        "colour2": "#9b1c3a"
+      },
+      {
+        "id": "french",
+        "name": "French",
+        "code": "FRE",
+        "colour": "#4f8bff",
+        "colour2": "#2343c4"
+      },
+      {
+        "id": "geography",
+        "name": "Geography",
+        "code": "GEO",
+        "colour": "#2fc18c",
+        "colour2": "#0b7a63"
+      },
+      {
+        "id": "english",
+        "name": "English & Pre-test",
+        "code": "ENG",
+        "colour": "#a07bff",
+        "colour2": "#5b35c9"
+      },
+      {
+        "id": "general",
+        "name": "Across subjects",
+        "code": "GEN",
+        "colour": "#ffb340",
+        "colour2": "#ea6a12"
+      },
+      {
+        "id": "new",
+        "name": "New arrivals",
+        "code": "NEW",
+        "colour": "#3cc3e6",
+        "colour2": "#1c6fd0"
+      }
+    ],
+    "types": [
+      "Game",
+      "Reference",
+      "Revision",
+      "Tutor",
+      "Video",
+      "Quiz",
+      "Tool"
+    ],
+    "ignore": [
+      "JELearningTools",
+      "Latinbeyond",
+      "PrepLife",
+      "wedding-site",
+      "wedding-site2",
+      "JETutoring",
+      "LUDGROVEAWARD",
+      "Ludgrove",
+      "prep-school-hub",
+      "class_grouping_clustered",
+      "class_grouping_4",
+      "class-grouping-generator",
+      "SchoolSignOutSystem",
+      "grammaticusapp",
+      "onlyconnect",
+      "ce-latin-sentence-maker-v2",
+      "Escape-room",
+      "Escaperoom2"
+    ]
+  },
+  "updated": "2026-12-04",
+  "items": [
+    {
+      "id": "fuga-romana",
+      "title": "Minecraft style Escape Room L1",
+      "name": "Fuga Romana",
+      "desc": "Escape room game for CE Level 1 Latin.",
+      "url": "https://je2950.github.io/escaperoom3/",
+      "subject": "latin",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "CE Level 1",
+        "escape room"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "escaperoom3",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "ce-wordlist",
+      "title": "CE Wordlist + Grammar reference",
+      "name": "Latin, made clearer.",
+      "desc": "The CE vocabulary list with a grammar reference.",
+      "url": "https://je2950.github.io/CEWORDLIST/",
+      "subject": "latin",
+      "type": "Reference",
+      "years": "",
+      "tags": [
+        "vocabulary",
+        "grammar",
+        "CE"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "CEWORDLIST",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "urbs-sepulta",
+      "title": "More extensive escape room style game L1",
+      "name": "Urbs Sepulta",
+      "desc": "3D Latin mystery game for CE Level 1.",
+      "url": "https://je2950.github.io/Escaperoom4/",
+      "subject": "latin",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "CE Level 1",
+        "escape room"
+      ],
+      "status": "In progress",
+      "hidden": false,
+      "repo": "Escaperoom4",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "bass-psl",
+      "title": "Prep School Latin - Robert Bass",
+      "name": "Prep School Latin — Interactive Edition",
+      "desc": "All rights to Robert Bass for this excellent textbook, adapted here as a web page for on-the-go revision use.",
+      "url": "https://je2950.github.io/BASSPSL/#p1",
+      "subject": "latin",
+      "type": "Revision",
+      "years": "",
+      "tags": [
+        "textbook",
+        "Bass",
+        "CE"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "BASSPSL",
+      "added": "2026-11-04"
+    },
+    {
+      "id": "translation-tutor",
+      "title": "Translation Tutor",
+      "name": "Translation Tutor — Latin",
+      "desc": "Type a Latin or English sentence and work through the translation one step at a time. CE vocabulary and grammar only.",
+      "url": "https://je2950.github.io/TranslationTutor.v1/",
+      "subject": "latin",
+      "type": "Tutor",
+      "years": "",
+      "tags": [
+        "CE Level 1",
+        "translation"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "TranslationTutor.v1",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "bibliotheca",
+      "title": "Bibliotheca",
+      "name": "The Latin library",
+      "desc": "First-person 3D library for CE Latin grammar and vocabulary.",
+      "url": "https://je2950.github.io/TheLibrary/",
+      "subject": "latin",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "grammar",
+        "vocabulary",
+        "3D"
+      ],
+      "status": "In progress",
+      "hidden": false,
+      "repo": "TheLibrary",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "ad-villam",
+      "title": "Ad Villam",
+      "name": "A tour of a Roman villa",
+      "desc": "Animated tour of a Roman villa. Chapter 19 vocabulary: first declension nouns.",
+      "url": "https://je2950.github.io/nounsanimation/",
+      "subject": "latin",
+      "type": "Video",
+      "years": "",
+      "tags": [
+        "nouns",
+        "first declension",
+        "vocabulary"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "nounsanimation",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "revision-page",
+      "title": "Latin Revision Page",
+      "name": "Exercise-book revision page",
+      "desc": "Choose up to six topics from Prep School Latin Levels 1 to 3 and lay them out on a double page.",
+      "url": "https://je2950.github.io/RevisionPage/",
+      "subject": "latin",
+      "type": "Revision",
+      "years": "",
+      "tags": [
+        "CE Level 1",
+        "CE Level 2",
+        "CE Level 3",
+        "Bass"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "RevisionPage",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "french-verbs",
+      "title": "French verbs",
+      "name": "La Cuisine de Chef Gaston",
+      "desc": "Verb game set in Chef Gaston's kitchen.",
+      "url": "https://je2950.github.io/Frenchverbs1/",
+      "subject": "french",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "verbs",
+        "conjugation"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "Frenchverbs1",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "french-mini-games",
+      "title": "French mini games",
+      "name": "Les Mini-Jeux Français",
+      "desc": "Adjectival agreements, school vocabulary, and prepositions/directions",
+      "url": "https://je2950.github.io/frenchminigames/",
+      "subject": "french",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "adjectives",
+        "school subjects",
+        "prepositions",
+        "directions"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "frenchminigames",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "le-petit-bistro",
+      "title": "Le petit Bistro",
+      "name": "Le Petit Bistro",
+      "desc": "Numbers, food, conversational practice. Single player mode works well, multiplayer in development.",
+      "url": "https://je2950.github.io/lebistro/",
+      "subject": "french",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "numbers",
+        "food",
+        "ordering",
+        "speaking"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "lebistro",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "rivers",
+      "title": "Rivers",
+      "name": "Source to Sea: The Great Pebble Escape",
+      "desc": "Rivers game: follow a pebble from source to sea.",
+      "url": "https://je2950.github.io/geogriversgame1/",
+      "subject": "geography",
+      "type": "Game",
+      "years": "Year 7",
+      "tags": [
+        "rivers",
+        "physical geography"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "geogriversgame1",
+      "added": "2026-10-04"
+    },
+    {
+      "id": "vocabulary",
+      "title": "Vocabulary",
+      "name": "The Enchanted Block Tower",
+      "desc": "Word definitions in ISEB Common Pre-test style.",
+      "url": "https://je2950.github.io/VOCAB/",
+      "subject": "english",
+      "type": "Game",
+      "years": "Year 6",
+      "tags": [
+        "ISEB Pre-test",
+        "vocabulary",
+        "definitions"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "VOCAB",
+      "added": "2026-11-04"
+    },
+    {
+      "id": "vr-nvr",
+      "title": "VR & NVR",
+      "name": "Station Zero",
+      "desc": "Verbal and non-verbal reasoning questions. Choose your topics.",
+      "url": "https://je2950.github.io/VR/",
+      "subject": "english",
+      "type": "Game",
+      "years": "Years 4–6",
+      "tags": [
+        "ISEB Pre-test",
+        "verbal reasoning",
+        "non-verbal reasoning"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "VR",
+      "added": "2026-11-04"
+    },
+    {
+      "id": "pedantry",
+      "title": "Pedantry. For the best of times.",
+      "name": "Pedantry, the Game",
+      "desc": "Grammar games: less or fewer, I, me or myself, and more.",
+      "url": "https://je2950.github.io/Pedantry/",
+      "subject": "english",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "grammar",
+        "usage"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "Pedantry",
+      "added": "2026-11-04"
+    },
+    {
+      "id": "net-to-cube",
+      "title": "Net to cube",
+      "name": "One net, one cube",
+      "desc": "Fold a net into a cube.",
+      "url": "tools/one_net_one_cube.html",
+      "subject": "english",
+      "type": "Tool",
+      "years": "",
+      "tags": [
+        "ISEB Pre-test",
+        "non-verbal reasoning",
+        "nets",
+        "cubes"
+      ],
+      "status": "",
+      "hidden": true,
+      "repo": "",
+      "added": "2026-11-22"
+    },
+    {
+      "id": "cryptics",
+      "title": "Cryptics, the Game",
+      "name": "The Cruciverbal Society",
+      "desc": "Cryptic crossword clues. Pick the indicator, then the definition, then the first letter.",
+      "url": "https://je2950.github.io/Cryptics/",
+      "subject": "english",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "cryptic crosswords",
+        "scholarship",
+        "wordplay"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "Cryptics",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "lexicon-isle",
+      "title": "The Lexicon Isle",
+      "name": "A verbal reasoning adventure",
+      "desc": "Point-and-click verbal reasoning adventure. Find the stolen words in six places on the island.",
+      "url": "https://je2950.github.io/TheLexiconIsle/",
+      "subject": "english",
+      "type": "Game",
+      "years": "Years 4–6",
+      "tags": [
+        "ISEB Pre-test",
+        "verbal reasoning"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "TheLexiconIsle",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "synonym-studio",
+      "title": "Synonym Studio",
+      "name": "Thesaurus and dictionary activities",
+      "desc": "Ten thesaurus units and ten dictionary units for creative writing.",
+      "url": "https://je2950.github.io/CreativeWriting/",
+      "subject": "english",
+      "type": "Tool",
+      "years": "",
+      "tags": [
+        "creative writing",
+        "synonyms",
+        "thesaurus",
+        "dictionary"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "CreativeWriting",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "word-jumble",
+      "title": "Word Jumble",
+      "name": "Mr Easton's Word Jumble",
+      "desc": "Sort words into parts of speech.",
+      "url": "https://je2950.github.io/POS/",
+      "subject": "english",
+      "type": "Game",
+      "years": "",
+      "tags": [
+        "parts of speech",
+        "nouns",
+        "verbs",
+        "adjectives"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "POS",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "ludus",
+      "title": "Ludus",
+      "name": "Live class quiz",
+      "desc": "Join a live class quiz with the code on the board.",
+      "url": "https://playludus.co.uk/",
+      "subject": "general",
+      "type": "Quiz",
+      "years": "",
+      "tags": [
+        "Latin",
+        "French",
+        "Geography",
+        "quiz"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "PlayLudus",
+      "added": "2026-12-04"
+    },
+    {
+      "id": "explainers",
+      "title": "Explainer Videos",
+      "name": "Short animated explainers",
+      "desc": "Short animated explainer videos.",
+      "url": "https://je2950.github.io/explainers/",
+      "subject": "general",
+      "type": "Video",
+      "years": "",
+      "tags": [
+        "videos"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "explainers",
+      "added": "2026-12-04"
+    }
+  ]
+}</script>
+
+<script>
+(function(){
+"use strict";
+
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) n.append(k.nodeType ? k : document.createTextNode(k));
+  return n;
+};
+const norm = s => (s || "").toString().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ");
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "item";
+const today = () => new Date().toISOString().slice(0, 10);
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+function toast(msg, ms = 2600){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), ms);
+}
+const b64 = str => btoa(unescape(encodeURIComponent(str)));
+const unb64 = str => decodeURIComponent(escape(atob(str.replace(/\n/g, ""))));
+
+let DATA = null;
+const S = { q: "", shelf: "all", type: "all", sort: "shelf", showHidden: false, admin: false, dirty: 0 };
+const LS_TOKEN = "jelt.token", LS_REPO = "jelt.repo";
+const subjects = () => DATA.settings.subjects;
+const subj = id => subjects().find(s => s.id === id) || { id, name: id, colour: "#8e8e93", colour2: "#636366" };
+
+/* Load: live links.json from GitHub, else the copy beside this page, else the offline copy above. */
+async function load(){
+  const fb = JSON.parse($("#fallback").textContent), st = fb.settings || {};
+  for (const url of [`https://raw.githubusercontent.com/${st.owner}/${st.repo}/${st.branch || "main"}/links.json`, "links.json"]) {
+    try { const r = await fetch(url + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { DATA = await r.json(); break; } } catch(e) {}
+  }
+  if (!DATA) DATA = fb;
+  DATA.items.forEach(i => { if (!i.id) i.id = slug(i.title); });
+}
+
+function readURL(){
+  const p = new URLSearchParams(location.search);
+  S.q = p.get("q") || ""; S.shelf = p.get("shelf") || "all"; S.type = p.get("type") || "all"; S.sort = p.get("sort") || "shelf";
+}
+function writeURL(){
+  const p = new URLSearchParams();
+  if (S.q) p.set("q", S.q);
+  if (S.shelf !== "all") p.set("shelf", S.shelf);
+  if (S.type !== "all") p.set("type", S.type);
+  if (S.sort !== "shelf") p.set("sort", S.sort);
+  const qs = p.toString();
+  history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+}
+
+const visibleItems = () => DATA.items.filter(i => !i.hidden || (S.admin && S.showHidden));
+const haystack = i => norm([i.title, i.name, i.desc, (i.tags || []).join(" "), i.years, i.type, subj(i.subject).name, i.status].join(" "));
+function score(i, terms){
+  const t = norm(i.title + " " + i.name), h = haystack(i); let s = 0;
+  for (const term of terms) {
+    if (!h.includes(term)) return -1;
+    if (t.includes(term)) s += 3;
+    if ((i.tags || []).some(x => norm(x).includes(term))) s += 2;
+    s += 1;
+  }
+  return s;
+}
+function query(){
+  const terms = norm(S.q).split(/\s+/).filter(Boolean);
+  const list = visibleItems().map((i, idx) => ({ i, idx, s: terms.length ? score(i, terms) : 0 }))
+    .filter(x => x.s >= 0)
+    .filter(x => S.shelf === "all" || x.i.subject === S.shelf)
+    .filter(x => S.type === "all" || x.i.type === S.type);
+  if (S.sort === "new") list.sort((a, b) => (b.i.added || "").localeCompare(a.i.added || "") || a.idx - b.idx);
+  else if (S.sort === "az") list.sort((a, b) => a.i.title.localeCompare(b.i.title, "en", { sensitivity: "base" }));
+  else if (terms.length) list.sort((a, b) => b.s - a.s || a.idx - b.idx);
+  return { list: list.map(x => x.i), terms };
+}
+const isNew = i => i.added && (Date.now() - new Date(i.added + "T00:00:00").getTime()) / 864e5 <= 21;
+
+/* Line icons used on a card until it has a picture. */
+const GLYPHS = {
+  latin: '<path d="M10 14h44M14 14l4-6h28l4 6M16 20h32M20 20v30M28 20v30M36 20v30M44 20v30M14 50h36M10 56h44"/>',
+  french: '<path d="M12 14h40a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H30l-10 9v-9h-8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z"/><path d="M22 30h20M22 37h12"/>',
+  geography: '<circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><path d="M10 32h44M14 21h36M14 43h36"/>',
+  english: '<path d="M32 18c-6-4-14-5-22-4v34c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4zM32 18v34"/><path d="M16 24h10M16 31h10M38 24h10M38 31h10"/>',
+  general: '<rect x="12" y="12" width="17" height="17" rx="5"/><rect x="35" y="12" width="17" height="17" rx="5"/><rect x="12" y="35" width="17" height="17" rx="5"/><rect x="35" y="35" width="17" height="17" rx="5"/>',
+  new: '<path d="M32 8c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18zM50 40c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8z"/>'
+};
+const glyph = id => `<svg class="glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPHS[id] || GLYPHS.general}</svg>`;
+
+/* Card picture: the tool's own Gemini image, else its subject's, else a subject-coloured gradient. */
+const missing = new Set();
+function media(i){
+  const s = subj(i.subject);
+  const hsh = [...i.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const m = el("div", { class: "media", style: `--c1:${s.colour};--c2:${s.colour2 || s.colour};--ang:${115 + hsh % 50}deg;--hue:${(hsh % 21) - 10}deg` });
+  m.insertAdjacentHTML("beforeend", glyph(i.subject));
+  const tries = [i.image, `img/tools/${i.id}.jpg`, `img/shelves/${i.subject}.jpg`].filter(u => u && !missing.has(u));
+  if (tries.length) {
+    const img = el("img", { alt: "", loading: "lazy", decoding: "async", src: tries[0] });
+    img.addEventListener("load", () => { img.classList.add("ready"); const g = m.querySelector(".glyph"); if (g) g.style.opacity = 0; });
+    img.addEventListener("error", () => {
+      missing.add(img.getAttribute("src"));
+      const next = tries.find(u => !missing.has(u));
+      if (next) img.src = next; else img.remove();
+    });
+    m.append(img);
+  }
+  if (isNew(i)) m.append(el("span", { class: "badge" }, "New"));
+  if (i.status) m.append(el("span", { class: "badge status" }, i.status));
+  return m;
+}
+function card(i){
+  const s = subj(i.subject);
+  const external = /^https?:/i.test(i.url);
+  const kicker = [i.type, i.years].filter(Boolean).join(" · ");
+  return el("article", { class: "card" + (i.hidden ? " is-hidden" : ""), style: `--k:${s.colour}` },
+    media(i),
+    el("div", { class: "info" },
+      kicker ? el("div", { class: "kicker" }, kicker) : null,
+      el("h3", {}, el("a", { href: i.url, target: external ? "_blank" : null, rel: external ? "noopener" : null }, i.title)),
+      i.name && i.name !== i.title ? el("p", { class: "sub" }, i.name) : null,
+      i.desc ? el("p", { class: "desc" }, i.desc) : null,
+      (i.tags || []).length ? el("div", { class: "tags" }, i.tags.slice(0, 3).map(t => el("span", { class: "tag" }, t))) : null),
+    el("div", { class: "tools" },
+      el("button", { type: "button", title: "Move earlier", onclick: () => move(i, -1) }, "←"),
+      el("button", { type: "button", title: "Move later", onclick: () => move(i, 1) }, "→"),
+      el("button", { type: "button", onclick: () => { i.hidden = !i.hidden; markDirty(); render(); } }, i.hidden ? "Show" : "Hide"),
+      el("button", { type: "button", onclick: () => openEditor(i) }, "Edit")));
+}
+
+function renderSeg(){
+  const box = $("#seg"); box.innerHTML = "";
+  const counts = {}; visibleItems().forEach(i => counts[i.subject] = (counts[i.subject] || 0) + 1);
+  [{ id: "all", name: "All" }, ...subjects().filter(s => counts[s.id] || s.id === S.shelf)].forEach(s => box.append(el("button", {
+    type: "button", "aria-pressed": String(S.shelf === s.id), onclick: () => { S.shelf = s.id; update(); scrollToResults(); }
+  }, s.id !== "all" ? el("span", { class: "dot", style: `background:${s.colour}` }) : null, s.name)));
+}
+function renderTypes(){
+  const sel = $("#type"), keep = S.type;
+  sel.innerHTML = ""; sel.append(el("option", { value: "all" }, "All types"));
+  const present = new Set(visibleItems().map(i => i.type).filter(Boolean));
+  (DATA.settings.types || []).filter(t => present.has(t)).forEach(t => sel.append(el("option", { value: t }, t)));
+  sel.value = present.has(keep) ? keep : "all"; S.type = sel.value;
+}
+function section(title, count, items, more){
+  return el("section", { class: "section reveal" },
+    el("div", { class: "sec-head" }, el("h2", {}, title, count != null ? el("small", {}, String(count)) : null),
+      more ? el("button", { class: "more", type: "button", onclick: more }, "See all ›") : null),
+    el("div", { class: "grid" }, items.map(card)));
+}
+function rail(title, items){
+  const r = el("div", { class: "rail" }, items.map(card));
+  const prev = el("button", { type: "button", "aria-label": "Previous", onclick: () => r.scrollBy({ left: -r.clientWidth * .8, behavior: "smooth" }) }, "‹");
+  const next = el("button", { type: "button", "aria-label": "Next", onclick: () => r.scrollBy({ left: r.clientWidth * .8, behavior: "smooth" }) }, "›");
+  const sync = () => { prev.disabled = r.scrollLeft < 8; next.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 8; };
+  r.addEventListener("scroll", sync, { passive: true }); requestAnimationFrame(sync);
+  return el("section", { class: "section reveal" }, el("div", { class: "sec-head" }, el("h2", {}, title), el("div", { class: "rail-nav" }, prev, next)), r);
+}
+function render(){
+  renderSeg();
+  const { list, terms } = query();
+  const out = $("#results"); out.innerHTML = "";
+  if (!list.length) {
+    out.append(el("div", { class: "empty" }, el("h2", {}, "No results"), el("p", {}, "Try another word, or clear the filters."),
+      el("button", { class: "pill", type: "button", onclick: () => { S.q = ""; S.shelf = "all"; S.type = "all"; $("#q").value = ""; update(); } }, "Clear")));
+  } else if (S.sort === "shelf" && !terms.length && S.shelf === "all" && S.type === "all") {
+    const fresh = list.filter(isNew).sort((a, b) => (b.added || "").localeCompare(a.added || "")).slice(0, 8);
+    if (fresh.length >= 2) out.append(rail("New", fresh));
+    const order = subjects().map(s => s.id);
+    [...new Set(list.map(i => i.subject))].sort((a, b) => ((order.indexOf(a) + 1) || 99) - ((order.indexOf(b) + 1) || 99)).forEach(id => {
+      const items = list.filter(i => i.subject === id);
+      out.append(section(subj(id).name, items.length, items.slice(0, 8), items.length > 8 ? () => { S.shelf = id; update(); scrollToResults(); } : null));
+    });
+  } else {
+    const title = terms.length ? `Results for “${S.q.trim()}”` : S.shelf === "all" ? (S.type === "all" ? "All tools" : S.type) : subj(S.shelf).name;
+    out.append(section(title, list.length, list));
+  }
+  const d = DATA.updated ? new Date(DATA.updated + "T00:00:00") : null;
+  $("#updated").textContent = `${visibleItems().length} tools` + (d ? ` · Updated ${d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}` : "");
+}
+function update(){ renderTypes(); writeURL(); render(); $("#searchBox").classList.toggle("has", !!S.q); }
+function scrollToResults(){
+  const top = $("main").getBoundingClientRect().top + scrollY - 130;
+  if (scrollY > top) scrollTo({ top, behavior: "smooth" });
+}
+
+function bindPublic(){
+  const q = $("#q");
+  q.value = S.q; $("#sort").value = S.sort;
+  let t;
+  q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { S.q = q.value; update(); }, 90); });
+  q.addEventListener("keydown", e => { if (e.key === "Escape") { q.value = ""; S.q = ""; update(); } });
+  $("#clearQ").addEventListener("click", () => { q.value = ""; S.q = ""; update(); q.focus(); });
+  $("#type").addEventListener("change", e => { S.type = e.target.value; update(); });
+  $("#sort").addEventListener("change", e => { S.sort = e.target.value; update(); });
+  $("#barSearch").addEventListener("click", () => { scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => q.focus(), 350); });
+  document.addEventListener("keydown", e => {
+    if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && !/input|textarea|select/i.test(document.activeElement.tagName) && !document.querySelector("dialog[open]")) {
+      e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); q.focus();
+    }
+  });
+  const bar = $("#bar"), box = $("#searchBox");
+  const filters = $(".filters");
+  const onScroll = () => { bar.classList.toggle("scrolled", box.getBoundingClientRect().bottom < 52); filters.classList.toggle("stuck", filters.getBoundingClientRect().top <= 52.5 && scrollY > 200); };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  $("#copyLink").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.href); toast("Link copied"); } catch(e) { prompt("Copy this link", location.href); }
+  });
+  const themeBtn = $("#themeBtn"), root = document.documentElement;
+  const applyTheme = (t, save) => {
+    root.setAttribute("data-theme", t);
+    themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", t === "dark" ? "#000000" : "#fbfbfd"));
+    if (save) store.set("jelt.theme", t);
+  };
+  applyTheme(root.getAttribute("data-theme") || "light", false);
+  themeBtn.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { if (!store.get("jelt.theme")) applyTheme(e.matches ? "dark" : "light", false); });
+  $("#librarianLink").addEventListener("click", () => S.admin ? toast("Already signed in") : openSignIn());
+}
+
+/* GitHub */
+const GH = {
+  get repo(){ return store.get(LS_REPO) || `${DATA.settings.owner}/${DATA.settings.repo}`; },
+  get token(){ return store.get(LS_TOKEN); },
+  async call(path, opts = {}){
+    const r = await fetch("https://api.github.com" + path, { ...opts,
+      headers: { Accept: "application/vnd.github+json", ...(this.token ? { Authorization: "Bearer " + this.token } : {}), ...(opts.headers || {}) } });
+    if (!r.ok) { const e = new Error(`${r.status} ${path}`); e.status = r.status; throw e; }
+    return r.status === 204 ? null : r.json();
+  },
+  async getFile(path){
+    try { return await this.call(`/repos/${this.repo}/contents/${encodeURI(path)}?ref=${DATA.settings.branch || "main"}&t=${Date.now()}`); }
+    catch(e) { if (e.status === 404) return null; throw e; }
+  },
+  putFile(path, base64, message, sha){
+    return this.call(`/repos/${this.repo}/contents/${encodeURI(path)}`, { method: "PUT",
+      body: JSON.stringify({ message, content: base64, branch: DATA.settings.branch || "main", ...(sha ? { sha } : {}) }) });
+  }
+};
+
+/* Librarian */
+function openSignIn(){ $("#siRepo").value = GH.repo; $("#siToken").value = ""; $("#siMsg").textContent = ""; $("#dlgSignIn").showModal(); }
+$("#signInForm").addEventListener("submit", async e => {
+  if (e.submitter && e.submitter.value === "cancel") return;
+  e.preventDefault();
+  const repo = $("#siRepo").value.trim(), token = $("#siToken").value.trim();
+  $("#siMsg").textContent = "Checking…";
+  store.set(LS_REPO, repo); store.set(LS_TOKEN, token);
+  try {
+    const r = await GH.call(`/repos/${repo}`);
+    if (!r.permissions || !r.permissions.push) throw new Error("This token cannot write to " + repo + ".");
+    $("#dlgSignIn").close(); enterAdmin();
+  } catch(err) {
+    store.del(LS_TOKEN);
+    $("#siMsg").textContent = err.status === 401 ? "GitHub did not accept that token." : err.status === 404 ? "Repository not found, or the token cannot see it." : err.message;
+  }
+});
+function enterAdmin(){ S.admin = true; document.body.classList.add("admin"); update(); }
+$("#aOut").addEventListener("click", () => {
+  if (S.dirty && !confirm("You have unsaved changes. Sign out anyway?")) return;
+  store.del(LS_TOKEN); S.admin = false; S.showHidden = false; $("#aShowHidden").checked = false;
+  document.body.classList.remove("admin"); update();
+});
+$("#aShowHidden").addEventListener("change", e => { S.showHidden = e.target.checked; update(); });
+function markDirty(){ S.dirty++; const d = $("#dirty"); d.hidden = false; d.textContent = S.dirty; }
+addEventListener("beforeunload", e => { if (S.admin && S.dirty) { e.preventDefault(); e.returnValue = ""; } });
+function move(i, dir){
+  const same = DATA.items.filter(x => x.subject === i.subject), other = same[same.indexOf(i) + dir];
+  if (!other) return;
+  const a = DATA.items.indexOf(i), b = DATA.items.indexOf(other);
+  [DATA.items[a], DATA.items[b]] = [DATA.items[b], DATA.items[a]];
+  markDirty(); render();
+}
+
+let editing = null;
+const fillSelect = (sel, opts) => { sel.innerHTML = ""; opts.forEach(([v, t]) => sel.append(el("option", { value: v }, t))); };
+function openEditor(item){
+  editing = item || null;
+  const i = item || { title: "", name: "", desc: "", url: "", subject: S.shelf !== "all" ? S.shelf : subjects()[0].id, type: "Game", years: "", tags: [], status: "", hidden: false, repo: "", added: today() };
+  $("#edHead").textContent = item ? "Edit" : "Add a tool";
+  fillSelect($("#edSubject"), subjects().map(s => [s.id, s.name]));
+  fillSelect($("#edType"), (DATA.settings.types || []).map(t => [t, t]));
+  $("#edTitle").value = i.title; $("#edName").value = i.name || ""; $("#edDesc").value = i.desc || "";
+  $("#edUrl").value = i.url; $("#edSubject").value = i.subject; $("#edType").value = i.type || "Tool";
+  $("#edYears").value = i.years || ""; $("#edStatus").value = i.status || ""; $("#edTags").value = (i.tags || []).join(", ");
+  $("#edImage").value = i.image || ""; $("#edRepo").value = i.repo || ""; $("#edAdded").value = i.added || today(); $("#edHidden").checked = !!i.hidden;
+  $("#edFile").value = ""; $("#edMsg").textContent = "";
+  $("#edDelete").style.visibility = item ? "visible" : "hidden";
+  $("#dlgEdit").showModal();
+}
+$("#aAdd").addEventListener("click", () => openEditor(null));
+$("#edFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const path = "tools/" + f.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "_");
+  $("#edMsg").textContent = "Uploading…";
+  try {
+    const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+    const existing = await GH.getFile(path);
+    await GH.putFile(path, dataUrl.split(",")[1], (existing ? "Update " : "Add ") + path, existing && existing.sha);
+    $("#edUrl").value = path;
+    $("#edMsg").textContent = "Uploaded to " + path + ". Live in about a minute.";
+    if (!$("#edTitle").value) { const m = (await f.text()).match(/<title>([^<]*)<\/title>/i); if (m) $("#edTitle").value = m[1].trim(); }
+  } catch(err) { $("#edMsg").textContent = "Upload failed: " + err.message; }
+});
+$("#editForm").addEventListener("submit", e => {
+  if (e.submitter && e.submitter.value === "cancel") { editing = null; return; }
+  const v = {
+    title: $("#edTitle").value.trim(), name: $("#edName").value.trim(), desc: $("#edDesc").value.trim(),
+    url: $("#edUrl").value.trim(), subject: $("#edSubject").value, type: $("#edType").value,
+    years: $("#edYears").value.trim(), status: $("#edStatus").value.trim(),
+    tags: $("#edTags").value.split(",").map(s => s.trim()).filter(Boolean),
+    repo: $("#edRepo").value.trim(), added: $("#edAdded").value || today(), hidden: $("#edHidden").checked
+  };
+  const image = $("#edImage").value.trim();
+  if (editing) { Object.assign(editing, v); if (image) editing.image = image; else delete editing.image; }
+  else { let id = slug(v.title); while (DATA.items.some(x => x.id === id)) id += "-2"; DATA.items.push({ id, ...v, ...(image ? { image } : {}) }); }
+  editing = null; markDirty(); update();
+});
+$("#edDelete").addEventListener("click", () => {
+  if (!editing || !confirm(`Delete “${editing.title}”?`)) return;
+  if (editing.repo) {
+    const ig = DATA.settings.ignore || (DATA.settings.ignore = []);
+    if (!ig.some(x => x.toLowerCase() === editing.repo.toLowerCase())) ig.push(editing.repo);
+  }
+  DATA.items.splice(DATA.items.indexOf(editing), 1);
+  editing = null; $("#dlgEdit").close("cancel"); markDirty(); update();
+});
+$("#aSettings").addEventListener("click", () => { $("#stIgnore").value = (DATA.settings.ignore || []).join("\n"); $("#dlgSettings").showModal(); });
+$("#dlgSettings").addEventListener("close", () => {
+  if ($("#dlgSettings").returnValue !== "ok") return;
+  DATA.settings.ignore = $("#stIgnore").value.split(/\n+/).map(s => s.trim()).filter(Boolean); markDirty();
+});
+$("#aDownload").addEventListener("click", () => {
+  const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(DATA, null, 2) + "\n"], { type: "application/json" })), download: "links.json" });
+  document.body.append(a); a.click(); a.remove();
+});
+/* Save: copy the live links.json into backups/ first, then replace it. */
+$("#aSave").addEventListener("click", async () => {
+  const btn = $("#aSave"); btn.disabled = true;
+  try {
+    DATA.updated = today();
+    const live = await GH.getFile("links.json");
+    if (live) {
+      const stamp = new Date().toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15);
+      await GH.putFile(`backups/links-${stamp}.json`, live.content.replace(/\n/g, ""), "Back up links.json before save");
+    }
+    await GH.putFile("links.json", b64(JSON.stringify(DATA, null, 2) + "\n"), "Update catalogue", live && live.sha);
+    S.dirty = 0; $("#dirty").hidden = true; render();
+    toast("Saved. Live in a few minutes.", 3500);
+  } catch(err) {
+    toast("Save failed: " + err.message + (err.status === 409 ? ". Reload and try again." : ""), 6000);
+  } finally { btn.disabled = false; }
+});
+
+/* Check GitHub for new repos: the same rules as the hourly workflow. */
+const decodeEntities = s => { const t = document.createElement("textarea"); t.innerHTML = s; return t.value; };
+function guessType(text){
+  if (/\b(video|animation|animated)\b/i.test(text)) return "Video";
+  if (/\bquiz\b/i.test(text)) return "Quiz";
+  if (/\b(game|escape|adventure|quest|play)\b/i.test(text)) return "Game";
+  if (/\b(revision|revise)\b/i.test(text)) return "Revision";
+  return "Tool";
+}
+$("#aSync").addEventListener("click", async () => {
+  const log = $("#syncLog"); log.textContent = ""; $("#dlgSync").showModal();
+  const say = s => { log.textContent += s + "\n"; log.scrollTop = log.scrollHeight; };
+  const owner = DATA.settings.owner, self = (DATA.settings.repo || "").toLowerCase();
+  const listed = new Set(DATA.items.map(i => (i.repo || "").toLowerCase()).filter(Boolean));
+  const ignore = new Set((DATA.settings.ignore || []).map(s => s.toLowerCase()));
+  try {
+    say("Reading repos for " + owner + "…");
+    const repos = [];
+    for (let page = 1; ; page++) { const b = await GH.call(`/users/${owner}/repos?per_page=100&page=${page}&type=owner`); repos.push(...b); if (b.length < 100) break; }
+    const fresh = repos.filter(r => !r.private && !r.fork && !r.archived && r.has_pages &&
+      r.name.toLowerCase() !== self && !listed.has(r.name.toLowerCase()) && !ignore.has(r.name.toLowerCase()));
+    say(`${repos.length} repos. ${fresh.length} new with a live page.`);
+    for (const r of fresh) {
+      let title = r.name, desc = r.description || "", url = `https://${owner.toLowerCase()}.github.io/${r.name}/`;
+      try { const p = await GH.call(`/repos/${owner}/${r.name}/pages`); if (p && p.html_url) url = p.html_url; } catch(e) {}
+      try {
+        const html = unb64((await GH.call(`/repos/${owner}/${r.name}/contents/index.html`)).content);
+        const m = html.match(/<title[^>]*>([^<]*)<\/title>/i); if (m && m[1].trim()) title = decodeEntities(m[1].trim());
+        const d = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i); if (!desc && d) desc = decodeEntities(d[1]);
+      } catch(e) {}
+      let id = slug(title); while (DATA.items.some(x => x.id === id)) id += "-2";
+      DATA.items.push({ id, title, name: "", desc, url, subject: "new", type: guessType(title + " " + desc), years: "", tags: [], status: "", hidden: false, repo: r.name, added: today() });
+      say("+ " + r.name + "  →  " + title);
+    }
+    if (fresh.length) { markDirty(); update(); say("\nAdded to New arrivals. Press Save to keep them."); } else say("Nothing new.");
+  } catch(err) { say("Failed: " + err.message); }
+});
+
+(async function start(){
+  readURL();
+  await load();
+  bindPublic();
+  update();
+  if (GH.token) { try { const r = await GH.call(`/repos/${GH.repo}`); if (r.permissions && r.permissions.push) enterAdmin(); } catch(e) {} }
+})();
+})();
+</script>
+</body>
+</html>

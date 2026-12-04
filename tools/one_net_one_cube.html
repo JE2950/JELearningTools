@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One net, one cube</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#EEF1F6}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#14213D}
+#app{width:1280px;height:820px;display:flex;transform-origin:center center;flex:0 0 auto}
+.stage{position:relative;flex:0 0 780px;width:780px;height:780px;margin:20px;border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(20,33,61,.06),0 10px 30px rgba(20,33,61,.07)}
+#world{position:absolute;left:10px;top:10px;width:760px;height:760px}
+.face{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;box-sizing:border-box;border-style:solid;border-width:2.5px;border-radius:5px;overflow:hidden}
+.num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:54px;line-height:1}
+.shade{position:absolute;inset:0;background:#0B1020}
+.lbl{position:absolute;width:200px;margin-left:-100px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:18px}
+.pill{position:absolute;left:24px;top:24px;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#14213D;color:#fff;font-size:15px;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:999px;background:#F2A541}
+.panel{flex:1;min-width:0;padding:34px 36px 26px 12px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4A5878}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;line-height:1.05}
+.sub{margin:0;font-size:16px;line-height:1.45;color:#3A4767}
+#chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#chips button{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid #C6CEDD;background:#fff;color:#14213D;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+#chips button.on{background:#14213D;color:#fff;border-color:#14213D}
+.card{background:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px rgba(20,33,61,.05)}
+#step{font-size:13px;font-weight:600;color:#4A5878}
+h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700}
+#body{margin:0;font-size:16px;line-height:1.5;color:#24304F;min-height:96px}
+.row{display:flex;gap:20px;align-items:center}
+#net{display:grid;grid-template-columns:repeat(3,40px);grid-auto-rows:40px;gap:3px;flex:0 0 auto}
+#net div{box-sizing:border-box;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;border:2px solid transparent}
+#cap{font-size:14px;line-height:1.45;color:#3A4767}
+#pairs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#pairs span{padding:6px 10px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;background:#E3E8F0;color:#4A5878}
+#pairs span.on{background:#14213D;color:#fff}
+.controls{display:flex;align-items:center;gap:10px;margin-top:auto}
+.btn{width:48px;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+#play{border:none;background:#14213D;color:#fff}
+#restart{border:1.5px solid #C6CEDD;background:#fff;color:#14213D}
+#bar{flex:1;height:8px;border-radius:999px;background:#D7DDE8;overflow:hidden;cursor:pointer}
+#fill{height:8px;background:#2F5BD3;border-radius:999px;width:0}
+.foot{margin:0;font-size:13px;line-height:1.45;color:#4A5878}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="stage">
+    <div id="world"></div>
+    <div class="pill"><i></i><span id="phase"></span></div>
+  </div>
+  <div class="panel">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="eyebrow">Maths explainer: cube nets</div>
+      <h1>One net, one cube</h1>
+      <p class="sub">Fold a cube net in any order you like. You get the same cube every time.</p>
+    </div>
+    <div id="chips"></div>
+    <div class="card">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div id="step"></div>
+        <h2 id="title"></h2>
+        <p id="body"></p>
+      </div>
+      <div class="row">
+        <div id="net" aria-label="Map of the net"></div>
+        <div style="min-width:0"><div id="cap"></div><div id="pairs"></div></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="play" type="button" aria-label="Pause"></button>
+      <button class="btn" id="restart" type="button" aria-label="Restart"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 0 2-4.7"/><path d="M3 2.5v3.5h3.5"/></svg></button>
+      <div id="bar" aria-label="Timeline"><div id="fill"></div></div>
+    </div>
+    <p class="foot">One rule: keep the numbered side facing out. Fold the other way and the numbers end up inside the cube.</p>
+  </div>
+</div>
+<script>
+var CELLS = {1:[1,1],2:[1,0],3:[0,1],4:[2,1],5:[1,2],6:[1,3]};
+var ADJ = {1:[2,3,4,5],2:[1],3:[1],4:[1],5:[1,6],6:[5]};
+var COL = {1:'#2F5BD3',2:'#F2A541',3:'#1F7A5C',4:'#C8452A',5:'#6B4FBF',6:'#F4D35E'};
+var INK = {1:'#FFFFFF',2:'#14213D',3:'#FFFFFF',4:'#FFFFFF',5:'#FFFFFF',6:'#14213D'};
+var PAIRS = [[1,6],[2,5],[3,4]];
+var FACES = [1,2,3,4,5,6];
+var TOTAL = 47;
+var SCENES = [
+  {label:'1  The net', start:0, title:'Start with a net', body:'A cube net is six squares joined along five creases. Each crease works as a hinge. We have numbered the squares 1 to 6.', cap:'The net laid flat. Five creases join the six squares.'},
+  {label:'2  Fold A', start:4, title:'Fold A: hold square 1', body:'Keep square 1 still. Fold every other square away from you along its crease until the edges meet.', cap:'Ringed: the square we hold still.'},
+  {label:'3  Opposites', start:10.5, title:'Spot the opposite pairs', body:'Two squares in a straight line with one square between them end up opposite each other. 1 faces 6, 2 faces 5 and 3 faces 4. Each pair adds to 7, like a real dice.', cap:'Highlighted: the pair that ends up opposite.'},
+  {label:'4  Fold B', start:19.5, title:'Fold B: hold square 6', body:'Unfold and start again, holding square 6 this time. The cube lands the other way up. Turn it over and it matches Fold A face for face.', cap:'Ringed: the square we hold still.'},
+  {label:'5  Fold C', start:29, title:'Fold C: hold square 3', body:'Now hold square 3. The cube faces a new direction. A quarter turn brings back the same cube.', cap:'Ringed: the square we hold still.'},
+  {label:'6  Same cube', start:38.5, title:'Three folds, one cube', body:'The creases decide which squares touch, so they also decide which squares sit opposite. Changing the fold order only changes how the cube sits on the table.', cap:'Every fold keeps these three pairs.'}
+];
+
+function I4(){return [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];}
+function mul(a,b){var r=new Array(16);for(var i=0;i<4;i++){for(var j=0;j<4;j++){var s=0;for(var k=0;k<4;k++){s+=a[i*4+k]*b[k*4+j];}r[i*4+j]=s;}}return r;}
+function T(x,y,z){return [1,0,0,x,0,1,0,y,0,0,1,z,0,0,0,1];}
+function R(ax,ay,az,th){var c=Math.cos(th),s=Math.sin(th),t=1-c;return [t*ax*ax+c,t*ax*ay-s*az,t*ax*az+s*ay,0,t*ax*ay+s*az,t*ay*ay+c,t*ay*az-s*ax,0,t*ax*az-s*ay,t*ay*az+s*ax,t*az*az+c,0,0,0,0,1];}
+function ap(m,p){return [m[0]*p[0]+m[1]*p[1]+m[2]*p[2]+m[3],m[4]*p[0]+m[5]*p[1]+m[6]*p[2]+m[7],m[8]*p[0]+m[9]*p[1]+m[10]*p[2]+m[11]];}
+function place(f){var c=CELLS[f];return [1,0,0,c[0],0,-1,0,-c[1],0,0,1,0,0,0,0,1];}
+function clamp(x){return Math.max(0,Math.min(1,x));}
+function ease(x){x=clamp(x);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+function seg(t,a,b){return clamp((t-a)/(b-a));}
+function hexRgb(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)];}
+function rgba(h,a){var c=hexRgb(h);return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')';}
+
+function buildTree(root){
+  var par={},dep={},order=[root];dep[root]=0;
+  for(var i=0;i<order.length;i++){var p=order[i];ADJ[p].forEach(function(c){if(dep[c]===undefined){dep[c]=dep[p]+1;par[c]=p;order.push(c);}});}
+  var maxD=0;order.forEach(function(f){if(dep[f]>maxD){maxD=dep[f];}});
+  return {par:par,dep:dep,order:order,maxD:maxD};
+}
+var TREES={};FACES.forEach(function(f){TREES[f]=buildTree(f);});
+
+function pose(root,prog){
+  var tr=TREES[root],total=(tr.maxD-1)*0.27+0.46,W={},F={};
+  tr.order.forEach(function(f){
+    if(f===root){W[f]=I4();}
+    else{
+      var p=tr.par[f],cp=CELLS[p],cc=CELLS[f];
+      var dx=cc[0]-cp[0],dy=-(cc[1]-cp[1]);
+      var hx=cp[0]+0.5+dx*0.5,hy=-(cp[1]+0.5)+dy*0.5;
+      var st=(tr.dep[f]-1)*0.27;
+      var th=Math.PI/2*ease((prog*total-st)/0.46);
+      var H=mul(T(hx,hy,0),mul(R(-dy,dx,0,th),T(-hx,-hy,0)));
+      W[f]=mul(W[p],H);
+    }
+    F[f]=mul(W[f],place(f));
+  });
+  return F;
+}
+
+function axisAngle(m){
+  var r00=m[0],r01=m[1],r02=m[2],r10=m[4],r11=m[5],r12=m[6],r20=m[8],r21=m[9],r22=m[10];
+  var w,x,y,z,s,tr=r00+r11+r22;
+  if(tr>0){s=Math.sqrt(tr+1)*2;w=0.25*s;x=(r21-r12)/s;y=(r02-r20)/s;z=(r10-r01)/s;}
+  else if(r00>r11&&r00>r22){s=Math.sqrt(1+r00-r11-r22)*2;w=(r21-r12)/s;x=0.25*s;y=(r01+r10)/s;z=(r02+r20)/s;}
+  else if(r11>r22){s=Math.sqrt(1+r11-r00-r22)*2;w=(r02-r20)/s;x=(r01+r10)/s;y=0.25*s;z=(r12+r21)/s;}
+  else{s=Math.sqrt(1+r22-r00-r11)*2;w=(r10-r01)/s;x=(r02+r20)/s;y=(r12+r21)/s;z=0.25*s;}
+  if(w<0){w=-w;x=-x;y=-y;z=-z;}
+  var n=Math.sqrt(x*x+y*y+z*z);
+  if(n<1e-9){return {ax:[1,0,0],ang:0};}
+  return {ax:[x/n,y/n,z/n],ang:2*Math.acos(Math.min(1,w))};
+}
+function rotOnly(m){return [m[0],m[1],m[2],0,m[4],m[5],m[6],0,m[8],m[9],m[10],0,0,0,0,1];}
+function transpose3(m){return [m[0],m[4],m[8],0,m[1],m[5],m[9],0,m[2],m[6],m[10],0,0,0,0,1];}
+var FINAL_A=pose(1,1);
+var ALIGN={};
+FACES.forEach(function(r){
+  var fx=pose(r,1);
+  var q=mul(rotOnly(FINAL_A[1]),transpose3(rotOnly(fx[1])));
+  ALIGN[r]=axisAngle(q);
+});
+
+var LIGHT=(function(){var v=[-0.45,0.6,0.66],n=Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);return [v[0]/n,v[1]/n,v[2]/n];})();
+
+function cubeFaces(o){
+  var F=pose(o.root,o.prog),aa=ALIGN[o.root];
+  var Q=R(aa.ax[0],aa.ax[1],aa.ax[2],aa.ang*o.align);
+  var V=mul(R(1,0,0,o.pitch),R(0,1,0,o.yaw));
+  var pts={},cen=[0,0,0];
+  FACES.forEach(function(f){
+    var M=mul(Q,F[f]);
+    var p=[ap(M,[0,0,0]),ap(M,[1,0,0]),ap(M,[0,1,0]),ap(M,[0.5,0.5,0])];
+    pts[f]=p;cen[0]+=p[3][0]/6;cen[1]+=p[3][1]/6;cen[2]+=p[3][2]/6;
+  });
+  var out=[];
+  FACES.forEach(function(f){
+    var v=pts[f].map(function(p){return ap(V,[p[0]-cen[0],p[1]-cen[1],p[2]-cen[2]]);});
+    var sx=function(q){return o.cx+o.k*q[0];},sy=function(q){return o.cy-o.k*q[1];};
+    var e=sx(v[0]),ff=sy(v[0]);
+    var a=(sx(v[1])-e)/100,b=(sy(v[1])-ff)/100,c=(sx(v[2])-e)/100,d=(sy(v[2])-ff)/100;
+    var eu=[v[1][0]-v[0][0],v[1][1]-v[0][1],v[1][2]-v[0][2]],ev=[v[2][0]-v[0][0],v[2][1]-v[0][1],v[2][2]-v[0][2]];
+    var n=[-(eu[1]*ev[2]-eu[2]*ev[1]),-(eu[2]*ev[0]-eu[0]*ev[2]),-(eu[0]*ev[1]-eu[1]*ev[0])];
+    var front=n[2]>0;
+    var nv=front?n:[-n[0],-n[1],-n[2]];
+    var br=Math.max(0,nv[0]*LIGHT[0]+nv[1]*LIGHT[1]+nv[2]*LIGHT[2]);
+    var g=o.ghost,inPair=!!(o.pair&&(o.pair[0]===f||o.pair[1]===f));
+    var fillA=inPair?1:1-0.9*g,bdA=inPair?1:1-0.55*g;
+    var showColour=front||g>0.02;
+    var numOp=front?(inPair?1:1-0.75*g):(inPair?g:0.3*g);
+    out.push({
+      z:v[3][2],
+      tf:'matrix('+a.toFixed(4)+','+b.toFixed(4)+','+c.toFixed(4)+','+d.toFixed(4)+','+e.toFixed(2)+','+ff.toFixed(2)+')',
+      bg:showColour?rgba(COL[f],fillA):rgba('#DCE1EA',fillA),
+      bd:rgba('#14213D',bdA),
+      ink:INK[f],
+      num:String(f),
+      numOp:numOp.toFixed(3),
+      numTf:front?'none':'scaleX(-1)',
+      shade:(0.34*(1-br)*(1-g)).toFixed(3)
+    });
+  });
+  return out;
+}
+
+function frame(t){
+  var D=Math.PI/180,Y=-32,P=22,drift=5*Math.sin(t*0.6);
+  var r={cubes:[],ghost:0,pair:null,phase:'',root:null,scene:0,yaw:(Y+drift)*D,pitch:P*D,lineup:false};
+  if(t<4){
+    var v=ease(seg(t,0.6,3.2));
+    r.scene=0;r.cubes=[{root:1,prog:0,align:0}];r.yaw=(Y+drift)*v*D;r.pitch=P*v*D;r.phase='Flat net: 6 squares, 5 creases';
+  }else if(t<10.5){
+    r.scene=1;r.root=1;r.cubes=[{root:1,prog:seg(t,4.3,9),align:0}];
+    r.phase=t<9?'Folding, holding 1 still':'Closed cube';
+  }else if(t<19.5){
+    r.scene=2;r.cubes=[{root:1,prog:1,align:0}];
+    r.ghost=ease(seg(t,10.6,11.3))*(1-ease(seg(t,18.9,19.5)));
+    var pi=Math.min(2,Math.floor((t-10.5)/3));r.pair=PAIRS[pi];
+    r.yaw+=360*ease(seg(t,10.5,19.5))*D;
+    r.phase=r.pair[0]+' sits opposite '+r.pair[1];
+  }else if(t<29){
+    r.scene=3;r.root=6;
+    if(t<21){r.cubes=[{root:1,prog:1-seg(t,19.5,21),align:0}];r.phase='Unfolding';}
+    else{r.cubes=[{root:6,prog:seg(t,21.2,25.5),align:ease(seg(t,25.8,28.2))}];r.phase=t<25.6?'Folding, holding 6 still':(t<28.2?'Turning it over':'Same cube as Fold A');}
+  }else if(t<38.5){
+    r.scene=4;r.root=3;
+    if(t<30.5){r.cubes=[{root:6,prog:1-seg(t,29,30.5),align:1-ease(seg(t,29,30))}];r.phase='Unfolding';}
+    else{r.cubes=[{root:3,prog:seg(t,30.7,35),align:ease(seg(t,35.3,37.7))}];r.phase=t<35.1?'Folding, holding 3 still':(t<37.7?'Giving it a quarter turn':'Same cube as Fold A');}
+  }else{
+    r.scene=5;r.lineup=true;r.yaw+=(t-38.5)*40*D;r.phase='Three folds, one cube';
+  }
+  return r;
+}
+
+
+(function(){
+  var t=0,playing=true,last=null,speed=1;
+  var world=document.getElementById('world');
+  var PAUSE='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4" height="14" rx="1" fill="currentColor"/><rect x="11" y="2" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+  var PLAY='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>';
+  var chipsEl=document.getElementById('chips');
+  SCENES.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s.label;b.onclick=function(){t=s.start+0.01;render();};chipsEl.appendChild(b);});
+  var pairsEl=document.getElementById('pairs');
+  PAIRS.forEach(function(p){var e=document.createElement('span');e.textContent=p[0]+' ↔ '+p[1];pairsEl.appendChild(e);});
+  var netEl=document.getElementById('net'),netCells=[];
+  for(var i=0;i<12;i++){var d=document.createElement('div');netEl.appendChild(d);netCells.push(d);}
+  var playBtn=document.getElementById('play');
+  playBtn.onclick=function(){playing=!playing;render();};
+  document.getElementById('restart').onclick=function(){t=0;playing=true;render();};
+  document.getElementById('bar').onclick=function(e){var r=this.getBoundingClientRect();t=Math.max(0,Math.min(0.999,(e.clientX-r.left)/r.width))*TOTAL;render();};
+  document.addEventListener('keydown',function(e){if(e.code==='Space'){e.preventDefault();playing=!playing;render();}});
+  function fit(){var s=Math.min(window.innerWidth/1280,window.innerHeight/820);document.getElementById('app').style.transform='scale('+s+')';}
+  window.addEventListener('resize',fit);fit();
+
+  function faceEl(f){
+    return '<div class="face" style="transform:'+f.tf+';background:'+f.bg+';border-color:'+f.bd+'"><div class="num" style="color:'+f.ink+';opacity:'+f.numOp+';transform:'+f.numTf+'">'+f.num+'</div><div class="shade" style="opacity:'+f.shade+'"></div></div>';
+  }
+  function render(){
+    var fr=frame(t),html='';
+    if(fr.lineup){
+      var xs=[140,380,620],roots=[1,6,3],names=['Fold A: held 1','Fold B: held 6','Fold C: held 3'];
+      roots.forEach(function(rt,i){
+        var fs=cubeFaces({root:rt,prog:1,align:1,yaw:fr.yaw,pitch:fr.pitch,cx:xs[i],cy:360,k:74,ghost:0,pair:null});
+        fs.sort(function(a,b){return a.z-b.z;});fs.forEach(function(f){html+=faceEl(f);});
+        html+='<div class="lbl" style="left:'+xs[i]+'px;top:480px">'+names[i]+'</div>';
+      });
+    }else{
+      var c=fr.cubes[0];
+      var fs=cubeFaces({root:c.root,prog:c.prog,align:c.align,yaw:fr.yaw,pitch:fr.pitch,cx:380,cy:385,k:104+46*c.prog,ghost:fr.ghost,pair:fr.pair});
+      fs.sort(function(a,b){return a.z-b.z;});fs.forEach(function(f){html+=faceEl(f);});
+    }
+    world.innerHTML=html;
+    document.getElementById('phase').textContent=fr.phase;
+    var sc=SCENES[fr.scene];
+    document.getElementById('step').textContent='Step '+(fr.scene+1)+' of 6';
+    document.getElementById('title').textContent=sc.title;
+    document.getElementById('body').textContent=sc.body;
+    document.getElementById('cap').textContent=sc.cap;
+    Array.prototype.forEach.call(chipsEl.children,function(b,i){b.className=i===fr.scene?'on':'';});
+    var show=fr.scene===2||fr.scene===5;pairsEl.style.display=show?'flex':'none';
+    Array.prototype.forEach.call(pairsEl.children,function(e,i){e.className=(fr.scene===5||(fr.pair&&fr.pair[0]===PAIRS[i][0]))?'on':'';});
+    var idx=0;
+    for(var row=0;row<4;row++){for(var col=0;col<3;col++){
+      var el=netCells[idx++],face=null;
+      FACES.forEach(function(f){if(CELLS[f][0]===col&&CELLS[f][1]===row)face=f;});
+      if(face===null){el.textContent='';el.style.background='transparent';el.style.borderColor='transparent';el.style.boxShadow='none';continue;}
+      var dim=fr.pair&&fr.pair.indexOf(face)<0,ring=(fr.root===face)||(fr.pair&&fr.pair.indexOf(face)>=0);
+      el.textContent=face;el.style.background=COL[face];el.style.color=INK[face];el.style.opacity=dim?0.3:1;el.style.borderColor='#14213D';
+      el.style.boxShadow=ring?'0 0 0 3px #FFFFFF, 0 0 0 6px #14213D':'none';
+    }}
+    playBtn.innerHTML=playing?PAUSE:PLAY;playBtn.setAttribute('aria-label',playing?'Pause':'Play');
+    document.getElementById('fill').style.width=(t/TOTAL*100)+'%';
+  }
+  function loop(ts){
+    if(last===null)last=ts;
+    var dt=Math.min(0.05,(ts-last)/1000);last=ts;
+    if(playing){t=(t+dt*speed)%TOTAL;render();}
+    requestAnimationFrame(loop);
+  }
+  render();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

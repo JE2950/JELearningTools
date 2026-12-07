@@ -72,6 +72,7 @@ Save in img/tools/. The filename is the tool's id from links.json.
 ### French (French style line)
 - **img/tools/french-verbs.jpg**: a small copper saucepan with a wooden spoon.
 - **img/tools/french-mini-games.jpg**: a small Eiffel Tower model in brushed metal.
+- **img/tools/joyeux-noel.jpg**: a small wooden sleigh, painted red with gold runners, carrying one wrapped present.
 - **img/tools/le-petit-bistro.jpg**: a café crème in a white cup and saucer with a sugar cube.
 
 ### Geography (Geography style line)

@@ -1,1008 +1,1443 @@
-<!doctype html>
-<html lang="en-GB">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Learning Tools · Mr J Easton</title>
-<meta name="description" content="Mr J Easton's learning tools: games, revision and reference for Latin, French, Geography, English and the Pre-test.">
-<meta name="theme-color" content="#fbfbfd">
-<link rel="icon" href="img/icon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-<script>
-(function(){
-  var t = null; try { t = localStorage.getItem("jelt.theme"); } catch(e) {}
-  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", t);
-})();
-</script>
-<style>
-:root{
-  --bg:#fbfbfd; --surface:#ffffff; --surface-2:#f5f5f7; --text:#1d1d1f; --text-2:#6e6e73; --text-3:#86868b;
-  --hair:rgba(0,0,0,.08); --hair-2:rgba(0,0,0,.12); --accent:#0071e3; --accent-text:#0066cc;
-  --bar:rgba(251,251,253,.72); --shadow:0 2px 6px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);
-  --shadow-hover:0 4px 10px rgba(0,0,0,.05),0 22px 48px rgba(0,0,0,.12);
-  --r-card:22px;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
-  --ease:cubic-bezier(.25,.1,.25,1);
-}
-:root{color-scheme:light}
-:root[data-theme="dark"]{color-scheme:dark; --bg:#000; --surface:#1c1c1e; --surface-2:#161617; --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#86868b;
-    --hair:rgba(255,255,255,.1); --hair-2:rgba(255,255,255,.16); --accent:#2997ff; --accent-text:#2997ff;
-    --bar:rgba(18,18,20,.78); --shadow:0 0 0 1px rgba(255,255,255,.06); --shadow-hover:0 0 0 1px rgba(255,255,255,.12),0 20px 40px rgba(0,0,0,.6); }
-:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:#3a3a3c}
-:root[data-theme="dark"] .kicker{color:color-mix(in srgb,var(--k) 55%,#fff)}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.47;letter-spacing:-.022em;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px;border-radius:10px}
-.wrap{max-width:2000px;margin:0 auto;padding:0 max(clamp(22px,4vw,72px),env(safe-area-inset-left))}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* Frosted bar */
-.bar{position:sticky;top:0;z-index:30;background:var(--bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
-  border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
-.bar.scrolled{background:var(--bar)}
-.bar .wrap{height:52px;display:flex;align-items:center;gap:16px}
-.brand{font-weight:600;font-size:17px;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.brand img{width:22px;height:22px;border-radius:6px}
-.brand span{color:var(--text-3);font-weight:500}
-.bar-search{opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
-.bar.scrolled .bar-search{opacity:1;pointer-events:auto;transform:none}
-.iconbtn{border:0;background:var(--surface-2);height:32px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;color:var(--text-2)}
-.iconbtn svg{width:15px;height:15px}
-.right{margin-left:auto;display:flex;align-items:center;gap:8px}
-.bar-search{margin-left:0}
-.theme{width:32px;padding:0;justify-content:center}
-.theme svg{width:17px;height:17px}
-.theme .moon{display:none}
-:root[data-theme="dark"] .theme .sun{display:none}
-:root[data-theme="dark"] .theme .moon{display:block}
-
-/* Hero */
-.hero{padding:72px 0 28px;text-align:center}
-.eyebrow{font-size:17px;font-weight:600;color:var(--text-2);margin:0 0 6px;letter-spacing:-.01em}
-h1{font-size:clamp(44px,7.4vw,80px);line-height:1.04;font-weight:700;letter-spacing:-.045em;margin:0}
-.lede{font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--text-2);font-weight:500;margin:14px auto 0;max-width:640px;letter-spacing:-.02em}
-.search{position:relative;max-width:680px;margin:34px auto 0}
-.search input{width:100%;height:56px;border-radius:999px;border:1px solid var(--hair-2);background:var(--surface);padding:0 52px 0 54px;font-size:18px;
-  box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);outline:none;transition:box-shadow .2s var(--ease),border-color .2s var(--ease)}
-.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
-.search input::placeholder{color:var(--text-3)}
-.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
-.search .mag{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--text-3)}
-.search .clear{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:var(--text-3);color:var(--surface);
-  display:none;align-items:center;justify-content:center;cursor:pointer;font-size:13px;line-height:1;opacity:.7}
-.search.has .clear{display:flex}
-.hero-art{display:block;width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:28px;margin:48px auto 0}
-
-/* Segmented control and menus */
-.filters{position:sticky;top:52px;z-index:20;padding:12px 0;background:transparent;border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background-color .3s var(--ease)}
-.filters.stuck{background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom-color:var(--hair)}
-.bar.scrolled{border-bottom-color:transparent}
-.filters .wrap{display:flex;align-items:center;gap:12px}
-.seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;background:var(--surface-2);border-radius:999px;max-width:100%}
-.seg::-webkit-scrollbar{display:none}
-.seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-size:15px;font-weight:500;color:var(--text-2);cursor:pointer;white-space:nowrap;
-  transition:background .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
-.seg button:hover{color:var(--text)}
-.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08),0 3px 10px rgba(0,0,0,.06)}
-.seg .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
-.menus{margin-left:auto;display:flex;gap:8px;flex:0 0 auto}
-.menu{position:relative}
-.menu select{appearance:none;-webkit-appearance:none;border:0;background:var(--surface-2);border-radius:999px;height:38px;padding:0 34px 0 16px;font-size:15px;font-weight:500;color:var(--text);cursor:pointer}
-.menu::after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--text-2);border-bottom:1.6px solid var(--text-2);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-
-/* Sections */
-main{padding:8px 0 80px;min-height:50vh}
-.section{margin-top:56px}
-.section:first-child{margin-top:24px}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 20px}
-.sec-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.035em;margin:0}
-.sec-head h2 small{font-size:17px;font-weight:500;color:var(--text-3);letter-spacing:-.01em;margin-left:10px}
-.more{border:0;background:none;padding:0;color:var(--accent-text);font-size:17px;cursor:pointer;white-space:nowrap}
-.more:hover{text-decoration:underline}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:clamp(20px,1.8vw,32px)}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(300px,31vw,560px);gap:clamp(20px,1.8vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:4px 2px 28px;margin:0 calc((100% - 100vw)/2) 0 -2px;padding-right:calc((100vw - 100%)/2);scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail > *{scroll-snap-align:start}
-.rail-nav{display:flex;gap:10px}
-.rail-nav button{width:36px;height:36px;border-radius:50%;border:0;background:var(--surface-2);cursor:pointer;font-size:22px;line-height:1;color:var(--text);padding-bottom:3px}
-.rail-nav button:disabled{opacity:.35;cursor:default}
-
-/* Card */
-.card{position:relative;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
-.card.is-hidden{opacity:.5}
-.media{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2))}
-.rail .media{aspect-ratio:16/10}
-.media::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 18% 8%,rgba(255,255,255,.38),transparent 55%),radial-gradient(90% 80% at 100% 100%,rgba(0,0,0,.18),transparent 60%)}
-.media{background:linear-gradient(var(--ang,135deg),var(--c1),var(--c2));filter:hue-rotate(var(--hue,0deg))}
-.media .glyph{position:absolute;left:50%;top:50%;width:34%;max-width:132px;transform:translate(-50%,-50%);color:#fff;opacity:.92;transition:opacity .4s var(--ease),transform .6s var(--ease);
-  filter:drop-shadow(0 6px 18px rgba(0,0,0,.12))}
-.card:hover .media .glyph{transform:translate(-50%,-50%) scale(1.06)}
-.media img.ready{filter:hue-rotate(calc(-1 * var(--hue,0deg)))}
-.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),opacity .4s var(--ease);opacity:0}
-.media img.ready{opacity:1}
-.card:hover .media img{transform:scale(1.04)}
-.badge{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
-  background:rgba(255,255,255,.85);color:#1d1d1f;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.badge.status{left:auto;right:14px;background:rgba(29,29,31,.66);color:#fff}
-.info{padding:18px 22px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--k)}
-.card h3{font-size:21px;line-height:1.19;font-weight:600;letter-spacing:-.025em;margin:2px 0 0}
-.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
-.sub{font-size:15px;color:var(--text-2);margin:0;letter-spacing:-.015em}
-.desc{font-size:15px;line-height:1.47;color:var(--text-2);margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
-.tag{font-size:12px;font-weight:500;color:var(--text-2);background:var(--surface-2);border-radius:999px;padding:3px 10px}
-
-.empty{text-align:center;padding:90px 20px;color:var(--text-2)}
-.empty h2{font-size:28px;color:var(--text);margin:0 0 8px;letter-spacing:-.03em}
-.pill{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:500;cursor:pointer}
-.pill.secondary{background:var(--surface-2);color:var(--text)}
-.pill.danger{background:transparent;color:#d70015;padding-left:0}
-
-footer{border-top:1px solid var(--hair);padding:22px 0 100px;font-size:12px;color:var(--text-3);letter-spacing:-.01em}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.linkbtn{background:none;border:0;padding:0;font-size:12px;color:var(--text-2);cursor:pointer}
-.linkbtn:hover{color:var(--text);text-decoration:underline}
-
-.reveal{animation:rise .6s var(--ease) both}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (max-width:720px){
-  .hero{padding:44px 0 12px}
-  .filters .wrap{gap:8px}
-  .seg{flex:1 1 auto;min-width:0}
-  .menus .menu:last-child{display:none}
-  .menu select{padding:0 28px 0 12px;font-size:14px;height:36px}
-  .brand span{display:none}
-  .grid{grid-template-columns:1fr 1fr;gap:14px}
-  .info{padding:14px 14px 16px}
-  .card h3{font-size:17px}
-  .desc,.tags{display:none}
-}
-@media (max-width:340px){ .grid{grid-template-columns:1fr} }
-@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Referenda 1 &amp; 2 — Latin Verb Workshop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf7f2;
+      color: #1c1917;
+    }
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+    .font-mono-latin {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .drag-tile {
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+    .drag-tile:hover {
+      transform: translateY(-2px);
+    }
+    .drag-tile.dragging {
+      opacity: 0.45;
+      transform: scale(0.96);
+    }
+    .drop-zone {
+      transition: all 0.18s ease;
+    }
+    .drop-zone.drag-over {
+      transform: scale(1.02);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.45);
+      background-color: #fef3c7 !important;
+      border-color: #d97706 !important;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.32s ease-in-out;
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-<div class="bar" id="bar">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="img/icon.png" alt="" onerror="this.remove()">Learning Tools <span>Mr J Easton</span></a>
-    <div class="right">
-      <div class="bar-search">
-        <button class="iconbtn" id="barSearch" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search
+  <!-- Top Header -->
+  <header class="bg-stone-900 text-amber-50 border-b-4 border-amber-600 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-amber-600 flex items-center justify-center text-stone-950 font-cinzel font-extrabold text-xl shadow-inner">
+          SPQR
+        </div>
+        <div>
+          <h1 class="font-cinzel text-xl md:text-2xl font-bold tracking-wide text-amber-100">
+            Referenda 1 &amp; 2 &middot; Verb Workshop
+          </h1>
+          <p class="text-xs text-stone-400">
+            Common Entrance Latin Level 1 &amp; Level 2 (R.C. Bass) &mdash; Complete 97-Verb Trainer
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Reference Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="bg-stone-800 p-1 rounded-xl flex items-center border border-stone-700">
+          <button type="button" id="tab-sorter" onclick="switchMode('sorter')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-amber-600 text-stone-950 shadow">
+            1. Conjugation Sorter
+          </button>
+          <button type="button" id="tab-builder" onclick="switchMode('builder')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-stone-300 hover:text-white">
+            2. Verb Builder Blocks
+          </button>
+        </div>
+
+        <button type="button" onclick="toggleVerbListModal()" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 text-sm font-medium transition flex items-center gap-1.5">
+          <span>&#128220;</span> <span id="header-verb-count">97 Verbs</span>
+        </button>
+
+        <button type="button" onclick="toggleGrammarModal()" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 text-sm font-medium transition flex items-center gap-1.5">
+          <span>&#128214;</span> Grammar
         </button>
       </div>
-      <button class="iconbtn theme" id="themeBtn" type="button" aria-label="Switch to dark mode">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-      </button>
+    </div>
+  </header>
+
+  <!-- Global Level & Conjugation Filter Bar -->
+  <div class="bg-stone-100 border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col gap-2">
+      <!-- Row 1: Level Filter + Quick Presets -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500 mr-1">CE Level:</span>
+          <button type="button" onclick="setLevelFilter('all')" id="lvl-all" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-stone-800 text-amber-100 shadow-sm">
+            All (97)
+          </button>
+          <button type="button" onclick="setLevelFilter('1')" id="lvl-1" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-stone-600 border border-stone-300 hover:border-stone-500">
+            Level 1 (60)
+          </button>
+          <button type="button" onclick="setLevelFilter('2')" id="lvl-2" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-stone-600 border border-stone-300 hover:border-stone-500">
+            Level 2 Only (37)
+          </button>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-stone-400 font-medium hidden sm:inline">Presets:</span>
+          <button type="button" onclick="applyConjPreset(['1','2','3','3.5','4','irreg'])" class="px-2 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-700 font-semibold transition">
+            All Families
+          </button>
+          <button type="button" onclick="applyConjPreset(['1','2'])" class="px-2 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-700 font-semibold transition">
+            1st &amp; 2nd
+          </button>
+          <button type="button" onclick="applyConjPreset(['3','3.5','4'])" class="px-2 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-700 font-semibold transition">
+            3rd, 3&frac12; &amp; 4th
+          </button>
+          <button type="button" onclick="applyConjPreset(['irreg'])" class="px-2 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-700 font-semibold transition">
+            Irregulars
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Conjugation Pills -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-stone-500 mr-1">Conjugations:</span>
+        <button type="button" onclick="toggleConjFilter('1')" id="filter-pill-1" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1">
+          <span>1st (-are)</span>
+          <span id="count-pill-1" class="opacity-75 text-[10px]">(32)</span>
+        </button>
+        <button type="button" onclick="toggleConjFilter('2')" id="filter-pill-2" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1">
+          <span>2nd (-ere)</span>
+          <span id="count-pill-2" class="opacity-75 text-[10px]">(13)</span>
+        </button>
+        <button type="button" onclick="toggleConjFilter('3')" id="filter-pill-3" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1">
+          <span>3rd (-ere)</span>
+          <span id="count-pill-3" class="opacity-75 text-[10px]">(24)</span>
+        </button>
+        <button type="button" onclick="toggleConjFilter('3.5')" id="filter-pill-3.5" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1">
+          <span>3&frac12; (-io, -ere)</span>
+          <span id="count-pill-3.5" class="opacity-75 text-[10px]">(8)</span>
+        </button>
+        <button type="button" onclick="toggleConjFilter('4')" id="filter-pill-4" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1">
+          <span>4th (-ire)</span>
+          <span id="count-pill-4" class="opacity-75 text-[10px]">(6)</span>
+        </button>
+        <button type="button" onclick="toggleConjFilter('irreg')" id="filter-pill-irreg" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1">
+          <span>Irregular</span>
+          <span id="count-pill-irreg" class="opacity-75 text-[10px]">(14)</span>
+        </button>
+      </div>
     </div>
   </div>
-</div>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Mr J Easton</p>
-    <h1 id="siteTitle">Learning Tools.</h1>
-    <p class="lede" id="lede">Games, revision and reference for Latin, French, Geography and English.</p>
-    <div class="search" id="searchBox" role="search">
-      <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-      <label class="sr" for="q">Search</label>
-      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, topics or subjects">
-      <button class="clear" id="clearQ" type="button" aria-label="Clear search">✕</button>
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: CONJUGATION SORTER                                -->
+    <!-- ========================================================= -->
+    <section id="view-sorter" class="space-y-6">
+      <!-- Sorter Controls & Stats -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div>
+            <h2 class="font-cinzel text-lg font-bold text-stone-800">Conjugation Sorter</h2>
+            <p class="text-xs text-stone-500">
+              Drag each verb card into its matching conjugation bucket (or click a card, then click a bucket).
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+            <span class="text-xs font-semibold text-amber-900">Active Pool:</span>
+            <span id="sorter-pool-size" class="text-sm font-bold text-amber-800">97 verbs</span>
+          </div>
+          <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+            <span class="text-xs font-semibold text-emerald-900">Sorted:</span>
+            <span id="sorter-score" class="text-sm font-bold text-emerald-700">0</span>
+          </div>
+          <div class="flex items-center gap-2 bg-stone-100 border border-stone-200 px-3 py-1.5 rounded-xl">
+            <span class="text-xs font-semibold text-stone-600">Streak:</span>
+            <span id="sorter-streak" class="text-sm font-bold text-stone-800">0 &#128293;</span>
+          </div>
+
+          <button type="button" onclick="dealSorterDeck()" class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-100 text-xs font-semibold transition shadow-sm">
+            New Hand (8)
+          </button>
+        </div>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div id="sorter-feedback" class="hidden rounded-xl px-4 py-3 text-sm font-medium border transition-all"></div>
+
+      <!-- Active Verb Cards Deck -->
+      <div class="bg-stone-100/80 border-2 border-dashed border-stone-300 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500">
+            Verbs to Sort (<span id="remaining-count">8</span> remaining in hand)
+          </span>
+          <span class="text-xs text-stone-500 italic">Tip: Look at the 1st (-o / -eo / -io) &amp; 2nd (-are / -ere / -ire) principal parts!</span>
+        </div>
+        <div id="sorter-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 min-h-[115px]">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+
+      <!-- Conjugation Drop Buckets -->
+      <div id="sorter-buckets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Buckets dynamically rendered based on selected conjugations -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: VERB BUILDER (STEM + MAGIC LETTER + ENDING)       -->
+    <!-- ========================================================= -->
+    <section id="view-builder" class="hidden space-y-6">
+      <!-- Builder Top Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="font-cinzel text-lg font-bold text-stone-800">Verb Builder Blocks</h2>
+          <p class="text-xs text-stone-500">
+            Drag &amp; drop (or click) the <span class="font-semibold text-blue-700">Stem</span>, <span class="font-semibold text-amber-700">Connecting Vowel / Tense Sign</span>, and <span class="font-semibold text-emerald-700">Ending</span> blocks to build the target Latin verb.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Tense Filter -->
+          <div class="flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200 text-xs font-semibold">
+            <button type="button" onclick="setBuilderTense('all')" id="tense-all" class="px-2.5 py-1.5 rounded-lg bg-stone-800 text-white">All Tenses</button>
+            <button type="button" onclick="setBuilderTense('present')" id="tense-present" class="px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-stone-900">Present</button>
+            <button type="button" onclick="setBuilderTense('imperfect')" id="tense-imperfect" class="px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-stone-900">Imperfect</button>
+            <button type="button" onclick="setBuilderTense('perfect')" id="tense-perfect" class="px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-stone-900">Perfect</button>
+          </div>
+
+          <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+            <span class="text-xs font-semibold text-emerald-900">Built:</span>
+            <span id="builder-score" class="text-sm font-bold text-emerald-700">0</span>
+          </div>
+
+          <button type="button" onclick="nextBuilderChallenge()" class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-100 text-xs font-semibold transition">
+            Skip / Next &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Target Challenge Prompt Card -->
+      <div class="bg-gradient-to-br from-stone-900 to-stone-800 text-amber-50 rounded-2xl p-6 shadow-md border border-stone-700">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="builder-level-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-stone-700 text-amber-200 border border-stone-600">
+                Level 1
+              </span>
+              <span id="builder-conj-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                1st Conjugation
+              </span>
+              <span id="builder-tense-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                Present Tense
+              </span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight" id="builder-english-prompt">
+              "we love" / "we are loving"
+            </h3>
+            <p class="text-sm text-stone-300 mt-1">
+              Dictionary entry: <span id="builder-dict-entry" class="font-mono-latin text-amber-300 font-semibold">amo, -are, -avi, -atum (1)</span>
+              &bull; Person: <span id="builder-person-label" class="font-semibold text-white">1st Person Plural (we)</span>
+            </p>
+          </div>
+
+          <!-- Live Assembled Word Preview -->
+          <div class="bg-stone-950/70 border border-stone-700 rounded-xl px-5 py-3 text-center min-w-[210px]">
+            <div class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold mb-1">Assembled Verb</div>
+            <div id="builder-live-word" class="font-mono-latin text-2xl font-bold text-amber-400 tracking-wide">
+              _ + _ + _
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Construction Slots (Drop Zones) -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Construction Track (Drop or Click Blocks into Slots)</span>
+          <button type="button" onclick="clearBuilderSlots()" class="text-xs text-stone-500 hover:text-rose-600 font-semibold transition">
+            &#8634; Clear Slots
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <!-- Slot 1: Stem -->
+          <div id="slot-stem" data-slot="stem"
+               ondragover="handleSlotDragOver(event)" ondragleave="handleSlotDragLeave(event)" ondrop="handleSlotDrop(event, 'stem')"
+               onclick="handleSlotClick('stem')"
+               class="drop-zone cursor-pointer rounded-2xl border-2 border-dashed border-blue-300 bg-blue-50/40 p-4 flex flex-col items-center justify-center min-h-[120px] text-center">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">1. Verb Stem</span>
+            <div id="slot-stem-content" class="text-sm text-blue-400 font-medium">
+              Drop Stem Block Here
+            </div>
+          </div>
+
+          <!-- Slot 2: Connecting Vowel / Tense Sign ('Magic Letter') -->
+          <div id="slot-vowel" data-slot="vowel"
+               ondragover="handleSlotDragOver(event)" ondragleave="handleSlotDragLeave(event)" ondrop="handleSlotDrop(event, 'vowel')"
+               onclick="handleSlotClick('vowel')"
+               class="drop-zone cursor-pointer rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/40 p-4 flex flex-col items-center justify-center min-h-[120px] text-center">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1">2. Connecting Vowel / Tense Sign</span>
+            <div id="slot-vowel-content" class="text-sm text-amber-500 font-medium">
+              Drop Vowel / Sign Block
+            </div>
+          </div>
+
+          <!-- Slot 3: Personal Ending -->
+          <div id="slot-ending" data-slot="ending"
+               ondragover="handleSlotDragOver(event)" ondragleave="handleSlotDragLeave(event)" ondrop="handleSlotDrop(event, 'ending')"
+               onclick="handleSlotClick('ending')"
+               class="drop-zone cursor-pointer rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50/40 p-4 flex flex-col items-center justify-center min-h-[120px] text-center">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">3. Personal Ending</span>
+            <div id="slot-ending-content" class="text-sm text-emerald-500 font-medium">
+              Drop Ending Block Here
+            </div>
+          </div>
+        </div>
+
+        <!-- Check Button & Feedback -->
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div id="builder-feedback" class="flex-1 text-sm font-medium rounded-xl px-4 py-2.5 hidden"></div>
+          <div class="flex items-center gap-3 ml-auto">
+            <button type="button" onclick="showBuilderHint()" class="px-4 py-2.5 rounded-xl border border-stone-300 hover:bg-stone-100 text-stone-700 text-sm font-semibold transition">
+              &#128161; Hint
+            </button>
+            <button type="button" onclick="checkBuiltVerb()" class="px-6 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-sm shadow transition">
+              Check Verb &#10003;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block Tray (Available Pieces) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Stem Blocks -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-blue-800">Stem Blocks</h4>
+            <span class="text-[11px] text-stone-400">Present vs. Perfect stem</span>
+          </div>
+          <div id="tray-stem" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Connecting Vowel / Tense Sign Blocks -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800">Magic Letter / Tense Sign</h4>
+            <span class="text-[11px] text-stone-400">Ø = none needed</span>
+          </div>
+          <div id="tray-vowel" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Personal Ending Blocks -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Personal Endings</h4>
+            <span class="text-[11px] text-stone-400">Person &amp; Number</span>
+          </div>
+          <div id="tray-ending" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- COMPLETE 97-VERB DIRECTORY MODAL                          -->
+  <!-- ========================================================= -->
+  <div id="verblist-modal" class="fixed inset-0 bg-stone-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] overflow-hidden flex flex-col shadow-2xl border border-stone-300">
+      <div class="bg-stone-900 text-amber-50 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-cinzel text-lg font-bold">Referenda 1 &amp; 2 Complete Verb List (97 Verbs)</h3>
+          <p class="text-xs text-stone-400">All 60 Level 1 verbs + all 37 Level 2 verbs &amp; wordlist entries</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="text" id="verblist-search" oninput="renderVerbDirectory()" placeholder="Search Latin or English..."
+                 class="px-3 py-1.5 rounded-lg bg-stone-800 border border-stone-600 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-amber-500" />
+          <button type="button" onclick="toggleVerbListModal()" class="text-stone-400 hover:text-white text-xl font-bold px-2">&times;</button>
+        </div>
+      </div>
+      <div id="verblist-modal-body" class="p-6 overflow-y-auto space-y-6 text-sm">
+        <!-- Populated dynamically -->
+      </div>
     </div>
-    <img class="hero-art" src="img/hero.jpg" alt="" onerror="this.remove()">
   </div>
-</header>
 
-<nav class="filters" aria-label="Filters">
-  <div class="wrap">
-    <div class="seg" id="seg" role="group" aria-label="Subject"></div>
-    <div class="menus">
-      <div class="menu"><label class="sr" for="type">Type</label><select id="type"></select></div>
-      <div class="menu"><label class="sr" for="sort">Sort</label>
-        <select id="sort"><option value="shelf">Featured</option><option value="new">Newest</option><option value="az">A–Z</option></select></div>
+  <!-- ========================================================= -->
+  <!-- GRAMMAR REFERENCE MODAL (REFERENDA 1 & 2 SECTION 6)       -->
+  <!-- ========================================================= -->
+  <div id="grammar-modal" class="fixed inset-0 bg-stone-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] overflow-hidden flex flex-col shadow-2xl border border-stone-300">
+      <div class="bg-stone-900 text-amber-50 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-cinzel text-lg font-bold">Referenda 1 &amp; 2 &mdash; Section 6: Verbs Reference</h3>
+          <p class="text-xs text-stone-400">Regular Conjugations (1, 2, 3, 3&frac12;, 4) &amp; Irregular Verbs (pp. 19&ndash;22)</p>
+        </div>
+        <button type="button" onclick="toggleGrammarModal()" class="text-stone-400 hover:text-white text-xl font-bold px-2">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-6 text-sm">
+        <!-- Principal Parts Guide -->
+        <div>
+          <h4 class="font-bold text-stone-800 mb-2">How to Identify a Verb's Conjugation</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+              <div class="font-bold text-rose-900">1st Conjugation</div>
+              <div class="font-mono-latin text-rose-700 mt-0.5">-o, -are (amo, amare)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="font-bold text-amber-900">2nd Conjugation</div>
+              <div class="font-mono-latin text-amber-700 mt-0.5">-eo, -ere (moneo, monere)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="font-bold text-emerald-900">3rd Conjugation</div>
+              <div class="font-mono-latin text-emerald-700 mt-0.5">-o, -ere (rego, regere)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-purple-50 border border-purple-200">
+              <div class="font-bold text-purple-900">3&frac12; Mixed Conjugation</div>
+              <div class="font-mono-latin text-purple-700 mt-0.5">-io, -ere (capio, capere)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+              <div class="font-bold text-sky-900">4th Conjugation</div>
+              <div class="font-mono-latin text-sky-700 mt-0.5">-io, -ire (audio, audire)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-100 border border-stone-300">
+              <div class="font-bold text-stone-900">Irregular Verbs</div>
+              <div class="font-mono-latin text-stone-700 mt-0.5">sum, possum, eo, fero</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Present, Imperfect & Perfect Tables -->
+        <div class="overflow-x-auto">
+          <h4 class="font-bold text-stone-800 mb-2">Regular Tenses: Present, Imperfect &amp; Perfect</h4>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-stone-100 border-b border-stone-300 text-stone-700">
+                <th class="p-2">Tense / Person</th>
+                <th class="p-2">1 (love)</th>
+                <th class="p-2">2 (warn)</th>
+                <th class="p-2">3 (rule)</th>
+                <th class="p-2">3&frac12; (take)</th>
+                <th class="p-2">4 (hear)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 font-mono-latin">
+              <tr class="bg-stone-50 font-sans font-bold text-stone-600"><td colspan="6" class="px-2 py-1">Present Tense (I love / am loving)</td></tr>
+              <tr><td class="p-2 font-sans font-semibold">I</td><td class="p-2">am<b>o</b></td><td class="p-2">mon<b>eo</b></td><td class="p-2">reg<b>o</b></td><td class="p-2">cap<b>io</b></td><td class="p-2">aud<b>io</b></td></tr>
+              <tr><td class="p-2 font-sans font-semibold">You (sg)</td><td class="p-2">am<b>as</b></td><td class="p-2">mon<b>es</b></td><td class="p-2">reg<b>is</b></td><td class="p-2">cap<b>is</b></td><td class="p-2">aud<b>is</b></td></tr>
+              <tr><td class="p-2 font-sans font-semibold">He/She/It</td><td class="p-2">am<b>at</b></td><td class="p-2">mon<b>et</b></td><td class="p-2">reg<b>it</b></td><td class="p-2">cap<b>it</b></td><td class="p-2">aud<b>it</b></td></tr>
+              <tr><td class="p-2 font-sans font-semibold">We</td><td class="p-2">am<b>amus</b></td><td class="p-2">mon<b>emus</b></td><td class="p-2">reg<b>imus</b></td><td class="p-2">cap<b>imus</b></td><td class="p-2">aud<b>imus</b></td></tr>
+              <tr><td class="p-2 font-sans font-semibold">You (pl)</td><td class="p-2">am<b>atis</b></td><td class="p-2">mon<b>etis</b></td><td class="p-2">reg<b>itis</b></td><td class="p-2">cap<b>itis</b></td><td class="p-2">aud<b>itis</b></td></tr>
+              <tr><td class="p-2 font-sans font-semibold">They</td><td class="p-2">am<b>ant</b></td><td class="p-2">mon<b>ent</b></td><td class="p-2">reg<b>unt</b></td><td class="p-2">cap<b>iunt</b></td><td class="p-2">aud<b>iunt</b></td></tr>
+
+              <tr class="bg-stone-50 font-sans font-bold text-stone-600"><td colspan="6" class="px-2 py-1">Imperfect Tense (I was loving / used to love) &mdash; Endings: -bam, -bas, -bat, -bamus, -batis, -bant</td></tr>
+              <tr><td class="p-2 font-sans font-semibold">I / You / He...</td><td class="p-2">am<b>abam</b>...</td><td class="p-2">mon<b>ebam</b>...</td><td class="p-2">reg<b>ebam</b>...</td><td class="p-2">cap<b>iebam</b>...</td><td class="p-2">aud<b>iebam</b>...</td></tr>
+
+              <tr class="bg-stone-50 font-sans font-bold text-stone-600"><td colspan="6" class="px-2 py-1">Perfect Tense (I loved / have loved) &mdash; 3rd Principal Part Stem + -i, -isti, -it, -imus, -istis, -erunt</td></tr>
+              <tr><td class="p-2 font-sans font-semibold">I / You / He...</td><td class="p-2">amav<b>i</b>...</td><td class="p-2">monu<b>i</b>...</td><td class="p-2">rex<b>i</b>...</td><td class="p-2">cep<b>i</b>...</td><td class="p-2">audiv<b>i</b>...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Irregular Verbs Table -->
+        <div class="overflow-x-auto">
+          <h4 class="font-bold text-stone-800 mb-2">Irregular Verbs (Sections 6.8 &ndash; 6.10 &amp; Wordlist)</h4>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-stone-100 border-b border-stone-300 text-stone-700">
+                <th class="p-2">Verb</th>
+                <th class="p-2">Present (I, you, he, we, you pl, they)</th>
+                <th class="p-2">Imperfect</th>
+                <th class="p-2">Perfect</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 font-mono-latin">
+              <tr>
+                <td class="p-2 font-sans font-bold">sum (be)</td>
+                <td class="p-2">sum, es, est, sumus, estis, sunt</td>
+                <td class="p-2">eram, eras, erat...</td>
+                <td class="p-2">fui, fuisti, fuit...</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-sans font-bold">possum (can)</td>
+                <td class="p-2">possum, potes, potest, possumus, potestis, possunt</td>
+                <td class="p-2">poteram, poteras...</td>
+                <td class="p-2">potui, potuisti...</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-sans font-bold">eo (go) &amp; compounds</td>
+                <td class="p-2">eo, is, it, imus, itis, eunt</td>
+                <td class="p-2">ibam, ibas, ibat...</td>
+                <td class="p-2">ii/ivi, iisti, iit...</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-sans font-bold">fero (bring/carry)</td>
+                <td class="p-2">fero, fers, fert, ferimus, fertis, ferunt</td>
+                <td class="p-2">ferebam, ferebas...</td>
+                <td class="p-2">tuli, tulisti, tulit...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
-</nav>
 
-<main><div class="wrap" id="results" aria-live="polite"></div></main>
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    const VERBS_DB = [
+      // --- 1st Conjugation (-o, -are) [32 verbs: 23 L1 + 9 L2] ---
+      { id: "aedifico", pres1: "aedifico", inf: "aedificare", perf1: "aedificavi", sup: "aedificatum", conj: "1", level: 1, meaning: "build", presStem: "aedific", perfStem: "aedificav" },
+      { id: "ambulo", pres1: "ambulo", inf: "ambulare", perf1: "ambulavi", sup: "ambulatum", conj: "1", level: 1, meaning: "walk", presStem: "ambul", perfStem: "ambulav" },
+      { id: "amo", pres1: "amo", inf: "amare", perf1: "amavi", sup: "amatum", conj: "1", level: 1, meaning: "love, like", presStem: "am", perfStem: "amav" },
+      { id: "appropinquo", pres1: "appropinquo", inf: "appropinquare", perf1: "appropinquavi", sup: "appropinquatum", conj: "1", level: 2, meaning: "approach (+ dat.)", presStem: "appropinqu", perfStem: "appropinquav" },
+      { id: "canto", pres1: "canto", inf: "cantare", perf1: "cantavi", sup: "cantatum", conj: "1", level: 1, meaning: "sing", presStem: "cant", perfStem: "cantav" },
+      { id: "clamo", pres1: "clamo", inf: "clamare", perf1: "clamavi", sup: "clamatum", conj: "1", level: 1, meaning: "shout", presStem: "clam", perfStem: "clamav" },
+      { id: "do", pres1: "do", inf: "dare", perf1: "dedi", sup: "datum", conj: "1", level: 1, meaning: "give", presStem: "d", perfStem: "ded" },
+      { id: "erro", pres1: "erro", inf: "errare", perf1: "erravi", sup: "erratum", conj: "1", level: 2, meaning: "be wrong, wander", presStem: "err", perfStem: "errav" },
+      { id: "exspecto", pres1: "exspecto", inf: "exspectare", perf1: "exspectavi", sup: "exspectatum", conj: "1", level: 2, meaning: "wait, wait for", presStem: "exspect", perfStem: "exspectav" },
+      { id: "festino", pres1: "festino", inf: "festinare", perf1: "festinavi", sup: "festinatum", conj: "1", level: 1, meaning: "hurry", presStem: "festin", perfStem: "festinav" },
+      { id: "habito", pres1: "habito", inf: "habitare", perf1: "habitavi", sup: "habitatum", conj: "1", level: 1, meaning: "live", presStem: "habit", perfStem: "habitav" },
+      { id: "intro", pres1: "intro", inf: "intrare", perf1: "intravi", sup: "intratum", conj: "1", level: 1, meaning: "enter", presStem: "intr", perfStem: "intrav" },
+      { id: "laboro", pres1: "laboro", inf: "laborare", perf1: "laboravi", sup: "laboratum", conj: "1", level: 1, meaning: "work", presStem: "labor", perfStem: "laborav" },
+      { id: "laudo", pres1: "laudo", inf: "laudare", perf1: "laudavi", sup: "laudatum", conj: "1", level: 1, meaning: "praise", presStem: "laud", perfStem: "laudav" },
+      { id: "libero", pres1: "libero", inf: "liberare", perf1: "liberavi", sup: "liberatum", conj: "1", level: 2, meaning: "set free", presStem: "liber", perfStem: "liberav" },
+      { id: "narro", pres1: "narro", inf: "narrare", perf1: "narravi", sup: "narratum", conj: "1", level: 2, meaning: "tell", presStem: "narr", perfStem: "narrav" },
+      { id: "navigo", pres1: "navigo", inf: "navigare", perf1: "navigavi", sup: "navigatum", conj: "1", level: 1, meaning: "sail", presStem: "navig", perfStem: "navigav" },
+      { id: "neco", pres1: "neco", inf: "necare", perf1: "necavi", sup: "necatum", conj: "1", level: 1, meaning: "kill", presStem: "nec", perfStem: "necav" },
+      { id: "nuntio", pres1: "nuntio", inf: "nuntiare", perf1: "nuntiavi", sup: "nuntiatum", conj: "1", level: 2, meaning: "announce", presStem: "nunti", perfStem: "nuntiav" },
+      { id: "occupo", pres1: "occupo", inf: "occupare", perf1: "occupavi", sup: "occupatum", conj: "1", level: 2, meaning: "seize", presStem: "occup", perfStem: "occupav" },
+      { id: "oppugno", pres1: "oppugno", inf: "oppugnare", perf1: "oppugnavi", sup: "oppugnatum", conj: "1", level: 1, meaning: "attack", presStem: "oppugn", perfStem: "oppugnav" },
+      { id: "paro", pres1: "paro", inf: "parare", perf1: "paravi", sup: "paratum", conj: "1", level: 1, meaning: "prepare", presStem: "par", perfStem: "parav" },
+      { id: "porto", pres1: "porto", inf: "portare", perf1: "portavi", sup: "portatum", conj: "1", level: 1, meaning: "carry", presStem: "port", perfStem: "portav" },
+      { id: "pugno", pres1: "pugno", inf: "pugnare", perf1: "pugnavi", sup: "pugnatum", conj: "1", level: 1, meaning: "fight", presStem: "pugn", perfStem: "pugnav" },
+      { id: "rogo", pres1: "rogo", inf: "rogare", perf1: "rogavi", sup: "rogatum", conj: "1", level: 1, meaning: "ask, ask for", presStem: "rog", perfStem: "rogav" },
+      { id: "saluto", pres1: "saluto", inf: "salutare", perf1: "salutavi", sup: "salutatum", conj: "1", level: 2, meaning: "greet", presStem: "salut", perfStem: "salutav" },
+      { id: "servo", pres1: "servo", inf: "servare", perf1: "servavi", sup: "servatum", conj: "1", level: 2, meaning: "save, keep", presStem: "serv", perfStem: "servav" },
+      { id: "specto", pres1: "specto", inf: "spectare", perf1: "spectavi", sup: "spectatum", conj: "1", level: 1, meaning: "watch, look at", presStem: "spect", perfStem: "spectav" },
+      { id: "sto", pres1: "sto", inf: "stare", perf1: "steti", sup: "statum", conj: "1", level: 1, meaning: "stand", presStem: "st", perfStem: "stet" },
+      { id: "supero", pres1: "supero", inf: "superare", perf1: "superavi", sup: "superatum", conj: "1", level: 1, meaning: "overcome, overpower", presStem: "super", perfStem: "superav" },
+      { id: "voco", pres1: "voco", inf: "vocare", perf1: "vocavi", sup: "vocatum", conj: "1", level: 1, meaning: "call", presStem: "voc", perfStem: "vocav" },
+      { id: "vulnero", pres1: "vulnero", inf: "vulnerare", perf1: "vulneravi", sup: "vulneratum", conj: "1", level: 1, meaning: "wound", presStem: "vulner", perfStem: "vulnerav" },
 
-<footer>
-  <div class="wrap">
-    <span id="updated"></span>
-    <span><button class="linkbtn" id="copyLink" type="button">Copy link to this view</button></span>
-  </div>
-</footer>
+      // --- 2nd Conjugation (-eo, -ere) [13 verbs: 12 L1 + 1 L2] ---
+      { id: "debeo", pres1: "debeo", inf: "debere", perf1: "debui", sup: "debitum", conj: "2", level: 2, meaning: "ought to, must, should", presStem: "deb", perfStem: "debu" },
+      { id: "deleo", pres1: "deleo", inf: "delere", perf1: "delevi", sup: "deletum", conj: "2", level: 1, meaning: "destroy", presStem: "del", perfStem: "delev" },
+      { id: "habeo", pres1: "habeo", inf: "habere", perf1: "habui", sup: "habitum", conj: "2", level: 1, meaning: "have", presStem: "hab", perfStem: "habu" },
+      { id: "iubeo", pres1: "iubeo", inf: "iubere", perf1: "iussi", sup: "iussum", conj: "2", level: 1, meaning: "order", presStem: "iub", perfStem: "iuss" },
+      { id: "maneo", pres1: "maneo", inf: "manere", perf1: "mansi", sup: "mansum", conj: "2", level: 1, meaning: "stay, remain", presStem: "man", perfStem: "mans" },
+      { id: "moneo", pres1: "moneo", inf: "monere", perf1: "monui", sup: "monitum", conj: "2", level: 1, meaning: "warn", presStem: "mon", perfStem: "monu" },
+      { id: "moveo", pres1: "moveo", inf: "movere", perf1: "movi", sup: "motum", conj: "2", level: 1, meaning: "move", presStem: "mov", perfStem: "mov" },
+      { id: "respondeo", pres1: "respondeo", inf: "respondere", perf1: "respondi", sup: "responsum", conj: "2", level: 1, meaning: "answer", presStem: "respond", perfStem: "respond" },
+      { id: "rideo", pres1: "rideo", inf: "ridere", perf1: "risi", sup: "risum", conj: "2", level: 1, meaning: "laugh, smile", presStem: "rid", perfStem: "ris" },
+      { id: "teneo", pres1: "teneo", inf: "tenere", perf1: "tenui", sup: "tentum", conj: "2", level: 1, meaning: "hold", presStem: "ten", perfStem: "tenu" },
+      { id: "terreo", pres1: "terreo", inf: "terrere", perf1: "terrui", sup: "territum", conj: "2", level: 1, meaning: "frighten", presStem: "terr", perfStem: "terru" },
+      { id: "timeo", pres1: "timeo", inf: "timere", perf1: "timui", sup: "-", conj: "2", level: 1, meaning: "fear, am afraid", presStem: "tim", perfStem: "timu" },
+      { id: "video", pres1: "video", inf: "videre", perf1: "vidi", sup: "visum", conj: "2", level: 1, meaning: "see", presStem: "vid", perfStem: "vid" },
 
-<div class="toast" id="toast" role="status"></div>
+      // --- 3rd Conjugation (-o, -ere) [24 verbs: 14 L1 + 10 L2] ---
+      { id: "ago", pres1: "ago", inf: "agere", perf1: "egi", sup: "actum", conj: "3", level: 2, meaning: "do, drive", presStem: "ag", perfStem: "eg" },
+      { id: "bibo", pres1: "bibo", inf: "bibere", perf1: "bibi", sup: "-", conj: "3", level: 1, meaning: "drink", presStem: "bib", perfStem: "bib" },
+      { id: "colligo", pres1: "colligo", inf: "colligere", perf1: "collegi", sup: "collectum", conj: "3", level: 2, meaning: "collect", presStem: "collig", perfStem: "colleg" },
+      { id: "constituo", pres1: "constituo", inf: "constituere", perf1: "constitui", sup: "constitutum", conj: "3", level: 1, meaning: "decide", presStem: "constitu", perfStem: "constitu" },
+      { id: "consumo", pres1: "consumo", inf: "consumere", perf1: "consumpsi", sup: "consumptum", conj: "3", level: 1, meaning: "eat", presStem: "consum", perfStem: "consumps" },
+      { id: "curro", pres1: "curro", inf: "currere", perf1: "cucurri", sup: "cursum", conj: "3", level: 1, meaning: "run", presStem: "curr", perfStem: "cucurr" },
+      { id: "defendo", pres1: "defendo", inf: "defendere", perf1: "defendi", sup: "defensum", conj: "3", level: 2, meaning: "defend", presStem: "defend", perfStem: "defend" },
+      { id: "dico", pres1: "dico", inf: "dicere", perf1: "dixi", sup: "dictum", conj: "3", level: 1, meaning: "say, tell", presStem: "dic", perfStem: "dix" },
+      { id: "discedo", pres1: "discedo", inf: "discedere", perf1: "discessi", sup: "discessum", conj: "3", level: 1, meaning: "depart", presStem: "disced", perfStem: "discess" },
+      { id: "duco", pres1: "duco", inf: "ducere", perf1: "duxi", sup: "ductum", conj: "3", level: 1, meaning: "lead, take", presStem: "duc", perfStem: "dux" },
+      { id: "gero", pres1: "gero", inf: "gerere", perf1: "gessi", sup: "gestum", conj: "3", level: 2, meaning: "carry on, wear (bellum gero: wage war)", presStem: "ger", perfStem: "gess" },
+      { id: "lego", pres1: "lego", inf: "legere", perf1: "legi", sup: "lectum", conj: "3", level: 1, meaning: "read, choose", presStem: "leg", perfStem: "leg" },
+      { id: "ludo", pres1: "ludo", inf: "ludere", perf1: "lusi", sup: "lusum", conj: "3", level: 1, meaning: "play", presStem: "lud", perfStem: "lus" },
+      { id: "mitto", pres1: "mitto", inf: "mittere", perf1: "misi", sup: "missum", conj: "3", level: 1, meaning: "send", presStem: "mitt", perfStem: "mis" },
+      { id: "occido", pres1: "occido", inf: "occidere", perf1: "occidi", sup: "occisum", conj: "3", level: 2, meaning: "kill, strike down", presStem: "occid", perfStem: "occid" },
+      { id: "ostendo", pres1: "ostendo", inf: "ostendere", perf1: "ostendi", sup: "ostentum", conj: "3", level: 1, meaning: "show, display", presStem: "ostend", perfStem: "ostend" },
+      { id: "pello", pres1: "pello", inf: "pellere", perf1: "pepuli", sup: "pulsum", conj: "3", level: 2, meaning: "drive", presStem: "pell", perfStem: "pepul" },
+      { id: "pono", pres1: "pono", inf: "ponere", perf1: "posui", sup: "positum", conj: "3", level: 1, meaning: "put", presStem: "pon", perfStem: "posu" },
+      { id: "reduco", pres1: "reduco", inf: "reducere", perf1: "reduxi", sup: "reductum", conj: "3", level: 2, meaning: "lead back", presStem: "reduc", perfStem: "redux" },
+      { id: "rego", pres1: "rego", inf: "regere", perf1: "rexi", sup: "rectum", conj: "3", level: 1, meaning: "rule", presStem: "reg", perfStem: "rex" },
+      { id: "ruo", pres1: "ruo", inf: "ruere", perf1: "rui", sup: "rutum", conj: "3", level: 2, meaning: "charge", presStem: "ru", perfStem: "ru" },
+      { id: "scribo", pres1: "scribo", inf: "scribere", perf1: "scripsi", sup: "scriptum", conj: "3", level: 1, meaning: "write", presStem: "scrib", perfStem: "scrips" },
+      { id: "trado", pres1: "trado", inf: "tradere", perf1: "tradidi", sup: "traditum", conj: "3", level: 2, meaning: "hand over", presStem: "trad", perfStem: "tradid" },
+      { id: "vinco", pres1: "vinco", inf: "vincere", perf1: "vici", sup: "victum", conj: "3", level: 2, meaning: "conquer, beat, defeat", presStem: "vinc", perfStem: "vic" },
 
-<!-- Offline copy of links.json; used only if links.json cannot be fetched. -->
-<script type="application/json" id="fallback">{
-  "settings": {
-    "title": "Learning Tools",
-    "owner": "JE2950",
-    "repo": "JELearningTools",
-    "branch": "main",
-    "subjects": [
-      {
-        "id": "latin",
-        "name": "Latin",
-        "code": "LAT",
-        "colour": "#e0475b",
-        "colour2": "#9b1c3a"
+      // --- 3½ Mixed Conjugation (-io, -ere) [8 verbs: 5 L1 + 3 L2] ---
+      { id: "accipio", pres1: "accipio", inf: "accipere", perf1: "accepi", sup: "acceptum", conj: "3.5", level: 1, meaning: "receive", presStem: "accip", perfStem: "accep" },
+      { id: "capio", pres1: "capio", inf: "capere", perf1: "cepi", sup: "captum", conj: "3.5", level: 1, meaning: "take, capture", presStem: "cap", perfStem: "cep" },
+      { id: "conspicio", pres1: "conspicio", inf: "conspicere", perf1: "conspexi", sup: "conspectum", conj: "3.5", level: 2, meaning: "catch sight of", presStem: "conspic", perfStem: "conspex" },
+      { id: "cupio", pres1: "cupio", inf: "cupere", perf1: "cupivi", sup: "cupitum", conj: "3.5", level: 1, meaning: "want, desire", presStem: "cup", perfStem: "cupiv" },
+      { id: "effugio", pres1: "effugio", inf: "effugere", perf1: "effugi", sup: "-", conj: "3.5", level: 2, meaning: "escape", presStem: "effug", perfStem: "effug" },
+      { id: "facio", pres1: "facio", inf: "facere", perf1: "feci", sup: "factum", conj: "3.5", level: 1, meaning: "do, make", presStem: "fac", perfStem: "fec" },
+      { id: "fugio", pres1: "fugio", inf: "fugere", perf1: "fugi", sup: "-", conj: "3.5", level: 2, meaning: "flee", presStem: "fug", perfStem: "fug" },
+      { id: "iacio", pres1: "iacio", inf: "iacere", perf1: "ieci", sup: "iactum", conj: "3.5", level: 1, meaning: "throw", presStem: "iac", perfStem: "iec" },
+
+      // --- 4th Conjugation (-io, -ire) [6 verbs: 3 L1 + 3 L2] ---
+      { id: "advenio", pres1: "advenio", inf: "advenire", perf1: "adveni", sup: "adventum", conj: "4", level: 2, meaning: "arrive", presStem: "adven", perfStem: "adven" },
+      { id: "audio", pres1: "audio", inf: "audire", perf1: "audivi", sup: "auditum", conj: "4", level: 1, meaning: "hear, listen to", presStem: "aud", perfStem: "audiv" },
+      { id: "dormio", pres1: "dormio", inf: "dormire", perf1: "dormivi", sup: "dormitum", conj: "4", level: 1, meaning: "sleep", presStem: "dorm", perfStem: "dormiv" },
+      { id: "invenio", pres1: "invenio", inf: "invenire", perf1: "inveni", sup: "inventum", conj: "4", level: 2, meaning: "find", presStem: "inven", perfStem: "inven" },
+      { id: "punio", pres1: "punio", inf: "punire", perf1: "punivi", sup: "punitum", conj: "4", level: 2, meaning: "punish", presStem: "pun", perfStem: "puniv" },
+      { id: "venio", pres1: "venio", inf: "venire", perf1: "veni", sup: "ventum", conj: "4", level: 1, meaning: "come", presStem: "ven", perfStem: "ven" },
+
+      // --- Irregular & Defective Verbs [14 verbs: 3 L1 + 11 L2] ---
+      { id: "sum", pres1: "sum", inf: "esse", perf1: "fui", sup: "-", conj: "irreg", level: 1, meaning: "be", presStem: "s", perfStem: "fu", irregType: "sum", prefix: "" },
+      { id: "absum", pres1: "absum", inf: "abesse", perf1: "afui", sup: "-", conj: "irreg", level: 1, meaning: "be away", presStem: "abs", perfStem: "afu", irregType: "sum", prefix: "ab" },
+      { id: "adsum", pres1: "adsum", inf: "adesse", perf1: "adfui", sup: "-", conj: "irreg", level: 1, meaning: "be present", presStem: "ads", perfStem: "adfu", irregType: "sum", prefix: "ad" },
+      { id: "possum", pres1: "possum", inf: "posse", perf1: "potui", sup: "-", conj: "irreg", level: 2, meaning: "be able, can", presStem: "pot", perfStem: "potu", irregType: "possum" },
+      { id: "eo", pres1: "eo", inf: "ire", perf1: "ii / ivi", sup: "itum", conj: "irreg", level: 2, meaning: "go", presStem: "i", perfStem: "i", irregType: "eo", prefix: "" },
+      { id: "adeo", pres1: "adeo", inf: "adire", perf1: "adii", sup: "aditum", conj: "irreg", level: 2, meaning: "go towards, approach", presStem: "adi", perfStem: "adi", irregType: "eo", prefix: "ad" },
+      { id: "exeo", pres1: "exeo", inf: "exire", perf1: "exii", sup: "exitum", conj: "irreg", level: 2, meaning: "go out", presStem: "exi", perfStem: "exi", irregType: "eo", prefix: "ex" },
+      { id: "ineo", pres1: "ineo", inf: "inire", perf1: "inii", sup: "initum", conj: "irreg", level: 2, meaning: "go in", presStem: "ini", perfStem: "ini", irregType: "eo", prefix: "in" },
+      { id: "pereo", pres1: "pereo", inf: "perire", perf1: "perii", sup: "-", conj: "irreg", level: 2, meaning: "perish", presStem: "peri", perfStem: "peri", irregType: "eo", prefix: "per" },
+      { id: "redeo", pres1: "redeo", inf: "redire", perf1: "redii", sup: "reditum", conj: "irreg", level: 2, meaning: "go back, return", presStem: "redi", perfStem: "redi", irregType: "eo", prefix: "red" },
+      { id: "transeo", pres1: "transeo", inf: "transire", perf1: "transii", sup: "transitum", conj: "irreg", level: 2, meaning: "go across, cross", presStem: "transi", perfStem: "transi", irregType: "eo", prefix: "trans" },
+      { id: "fero", pres1: "fero", inf: "ferre", perf1: "tuli", sup: "latum", conj: "irreg", level: 2, meaning: "bring, carry, bear", presStem: "fer", perfStem: "tul", irregType: "fero" },
+      { id: "inquit", pres1: "inquit", inf: "(defective)", perf1: "inquiunt (pl)", sup: "-", conj: "irreg", level: 2, meaning: "he/she says/said (they say/said)", presStem: "inqu", perfStem: "inqu", builderSkip: true },
+      { id: "noli", pres1: "noli", inf: "nolite (pl)", perf1: "+ infinitive", sup: "-", conj: "irreg", level: 2, meaning: "do not...! (prohibition)", presStem: "nol", perfStem: "nol", builderSkip: true }
+    ];
+
+    const CONJ_META = {
+      "1": {
+        name: "1st Conjugation",
+        short: "1st (-are)",
+        badgeClass: "bg-rose-100 text-rose-800 border-rose-300",
+        pillActive: "bg-rose-600 text-white border-rose-700 shadow-sm",
+        borderClass: "border-rose-300 bg-rose-50/40",
+        headerClass: "bg-rose-600 text-white",
+        desc: "Ends in -o, -are (e.g. amo, amare)"
       },
-      {
-        "id": "french",
-        "name": "French",
-        "code": "FRE",
-        "colour": "#4f8bff",
-        "colour2": "#2343c4"
+      "2": {
+        name: "2nd Conjugation",
+        short: "2nd (-ere)",
+        badgeClass: "bg-amber-100 text-amber-800 border-amber-300",
+        pillActive: "bg-amber-600 text-white border-amber-700 shadow-sm",
+        borderClass: "border-amber-300 bg-amber-50/40",
+        headerClass: "bg-amber-600 text-white",
+        desc: "Ends in -eo, -ere (e.g. moneo, monere)"
       },
-      {
-        "id": "geography",
-        "name": "Geography",
-        "code": "GEO",
-        "colour": "#2fc18c",
-        "colour2": "#0b7a63"
+      "3": {
+        name: "3rd Conjugation",
+        short: "3rd (-ere)",
+        badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-300",
+        pillActive: "bg-emerald-600 text-white border-emerald-700 shadow-sm",
+        borderClass: "border-emerald-300 bg-emerald-50/40",
+        headerClass: "bg-emerald-600 text-white",
+        desc: "Ends in -o, -ere (e.g. rego, regere)"
       },
-      {
-        "id": "english",
-        "name": "English & Pre-test",
-        "code": "ENG",
-        "colour": "#a07bff",
-        "colour2": "#5b35c9"
+      "3.5": {
+        name: "3½ Mixed Conjugation",
+        short: "3½ (-io, -ere)",
+        badgeClass: "bg-purple-100 text-purple-800 border-purple-300",
+        pillActive: "bg-purple-600 text-white border-purple-700 shadow-sm",
+        borderClass: "border-purple-300 bg-purple-50/40",
+        headerClass: "bg-purple-600 text-white",
+        desc: "Ends in -io, -ere (e.g. capio, capere)"
       },
-      {
-        "id": "general",
-        "name": "Across subjects",
-        "code": "GEN",
-        "colour": "#ffb340",
-        "colour2": "#ea6a12"
+      "4": {
+        name: "4th Conjugation",
+        short: "4th (-ire)",
+        badgeClass: "bg-sky-100 text-sky-800 border-sky-300",
+        pillActive: "bg-sky-600 text-white border-sky-700 shadow-sm",
+        borderClass: "border-sky-300 bg-sky-50/40",
+        headerClass: "bg-sky-600 text-white",
+        desc: "Ends in -io, -ire (e.g. audio, audire)"
       },
-      {
-        "id": "new",
-        "name": "New arrivals",
-        "code": "NEW",
-        "colour": "#3cc3e6",
-        "colour2": "#1c6fd0"
+      "irreg": {
+        name: "Irregular Verbs",
+        short: "Irregular",
+        badgeClass: "bg-stone-200 text-stone-800 border-stone-400",
+        pillActive: "bg-stone-800 text-amber-100 border-stone-900 shadow-sm",
+        borderClass: "border-stone-400 bg-stone-100/70",
+        headerClass: "bg-stone-800 text-amber-100",
+        desc: "sum, possum, eo, fero & compounds"
       }
-    ],
-    "types": [
-      "Game",
-      "Reference",
-      "Revision",
-      "Tutor",
-      "Video",
-      "Quiz",
-      "Tool"
-    ],
-    "ignore": [
-      "JELearningTools",
-      "Latinbeyond",
-      "PrepLife",
-      "wedding-site",
-      "wedding-site2",
-      "JETutoring",
-      "LUDGROVEAWARD",
-      "Ludgrove",
-      "prep-school-hub",
-      "class_grouping_clustered",
-      "class_grouping_4",
-      "class-grouping-generator",
-      "SchoolSignOutSystem",
-      "grammaticusapp",
-      "onlyconnect",
-      "ce-latin-sentence-maker-v2",
-      "Escape-room",
-      "Escaperoom2"
-    ]
-  },
-  "updated": "2026-12-09",
-  "items": [
-    {
-      "id": "fuga-romana",
-      "title": "Minecraft style Escape Room L1",
-      "name": "Fuga Romana",
-      "desc": "Escape room game for CE Level 1 Latin.",
-      "url": "https://je2950.github.io/escaperoom3/",
-      "subject": "latin",
-      "type": "Game",
-      "years": "",
-      "tags": [
-        "CE Level 1",
-        "escape room"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "escaperoom3",
-      "added": "2026-10-04"
-    },
-    {
-      "id": "ce-wordlist",
-      "title": "CE Wordlist + Grammar reference",
-      "name": "Latin, made clearer.",
-      "desc": "The CE vocabulary list with a grammar reference.",
-      "url": "https://je2950.github.io/CEWORDLIST/",
-      "subject": "latin",
-      "type": "Reference",
-      "years": "",
-      "tags": [
-        "vocabulary",
-        "grammar",
-        "CE"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "CEWORDLIST",
-      "added": "2026-10-04"
-    },
-    {
-      "id": "urbs-sepulta",
-      "title": "More extensive escape room style game L1",
-      "name": "Urbs Sepulta",
-      "desc": "3D Latin mystery game for CE Level 1.",
-      "url": "https://je2950.github.io/Escaperoom4/",
-      "subject": "latin",
-      "type": "Game",
-      "years": "",
-      "tags": [
-        "CE Level 1",
-        "escape room"
-      ],
-      "status": "In progress",
-      "hidden": false,
-      "repo": "Escaperoom4",
-      "added": "2026-10-04"
-    },
-    {
-      "id": "bass-psl",
-      "title": "Prep School Latin - Robert Bass",
-      "name": "Prep School Latin — Interactive Edition",
-      "desc": "All rights to Robert Bass for this excellent textbook, adapted here as a web page for on-the-go revision use.",
-      "url": "https://je2950.github.io/BASSPSL/#p1",
-      "subject": "latin",
-      "type": "Revision",
-      "years": "",
-      "tags": [
-        "textbook",
-        "Bass",
-        "CE"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "BASSPSL",
-      "added": "2026-11-04"
-    },
-    {
-      "id": "translation-tutor",
-      "title": "Translation Tutor",
-      "name": "Translation Tutor — Latin",
-      "desc": "Type a Latin or English sentence and work through the translation one step at a time. CE vocabulary and grammar only.",
-      "url": "https://je2950.github.io/TranslationTutor.v1/",
-      "subject": "latin",
-      "type": "Tutor",
-      "years": "",
-      "tags": [
-        "CE Level 1",
-        "translation"
-      ],
-      "status": "",
-      "hidden": true,
-      "repo": "TranslationTutor.v1",
-      "added": "2026-12-04"
-    },
-    {
-      "id": "bibliotheca",
-      "title": "Bibliotheca",
-      "name": "The Latin library",
-      "desc": "First-person 3D library for CE Latin grammar and vocabulary.",
-      "url": "https://je2950.github.io/TheLibrary/",
-      "subject": "latin",
-      "type": "Game",
-      "years": "",
-      "tags": [
-        "grammar",
-        "vocabulary",
-        "3D"
-      ],
-      "status": "In progress",
-      "hidden": true,
-      "repo": "TheLibrary",
-      "added": "2026-12-04"
-    },
-    {
-      "id": "ad-villam",
-      "title": "Ad Villam",
-      "name": "A tour of a Roman villa",
-      "desc": "Animated tour of a Roman villa. Chapter 19 vocabulary: first declension nouns.",
-      "url": "https://je2950.github.io/nounsanimation/",
-      "subject": "latin",
-      "type": "Video",
-      "years": "",
-      "tags": [
-        "nouns",
-        "first declension",
-        "vocabulary"
-      ],
-      "status": "",
-      "hidden": true,
-      "repo": "nounsanimation",
-      "added": "2026-12-04"
-    },
-    {
-      "id": "revision-page",
-      "title": "Latin Revision Page",
-      "name": "Exercise-book revision page",
-      "desc": "Choose up to six topics from Prep School Latin Levels 1 to 3 and lay them out on a double page.",
-      "url": "https://je2950.github.io/RevisionPage/",
-      "subject": "latin",
-      "type": "Revision",
-      "years": "",
-      "tags": [
-        "CE Level 1",
-        "CE Level 2",
-        "CE Level 3",
-        "Bass"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "RevisionPage",
-      "added": "2026-12-04"
-    },
-    {
-      "id": "french-verbs",
-      "title": "French verbs",
-      "name": "La Cuisine de Chef Gaston",
-      "desc": "Verb game set in Chef Gaston's kitchen.",
-      "url": "https://je2950.github.io/Frenchverbs1/",
-      "subject": "french",
-      "type": "Game",
-      "years": "",
-      "tags": [
-        "verbs",
-        "conjugation"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "Frenchverbs1",
-      "added": "2026-10-04"
-    },
-    {
-      "id": "french-mini-games",
-      "title": "French mini games",
-      "name": "Les Mini-Jeux Français",
-      "desc": "Adjectival agreements, school vocabulary, and prepositions/directions",
-      "url": "https://je2950.github.io/frenchminigames/",
-      "subject": "french",
-      "type": "Game",
-      "years": "",
-      "tags": [
-        "adjectives",
-        "school subjects",
-        "prepositions",
-        "directions"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "frenchminigames",
-      "added": "2026-10-04"
-    },
-    {
-      "id": "joyeux-noel",
-      "title": "Joyeux Noël escape room",
-      "name": "L'Évasion de Noël",
-      "desc": "Christmas words, the 20 -er verbs and their endings, pronouns, avoir and être: a 2D village map, a first-person 3D mode and a PR worksheet",
-      "url": "https://je2950.github.io/joyeuxnoel/",
-      "subject": "french",
-      "type": "Game",
-      "years": "",
-      "tags": [
-        "Christmas",
-        "Noël",
-        "-er verbs",
-        "pronouns",
-        "avoir",
-        "être",
-        "3D",
-        "worksheet"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "joyeuxnoel",
-      "added": "2026-12-07"
-    },
-    {
-      "id": "le-petit-bistro",
-      "title": "Le petit Bistro",
-      "name": "Le Petit Bistro",
-      "desc": "Numbers, food, conversational practice. Single player mode works well, multiplayer in development.",
-      "url": "https://je2950.github.io/lebistro/",
-      "subject": "french",
-      "type": "Game",
-      "years": "",
-      "tags": [
-        "numbers",
-        "food",
-        "ordering",
-        "speaking"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "lebistro",
-      "added": "2026-11-26"
-    },
-    {
-      "id": "rivers",
-      "title": "Rivers",
-      "name": "Source to Sea: The Great Pebble Escape",
-      "desc": "Rivers game: follow a pebble from source to sea.",
-      "url": "https://je2950.github.io/geogriversgame1/",
-      "subject": "geography",
-      "type": "Game",
-      "years": "Year 7",
-      "tags": [
-        "rivers",
-        "physical geography"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "geogriversgame1",
-      "added": "2026-10-04"
-    },
-    {
-      "id": "vocabulary",
-      "title": "Vocabulary",
-      "name": "The Enchanted Block Tower",
-      "desc": "Word definitions in ISEB Common Pre-test style.",
-      "url": "https://je2950.github.io/VOCAB/",
-      "subject": "english",
-      "type": "Game",
-      "years": "Year 6",
-      "tags": [
-        "ISEB Pre-test",
-        "vocabulary",
-        "definitions"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "VOCAB",
-      "added": "2026-11-04"
-    },
-    {
-      "id": "vr-nvr",
-      "title": "VR & NVR",
-      "name": "Station Zero",
-      "desc": "Verbal and non-verbal reasoning questions. Choose your topics.",
-      "url": "https://je2950.github.io/VR/",
-      "subject": "english",
-      "type": "Game",
-      "years": "Years 4–6",
-      "tags": [
-        "ISEB Pre-test",
-        "verbal reasoning",
-        "non-verbal reasoning"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "VR",
-      "added": "2026-11-04"
-    },
-    {
-      "id": "pedantry",
-      "title": "Pedantry. For the best of times.",
-      "name": "Pedantry, the Game",
-      "desc": "Grammar games: less or fewer, I, me or myself, and more.",
-      "url": "https://je2950.github.io/Pedantry/",
-      "subject": "english",
-      "type": "Game",
-      "years": "",
-      "tags": [
-        "grammar",
-        "usage"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "Pedantry",
-      "added": "2026-11-04"
-    },
-    {
-      "id": "net-to-cube",
-      "title": "Net to cube",
-      "name": "One net, one cube",
-      "desc": "Fold a net into a cube.",
-      "url": "tools/one_net_one_cube.html",
-      "subject": "english",
-      "type": "Tool",
-      "years": "",
-      "tags": [
-        "ISEB Pre-test",
-        "non-verbal reasoning",
-        "nets",
-        "cubes"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "",
-      "added": "2026-11-22"
-    },
-    {
-      "id": "cryptics",
-      "title": "Cryptics, the Game",
-      "name": "The Cruciverbal Society",
-      "desc": "Cryptic crossword clues. Pick the indicator, then the definition, then the first letter.",
-      "url": "https://je2950.github.io/Cryptics/",
-      "subject": "english",
-      "type": "Game",
-      "years": "",
-      "tags": [
-        "cryptic crosswords",
-        "scholarship",
-        "wordplay"
-      ],
-      "status": "",
-      "hidden": true,
-      "repo": "Cryptics",
-      "added": "2026-12-04"
-    },
-    {
-      "id": "lexicon-isle",
-      "title": "VR Puzzle game",
-      "name": "The Lexicon Isle",
-      "desc": "Point-and-click verbal reasoning adventure. Find the stolen words in six places on the island.",
-      "url": "https://je2950.github.io/TheLexiconIsle/",
-      "subject": "english",
-      "type": "Game",
-      "years": "Years 4–6",
-      "tags": [
-        "ISEB Pre-test",
-        "verbal reasoning"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "TheLexiconIsle",
-      "added": "2026-11-23"
-    },
-    {
-      "id": "synonym-studio",
-      "title": "Dictionary and Thesaurus activities",
-      "name": "Synonym Studio",
-      "desc": "Improve vocabulary and creative writing skills. Pairs with Oxford Schools' Dictionary and Thesaurus",
-      "url": "https://je2950.github.io/CreativeWriting/",
-      "subject": "english",
-      "type": "Tool",
-      "years": "",
-      "tags": [
-        "creative writing",
-        "synonyms",
-        "thesaurus",
-        "dictionary"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "CreativeWriting",
-      "added": "2026-11-29"
-    },
-    {
-      "id": "word-jumble",
-      "title": "Word Jumble",
-      "name": "Mr Easton's Word Jumble",
-      "desc": "Sort words into parts of speech.",
-      "url": "https://je2950.github.io/POS/",
-      "subject": "english",
-      "type": "Game",
-      "years": "",
-      "tags": [
-        "parts of speech",
-        "nouns",
-        "verbs",
-        "adjectives"
-      ],
-      "status": "",
-      "hidden": true,
-      "repo": "POS",
-      "added": "2026-12-04"
-    },
-    {
-      "id": "pretest-practice",
-      "title": "Senior school entrance tests",
-      "name": "Pre-Test Practice",
-      "desc": "Practise every question type in the Winchester GAT, Eton List Test, ISEB Pre-test and King's Scholarship. New questions each visit.",
-      "url": "https://je2950.github.io/Pretestplus/",
-      "subject": "english",
-      "type": "Revision",
-      "years": "Years 6–8",
-      "tags": [
-        "ISEB Pre-test",
-        "Winchester GAT",
-        "Eton List Test",
-        "King's Scholarship",
-        "verbal reasoning",
-        "non-verbal reasoning"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "Pretestplus",
-      "added": "2026-12-09"
-    },
-    {
-      "id": "ludus",
-      "title": "Ludus",
-      "name": "Live class quiz",
-      "desc": "Join a live class quiz with the code on the board.",
-      "url": "https://playludus.co.uk/",
-      "subject": "general",
-      "type": "Quiz",
-      "years": "",
-      "tags": [
-        "Latin",
-        "French",
-        "Geography",
-        "quiz"
-      ],
-      "status": "",
-      "hidden": true,
-      "repo": "PlayLudus",
-      "added": "2026-12-04"
-    },
-    {
-      "id": "explainers",
-      "title": "Explainer Videos",
-      "name": "Short animated explainers",
-      "desc": "Short animated explainer videos for Latin.",
-      "url": "https://je2950.github.io/explainers/",
-      "subject": "latin",
-      "type": "Video",
-      "years": "",
-      "tags": [
-        "videos"
-      ],
-      "status": "",
-      "hidden": false,
-      "repo": "explainers",
-      "added": "2026-12-04"
+    };
+
+    const PERSONS = [
+      { idx: 0, label: "1st Person Singular (I)", pronoun: "I" },
+      { idx: 1, label: "2nd Person Singular (you sg.)", pronoun: "you (sg)" },
+      { idx: 2, label: "3rd Person Singular (he/she/it)", pronoun: "he/she" },
+      { idx: 3, label: "1st Person Plural (we)", pronoun: "we" },
+      { idx: 4, label: "2nd Person Plural (you pl.)", pronoun: "you (pl)" },
+      { idx: 5, label: "3rd Person Plural (they)", pronoun: "they" }
+    ];
+
+    const IMPF_ENDINGS = ["bam", "bas", "bat", "bamus", "batis", "bant"];
+
+    function getVerbDecomposition(verb, tense, personIdx) {
+      if (verb.irregType === "sum") {
+        const p = verb.prefix || "";
+        const afuPrefix = verb.id === "absum" ? "a" : p;
+        if (tense === "present") {
+          const table = [
+            { stem: p + "s", vowel: "u", ending: "m", full: p + "sum" },
+            { stem: p + "e", vowel: "Ø", ending: "s", full: p + "es" },
+            { stem: p + "es", vowel: "Ø", ending: "t", full: p + "est" },
+            { stem: p + "s", vowel: "u", ending: "mus", full: p + "sumus" },
+            { stem: p + "es", vowel: "Ø", ending: "tis", full: p + "estis" },
+            { stem: p + "s", vowel: "u", ending: "nt", full: p + "sunt" }
+          ];
+          return { ...table[personIdx], explanation: `Irregular '${verb.pres1}' present tense forms: ${p}sum, ${p}es, ${p}est, ${p}sumus, ${p}estis, ${p}sunt.` };
+        }
+        if (tense === "imperfect") {
+          const endings = ["m", "s", "t", "mus", "tis", "nt"];
+          return {
+            stem: p + "er",
+            vowel: "a",
+            ending: endings[personIdx],
+            full: p + "era" + endings[personIdx],
+            explanation: `Irregular '${verb.pres1}' uses imperfect stem '${p}er-' + '-a-' + personal ending '-${endings[personIdx]}'.`
+          };
+        }
+        if (tense === "perfect") {
+          const endings = ["i", "isti", "it", "imus", "istis", "erunt"];
+          return {
+            stem: afuPrefix + "fu",
+            vowel: "Ø",
+            ending: endings[personIdx],
+            full: afuPrefix + "fu" + endings[personIdx],
+            explanation: `Perfect tense uses the 3rd principal part stem '${afuPrefix}fu-' + perfect ending '-${endings[personIdx]}'.`
+          };
+        }
+      }
+
+      if (verb.irregType === "possum") {
+        if (tense === "present") {
+          const table = [
+            { stem: "pos", vowel: "su", ending: "m", full: "possum" },
+            { stem: "pot", vowel: "e", ending: "s", full: "potes" },
+            { stem: "pot", vowel: "es", ending: "t", full: "potest" },
+            { stem: "pos", vowel: "su", ending: "mus", full: "possumus" },
+            { stem: "pot", vowel: "es", ending: "tis", full: "potestis" },
+            { stem: "pos", vowel: "su", ending: "nt", full: "possunt" }
+          ];
+          return { ...table[personIdx], explanation: `possum = pot + sum (t becomes s before s: possum, potes, potest, possumus, potestis, possunt).` };
+        }
+        if (tense === "imperfect") {
+          const endings = ["m", "s", "t", "mus", "tis", "nt"];
+          return {
+            stem: "poter",
+            vowel: "a",
+            ending: endings[personIdx],
+            full: "potera" + endings[personIdx],
+            explanation: `possum imperfect combines 'pot-' + 'eram' -> 'poter-' + '-a-' + '-${endings[personIdx]}'.`
+          };
+        }
+        if (tense === "perfect") {
+          const endings = ["i", "isti", "it", "imus", "istis", "erunt"];
+          return {
+            stem: "potu",
+            vowel: "Ø",
+            ending: endings[personIdx],
+            full: "potu" + endings[personIdx],
+            explanation: `possum perfect uses 3rd principal part 'potu-' + perfect ending '-${endings[personIdx]}'.`
+          };
+        }
+      }
+
+      if (verb.irregType === "eo") {
+        const p = verb.prefix || "";
+        if (tense === "present") {
+          const table = [
+            { stem: p + "e", vowel: "Ø", ending: "o", full: p + "eo" },
+            { stem: p + "i", vowel: "Ø", ending: "s", full: p + "is" },
+            { stem: p + "i", vowel: "Ø", ending: "t", full: p + "it" },
+            { stem: p + "i", vowel: "Ø", ending: "mus", full: p + "imus" },
+            { stem: p + "i", vowel: "Ø", ending: "tis", full: p + "itis" },
+            { stem: p + "e", vowel: "u", ending: "nt", full: p + "eunt" }
+          ];
+          return { ...table[personIdx], explanation: `Irregular '${verb.pres1}' has stem '${p}e-' before -o/-unt (${p}eo, ${p}eunt) and '${p}i-' elsewhere.` };
+        }
+        if (tense === "imperfect") {
+          const ending = IMPF_ENDINGS[personIdx];
+          return {
+            stem: p + "i",
+            vowel: "Ø",
+            ending,
+            full: p + "i" + ending,
+            explanation: `Irregular '${verb.pres1}' forms the imperfect with stem '${p}i-' + Ø + imperfect ending '-${ending}' (not -ieba-).`
+          };
+        }
+        if (tense === "perfect") {
+          const endings = ["i", "isti", "it", "imus", "istis", "erunt"];
+          return {
+            stem: p + "i",
+            vowel: "Ø",
+            ending: endings[personIdx],
+            full: p + "i" + endings[personIdx],
+            explanation: `In Referenda 2 (p. 22), '${verb.pres1}' uses perfect stem '${p}i-' + '-${endings[personIdx]}' (${p}ii, ${p}iisti, ${p}iit...).`
+          };
+        }
+      }
+
+      if (verb.irregType === "fero") {
+        if (tense === "present") {
+          const table = [
+            { stem: "fer", vowel: "Ø", ending: "o", full: "fero" },
+            { stem: "fer", vowel: "Ø", ending: "s", full: "fers" },
+            { stem: "fer", vowel: "Ø", ending: "t", full: "fert" },
+            { stem: "fer", vowel: "i", ending: "mus", full: "ferimus" },
+            { stem: "fer", vowel: "Ø", ending: "tis", full: "fertis" },
+            { stem: "fer", vowel: "u", ending: "nt", full: "ferunt" }
+          ];
+          return { ...table[personIdx], explanation: `fero drops the connecting vowel in fers, fert, fertis (but keeps -i- in ferimus and -u- in ferunt).` };
+        }
+        if (tense === "imperfect") {
+          const ending = IMPF_ENDINGS[personIdx];
+          return {
+            stem: "fer",
+            vowel: "e",
+            ending,
+            full: "fere" + ending,
+            explanation: `fero forms the imperfect with stem 'fer-' + linking vowel '-e-' + imperfect ending '-${ending}'.`
+          };
+        }
+        if (tense === "perfect") {
+          const endings = ["i", "isti", "it", "imus", "istis", "erunt"];
+          return {
+            stem: "tul",
+            vowel: "Ø",
+            ending: endings[personIdx],
+            full: "tul" + endings[personIdx],
+            explanation: `fero has an irregular 3rd principal part 'tuli' -> stem 'tul-' + '-${endings[personIdx]}'.`
+          };
+        }
+      }
+
+      const presEndings = ["o", "s", "t", "mus", "tis", "nt"];
+      const perfEndings = ["i", "isti", "it", "imus", "istis", "erunt"];
+
+      if (tense === "present") {
+        const stem = verb.presStem;
+        const ending = presEndings[personIdx];
+        let vowel = "Ø";
+
+        if (verb.conj === "1") vowel = personIdx === 0 ? "Ø" : "a";
+        else if (verb.conj === "2") vowel = "e";
+        else if (verb.conj === "3") {
+          if (personIdx === 0) vowel = "Ø";
+          else if (personIdx === 5) vowel = "u";
+          else vowel = "i";
+        } else if (verb.conj === "3.5" || verb.conj === "4") {
+          vowel = personIdx === 5 ? "iu" : "i";
+        }
+
+        const full = stem + (vowel === "Ø" ? "" : vowel) + ending;
+        return {
+          stem,
+          vowel,
+          ending,
+          full,
+          explanation: `${CONJ_META[verb.conj].name} Present: stem '${stem}-' + ${vowel === "Ø" ? "no vowel (Ø)" : "connecting vowel '-" + vowel + "-'"} + ending '-${ending}' = ${full}.`
+        };
+      }
+
+      if (tense === "imperfect") {
+        const stem = verb.presStem;
+        const ending = IMPF_ENDINGS[personIdx];
+        let vowel = "a";
+        if (verb.conj === "1") vowel = "a";
+        else if (verb.conj === "2" || verb.conj === "3") vowel = "e";
+        else if (verb.conj === "3.5" || verb.conj === "4") vowel = "ie";
+
+        const full = stem + vowel + ending;
+        return {
+          stem,
+          vowel,
+          ending,
+          full,
+          explanation: `${CONJ_META[verb.conj].name} Imperfect: present stem '${stem}-' + linking vowel '-${vowel}-' + imperfect ending '-${ending}' = ${full}.`
+        };
+      }
+
+      if (tense === "perfect") {
+        const stem = verb.perfStem;
+        const ending = perfEndings[personIdx];
+        const full = stem + ending;
+        return {
+          stem,
+          vowel: "Ø",
+          ending,
+          full,
+          explanation: `Perfect Tense: 3rd principal part stem '${stem}-' (${verb.perf1}) + Ø + perfect ending '-${ending}' = ${full}.`
+        };
+      }
     }
-  ]
-}</script>
 
-<script>
-(function(){
-"use strict";
+    function formatEnglishPrompt(verb, tense, personIdx) {
+      const baseMeanings = verb.meaning.split(",")[0].split("(")[0].trim();
+      const pronouns = ["I", "you (sg.)", "he/she", "we", "you (pl.)", "they"];
+      const p = pronouns[personIdx];
+      const is3sg = personIdx === 2;
 
-const $ = s => document.querySelector(s);
-const el = (tag, attrs = {}, ...kids) => {
-  const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v == null || v === false) continue;
-    if (k === "class") n.className = v;
-    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
-    else n.setAttribute(k, v === true ? "" : v);
-  }
-  for (const k of kids.flat()) if (k != null && k !== false) n.append(k.nodeType ? k : document.createTextNode(k));
-  return n;
-};
-const norm = s => (s || "").toString().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ");
-const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "item";
-const today = () => new Date().toISOString().slice(0, 10);
-const store = {
-  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-  set(k, v){ try { localStorage.setItem(k, v); } catch(e){} },
-  del(k){ try { localStorage.removeItem(k); } catch(e){} }
-};
-function toast(msg, ms = 2600){
-  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), ms);
-}
-
-let DATA = null;
-const S = { q: "", shelf: "all", type: "all", sort: "shelf" };
-const subjects = () => DATA.settings.subjects;
-const subj = id => subjects().find(s => s.id === id) || { id, name: id, colour: "#8e8e93", colour2: "#636366" };
-
-/* Load: live links.json from GitHub, else the copy beside this page, else the offline copy above. */
-async function load(){
-  const fb = JSON.parse($("#fallback").textContent), st = fb.settings || {};
-  for (const url of [`https://raw.githubusercontent.com/${st.owner}/${st.repo}/${st.branch || "main"}/links.json`, "links.json"]) {
-    try { const r = await fetch(url + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { DATA = await r.json(); break; } } catch(e) {}
-  }
-  if (!DATA) DATA = fb;
-  DATA.items.forEach(i => { if (!i.id) i.id = slug(i.title); });
-}
-
-function readURL(){
-  const p = new URLSearchParams(location.search);
-  S.q = p.get("q") || ""; S.shelf = p.get("shelf") || "all"; S.type = p.get("type") || "all"; S.sort = p.get("sort") || "shelf";
-}
-function writeURL(){
-  const p = new URLSearchParams();
-  if (S.q) p.set("q", S.q);
-  if (S.shelf !== "all") p.set("shelf", S.shelf);
-  if (S.type !== "all") p.set("type", S.type);
-  if (S.sort !== "shelf") p.set("sort", S.sort);
-  const qs = p.toString();
-  history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
-}
-
-const visibleItems = () => DATA.items.filter(i => !i.hidden);
-const haystack = i => norm([i.title, i.name, i.desc, (i.tags || []).join(" "), i.years, i.type, subj(i.subject).name, i.status].join(" "));
-function score(i, terms){
-  const t = norm(i.title + " " + i.name), h = haystack(i); let s = 0;
-  for (const term of terms) {
-    if (!h.includes(term)) return -1;
-    if (t.includes(term)) s += 3;
-    if ((i.tags || []).some(x => norm(x).includes(term))) s += 2;
-    s += 1;
-  }
-  return s;
-}
-function query(){
-  const terms = norm(S.q).split(/\s+/).filter(Boolean);
-  const list = visibleItems().map((i, idx) => ({ i, idx, s: terms.length ? score(i, terms) : 0 }))
-    .filter(x => x.s >= 0)
-    .filter(x => S.shelf === "all" || x.i.subject === S.shelf)
-    .filter(x => S.type === "all" || x.i.type === S.type);
-  if (S.sort === "new") list.sort((a, b) => (b.i.added || "").localeCompare(a.i.added || "") || a.idx - b.idx);
-  else if (S.sort === "az") list.sort((a, b) => a.i.title.localeCompare(b.i.title, "en", { sensitivity: "base" }));
-  else if (terms.length) list.sort((a, b) => b.s - a.s || a.idx - b.idx);
-  return { list: list.map(x => x.i), terms };
-}
-const isNew = i => i.added && (Date.now() - new Date(i.added + "T00:00:00").getTime()) / 864e5 <= 21;
-
-/* Line icons used on a card until it has a picture. */
-const GLYPHS = {
-  latin: '<path d="M10 14h44M14 14l4-6h28l4 6M16 20h32M20 20v30M28 20v30M36 20v30M44 20v30M14 50h36M10 56h44"/>',
-  french: '<path d="M12 14h40a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H30l-10 9v-9h-8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z"/><path d="M22 30h20M22 37h12"/>',
-  geography: '<circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><path d="M10 32h44M14 21h36M14 43h36"/>',
-  english: '<path d="M32 18c-6-4-14-5-22-4v34c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4zM32 18v34"/><path d="M16 24h10M16 31h10M38 24h10M38 31h10"/>',
-  general: '<rect x="12" y="12" width="17" height="17" rx="5"/><rect x="35" y="12" width="17" height="17" rx="5"/><rect x="12" y="35" width="17" height="17" rx="5"/><rect x="35" y="35" width="17" height="17" rx="5"/>',
-  new: '<path d="M32 8c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18zM50 40c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8z"/>'
-};
-const glyph = id => `<svg class="glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPHS[id] || GLYPHS.general}</svg>`;
-
-/* Card picture: the tool's own Gemini image, else its subject's, else a subject-coloured gradient. */
-const missing = new Set();
-function media(i){
-  const s = subj(i.subject);
-  const hsh = [...i.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const m = el("div", { class: "media", style: `--c1:${s.colour};--c2:${s.colour2 || s.colour};--ang:${115 + hsh % 50}deg;--hue:${(hsh % 21) - 10}deg` });
-  m.insertAdjacentHTML("beforeend", glyph(i.subject));
-  const tries = [i.image, `img/tools/${i.id}.jpg`, `img/shelves/${i.subject}.jpg`].filter(u => u && !missing.has(u));
-  if (tries.length) {
-    const img = el("img", { alt: "", loading: "lazy", decoding: "async", src: tries[0] });
-    img.addEventListener("load", () => { img.classList.add("ready"); const g = m.querySelector(".glyph"); if (g) g.style.opacity = 0; });
-    img.addEventListener("error", () => {
-      missing.add(img.getAttribute("src"));
-      const next = tries.find(u => !missing.has(u));
-      if (next) img.src = next; else img.remove();
-    });
-    m.append(img);
-  }
-  if (isNew(i)) m.append(el("span", { class: "badge" }, "New"));
-  if (i.status) m.append(el("span", { class: "badge status" }, i.status));
-  return m;
-}
-function card(i){
-  const s = subj(i.subject);
-  const external = /^https?:/i.test(i.url);
-  const kicker = [i.type, i.years].filter(Boolean).join(" · ");
-  return el("article", { class: "card", style: `--k:${s.colour}` },
-    media(i),
-    el("div", { class: "info" },
-      kicker ? el("div", { class: "kicker" }, kicker) : null,
-      el("h3", {}, el("a", { href: i.url, target: external ? "_blank" : null, rel: external ? "noopener" : null }, i.title)),
-      i.name && i.name !== i.title ? el("p", { class: "sub" }, i.name) : null,
-      i.desc ? el("p", { class: "desc" }, i.desc) : null,
-      (i.tags || []).length ? el("div", { class: "tags" }, i.tags.slice(0, 3).map(t => el("span", { class: "tag" }, t))) : null));
-}
-
-function renderSeg(){
-  const box = $("#seg"); box.innerHTML = "";
-  const counts = {}; visibleItems().forEach(i => counts[i.subject] = (counts[i.subject] || 0) + 1);
-  [{ id: "all", name: "All" }, ...subjects().filter(s => counts[s.id] || s.id === S.shelf)].forEach(s => box.append(el("button", {
-    type: "button", "aria-pressed": String(S.shelf === s.id), onclick: () => { S.shelf = s.id; update(); scrollToResults(); }
-  }, s.id !== "all" ? el("span", { class: "dot", style: `background:${s.colour}` }) : null, s.name)));
-}
-function renderTypes(){
-  const sel = $("#type"), keep = S.type;
-  sel.innerHTML = ""; sel.append(el("option", { value: "all" }, "All types"));
-  const present = new Set(visibleItems().map(i => i.type).filter(Boolean));
-  (DATA.settings.types || []).filter(t => present.has(t)).forEach(t => sel.append(el("option", { value: t }, t)));
-  sel.value = present.has(keep) ? keep : "all"; S.type = sel.value;
-}
-function section(title, count, items, more){
-  return el("section", { class: "section reveal" },
-    el("div", { class: "sec-head" }, el("h2", {}, title, count != null ? el("small", {}, String(count)) : null),
-      more ? el("button", { class: "more", type: "button", onclick: more }, "See all ›") : null),
-    el("div", { class: "grid" }, items.map(card)));
-}
-function rail(title, items){
-  const r = el("div", { class: "rail" }, items.map(card));
-  const prev = el("button", { type: "button", "aria-label": "Previous", onclick: () => r.scrollBy({ left: -r.clientWidth * .8, behavior: "smooth" }) }, "‹");
-  const next = el("button", { type: "button", "aria-label": "Next", onclick: () => r.scrollBy({ left: r.clientWidth * .8, behavior: "smooth" }) }, "›");
-  const sync = () => { prev.disabled = r.scrollLeft < 8; next.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 8; };
-  r.addEventListener("scroll", sync, { passive: true }); requestAnimationFrame(sync);
-  return el("section", { class: "section reveal" }, el("div", { class: "sec-head" }, el("h2", {}, title), el("div", { class: "rail-nav" }, prev, next)), r);
-}
-function render(){
-  renderSeg();
-  const { list, terms } = query();
-  const out = $("#results"); out.innerHTML = "";
-  if (!list.length) {
-    out.append(el("div", { class: "empty" }, el("h2", {}, "No results"), el("p", {}, "Try another word, or clear the filters."),
-      el("button", { class: "pill", type: "button", onclick: () => { S.q = ""; S.shelf = "all"; S.type = "all"; $("#q").value = ""; update(); } }, "Clear")));
-  } else if (S.sort === "shelf" && !terms.length && S.shelf === "all" && S.type === "all") {
-    const fresh = list.filter(isNew).sort((a, b) => (b.added || "").localeCompare(a.added || "")).slice(0, 8);
-    if (fresh.length >= 2) out.append(rail("New", fresh));
-    const order = subjects().map(s => s.id);
-    [...new Set(list.map(i => i.subject))].sort((a, b) => ((order.indexOf(a) + 1) || 99) - ((order.indexOf(b) + 1) || 99)).forEach(id => {
-      const items = list.filter(i => i.subject === id);
-      out.append(section(subj(id).name, items.length, items.slice(0, 8), items.length > 8 ? () => { S.shelf = id; update(); scrollToResults(); } : null));
-    });
-  } else {
-    const title = terms.length ? `Results for “${S.q.trim()}”` : S.shelf === "all" ? (S.type === "all" ? "All tools" : S.type) : subj(S.shelf).name;
-    out.append(section(title, list.length, list));
-  }
-  const d = DATA.updated ? new Date(DATA.updated + "T00:00:00") : null;
-  $("#updated").textContent = `${visibleItems().length} tools` + (d ? ` · Updated ${d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}` : "");
-}
-function update(){ renderTypes(); writeURL(); render(); $("#searchBox").classList.toggle("has", !!S.q); }
-function scrollToResults(){
-  const top = $("main").getBoundingClientRect().top + scrollY - 130;
-  if (scrollY > top) scrollTo({ top, behavior: "smooth" });
-}
-
-function bindPublic(){
-  const q = $("#q");
-  q.value = S.q; $("#sort").value = S.sort;
-  let t;
-  q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { S.q = q.value; update(); }, 90); });
-  q.addEventListener("keydown", e => { if (e.key === "Escape") { q.value = ""; S.q = ""; update(); } });
-  $("#clearQ").addEventListener("click", () => { q.value = ""; S.q = ""; update(); q.focus(); });
-  $("#type").addEventListener("change", e => { S.type = e.target.value; update(); });
-  $("#sort").addEventListener("change", e => { S.sort = e.target.value; update(); });
-  $("#barSearch").addEventListener("click", () => { scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => q.focus(), 350); });
-  document.addEventListener("keydown", e => {
-    if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && !/input|textarea|select/i.test(document.activeElement.tagName) && !document.querySelector("dialog[open]")) {
-      e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); q.focus();
+      if (tense === "present") return `${p} [${baseMeanings}] (Present)`;
+      if (tense === "imperfect") {
+        const aux = (personIdx === 0 || is3sg) ? "was" : "were";
+        return `${p} ${aux} [${baseMeanings}-ing] / used to [${baseMeanings}] (Imperfect)`;
+      }
+      return `${p} [${baseMeanings}-ed] / have [${baseMeanings}-ed] (Perfect)`;
     }
-  });
-  const bar = $("#bar"), box = $("#searchBox");
-  const filters = $(".filters");
-  const onScroll = () => { bar.classList.toggle("scrolled", box.getBoundingClientRect().bottom < 52); filters.classList.toggle("stuck", filters.getBoundingClientRect().top <= 52.5 && scrollY > 200); };
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  $("#copyLink").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(location.href); toast("Link copied"); } catch(e) { prompt("Copy this link", location.href); }
-  });
-  const themeBtn = $("#themeBtn"), root = document.documentElement;
-  const applyTheme = (t, save) => {
-    root.setAttribute("data-theme", t);
-    themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
-    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", t === "dark" ? "#000000" : "#fbfbfd"));
-    if (save) store.set("jelt.theme", t);
-  };
-  applyTheme(root.getAttribute("data-theme") || "light", false);
-  themeBtn.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { if (!store.get("jelt.theme")) applyTheme(e.matches ? "dark" : "light", false); });
-}
 
-(async function start(){
-  readURL();
-  await load();
-  bindPublic();
-  update();
-})();
-})();
-</script>
+    let state = {
+      mode: "sorter",
+      levelFilter: "all",
+      selectedConjs: ["1", "2", "3", "3.5", "4", "irreg"],
+      sorterScore: 0,
+      sorterStreak: 0,
+      sorterDeck: [],
+      selectedSorterCardId: null,
+      builderTense: "all",
+      builderScore: 0,
+      currentChallenge: null,
+      slots: { stem: null, vowel: null, ending: null }
+    };
+
+    function getFilteredVerbs() {
+      return VERBS_DB.filter(v => {
+        const levelMatch = state.levelFilter === "all" || String(v.level) === state.levelFilter;
+        const conjMatch = state.selectedConjs.includes(v.conj);
+        return levelMatch && conjMatch;
+      });
+    }
+
+    function setLevelFilter(lvl) {
+      state.levelFilter = lvl;
+      ["all", "1", "2"].forEach(k => {
+        const btn = document.getElementById(`lvl-${k}`);
+        btn.className = k === lvl
+          ? "px-2.5 py-1 rounded-lg text-xs font-bold transition bg-stone-800 text-amber-100 shadow-sm"
+          : "px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-stone-600 border border-stone-300 hover:border-stone-500";
+      });
+      renderFilterBar();
+      renderSorterBuckets();
+      dealSorterDeck();
+      nextBuilderChallenge();
+    }
+
+    function toggleConjFilter(conjKey) {
+      const idx = state.selectedConjs.indexOf(conjKey);
+      if (idx > -1) {
+        if (state.selectedConjs.length === 1) {
+          showSorterFeedback("At least one conjugation family must remain selected.", "warn");
+          return;
+        }
+        state.selectedConjs.splice(idx, 1);
+      } else {
+        state.selectedConjs.push(conjKey);
+      }
+      renderFilterBar();
+      renderSorterBuckets();
+      dealSorterDeck();
+      nextBuilderChallenge();
+    }
+
+    function applyConjPreset(conjArray) {
+      state.selectedConjs = [...conjArray];
+      renderFilterBar();
+      renderSorterBuckets();
+      dealSorterDeck();
+      nextBuilderChallenge();
+    }
+
+    function renderFilterBar() {
+      const allKeys = ["1", "2", "3", "3.5", "4", "irreg"];
+      allKeys.forEach(k => {
+        const pill = document.getElementById(`filter-pill-${k}`);
+        const countSpan = document.getElementById(`count-pill-${k}`);
+        const count = VERBS_DB.filter(v => v.conj === k && (state.levelFilter === "all" || String(v.level) === state.levelFilter)).length;
+        if (countSpan) countSpan.textContent = `(${count})`;
+
+        const isActive = state.selectedConjs.includes(k);
+        pill.className = isActive
+          ? `filter-pill px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1 ${CONJ_META[k].pillActive}`
+          : "filter-pill px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1 bg-white text-stone-400 border-stone-200 hover:border-stone-400 hover:text-stone-600";
+      });
+
+      document.getElementById("sorter-pool-size").textContent = `${getFilteredVerbs().length} verbs`;
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      const viewSorter = document.getElementById("view-sorter");
+      const viewBuilder = document.getElementById("view-builder");
+      const tabSorter = document.getElementById("tab-sorter");
+      const tabBuilder = document.getElementById("tab-builder");
+
+      if (mode === "sorter") {
+        viewSorter.classList.remove("hidden");
+        viewBuilder.classList.add("hidden");
+        tabSorter.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-amber-600 text-stone-950 shadow";
+        tabBuilder.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all text-stone-300 hover:text-white";
+      } else {
+        viewBuilder.classList.remove("hidden");
+        viewSorter.classList.add("hidden");
+        tabBuilder.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-amber-600 text-stone-950 shadow";
+        tabSorter.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all text-stone-300 hover:text-white";
+        if (!state.currentChallenge) nextBuilderChallenge();
+      }
+    }
+
+    function toggleGrammarModal() {
+      document.getElementById("grammar-modal").classList.toggle("hidden");
+    }
+
+    function toggleVerbListModal() {
+      const modal = document.getElementById("verblist-modal");
+      modal.classList.toggle("hidden");
+      if (!modal.classList.contains("hidden")) {
+        renderVerbDirectory();
+      }
+    }
+
+    function renderVerbDirectory() {
+      const query = (document.getElementById("verblist-search").value || "").toLowerCase().trim();
+      const body = document.getElementById("verblist-modal-body");
+      const order = ["1", "2", "3", "3.5", "4", "irreg"];
+
+      let html = "";
+      order.forEach(k => {
+        const list = VERBS_DB.filter(v =>
+          v.conj === k &&
+          (!query || v.pres1.toLowerCase().includes(query) || v.inf.toLowerCase().includes(query) || v.perf1.toLowerCase().includes(query) || v.meaning.toLowerCase().includes(query))
+        );
+        if (list.length === 0) return;
+
+        html += `
+          <div>
+            <div class="flex items-center justify-between mb-2 pb-1 border-b border-stone-200">
+              <h4 class="font-bold text-stone-800">${CONJ_META[k].name}</h4>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${CONJ_META[k].badgeClass}">${list.length} verbs</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs">
+              ${list.map(v => `
+                <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-mono-latin font-bold text-stone-900">${v.pres1}, ${v.inf}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${v.level === 1 ? 'bg-stone-200 text-stone-700' : 'bg-amber-100 text-amber-800'}">L${v.level}</span>
+                  </div>
+                  <div class="font-mono-latin text-[11px] text-stone-500 mt-0.5">${v.perf1}${v.sup !== '-' ? ', ' + v.sup : ''}</div>
+                  <div class="text-stone-700 mt-1 font-medium">${v.meaning}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      body.innerHTML = html || `<p class="text-center text-stone-500 py-8">No matching verbs found.</p>`;
+    }
+
+    function renderSorterBuckets() {
+      const grid = document.getElementById("sorter-buckets-grid");
+      const activeKeys = ["1", "2", "3", "3.5", "4", "irreg"].filter(k => state.selectedConjs.includes(k));
+
+      grid.innerHTML = activeKeys.map(k => {
+        const meta = CONJ_META[k];
+        return `
+          <div data-conj="${k}"
+               ondragover="handleBucketDragOver(event)"
+               ondragleave="handleBucketDragLeave(event)"
+               ondrop="handleBucketDrop(event, '${k}')"
+               onclick="handleBucketClick('${k}')"
+               class="drop-zone cursor-pointer rounded-2xl border-2 ${meta.borderClass} overflow-hidden shadow-sm flex flex-col min-h-[165px]">
+            <div class="${meta.headerClass} px-4 py-2.5 flex items-center justify-between">
+              <span class="font-cinzel font-bold text-sm">${meta.name}</span>
+              <span class="text-[11px] font-mono-latin opacity-90">${meta.short}</span>
+            </div>
+            <div class="p-3 flex-1 flex flex-col">
+              <p class="text-[11px] text-stone-500 mb-2">${meta.desc}</p>
+              <div id="bucket-items-${k}" class="flex flex-wrap gap-1.5 mt-auto"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function dealSorterDeck() {
+      const pool = getFilteredVerbs();
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const handSize = Math.min(8, shuffled.length);
+      state.sorterDeck = shuffled.slice(0, handSize).map(v => ({ ...v, sorted: false }));
+      state.selectedSorterCardId = null;
+
+      ["1", "2", "3", "3.5", "4", "irreg"].forEach(k => {
+        const el = document.getElementById(`bucket-items-${k}`);
+        if (el) el.innerHTML = "";
+      });
+
+      hideSorterFeedback();
+      renderSorterCards();
+    }
+
+    function renderSorterCards() {
+      const container = document.getElementById("sorter-cards-container");
+      const remaining = state.sorterDeck.filter(c => !c.sorted);
+      document.getElementById("remaining-count").textContent = remaining.length;
+
+      if (remaining.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full flex flex-col items-center justify-center py-6 text-center animate-pop">
+            <div class="text-2xl mb-1">&#127881;</div>
+            <div class="font-cinzel font-bold text-stone-800 text-base">Optime! Hand Complete!</div>
+            <p class="text-xs text-stone-500 mb-3">All verbs in this hand have been sorted into their conjugations.</p>
+            <button type="button" onclick="dealSorterDeck()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs shadow">
+              Deal Next 8 Verbs &rarr;
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = remaining.map(card => {
+        const isSelected = state.selectedSorterCardId === card.id;
+        return `
+          <div id="card-${card.id}"
+               draggable="true"
+               ondragstart="handleCardDragStart(event, '${card.id}')"
+               ondragend="handleCardDragEnd(event)"
+               onclick="selectSorterCard('${card.id}')"
+               class="drag-tile cursor-grab active:cursor-grabbing bg-white rounded-xl p-3.5 border-2 ${isSelected ? 'border-amber-500 ring-2 ring-amber-300 bg-amber-50/40' : 'border-stone-200 hover:border-stone-400'} shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono-latin font-bold text-base text-stone-900">${card.pres1}</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${card.level === 1 ? 'bg-stone-100 text-stone-500' : 'bg-amber-100 text-amber-800'}">L${card.level}</span>
+              </div>
+              <div class="font-mono-latin text-xs text-stone-600 mt-0.5">${card.inf}, ${card.perf1}</div>
+            </div>
+            <div class="mt-2 pt-2 border-t border-stone-100 text-xs text-stone-500 italic">
+              "${card.meaning}"
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectSorterCard(cardId) {
+      state.selectedSorterCardId = state.selectedSorterCardId === cardId ? null : cardId;
+      renderSorterCards();
+    }
+
+    function handleCardDragStart(e, cardId) {
+      e.dataTransfer.setData("text/plain", cardId);
+      e.currentTarget.classList.add("dragging");
+      state.selectedSorterCardId = cardId;
+    }
+
+    function handleCardDragEnd(e) {
+      e.currentTarget.classList.remove("dragging");
+    }
+
+    function handleBucketDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add("drag-over");
+    }
+
+    function handleBucketDragLeave(e) {
+      e.currentTarget.classList.remove("drag-over");
+    }
+
+    function handleBucketDrop(e, targetConj) {
+      e.preventDefault();
+      e.currentTarget.classList.remove("drag-over");
+      const cardId = e.dataTransfer.getData("text/plain") || state.selectedSorterCardId;
+      if (cardId) evaluateSorterPlacement(cardId, targetConj);
+    }
+
+    function handleBucketClick(targetConj) {
+      if (state.selectedSorterCardId) {
+        evaluateSorterPlacement(state.selectedSorterCardId, targetConj);
+      }
+    }
+
+    function evaluateSorterPlacement(cardId, targetConj) {
+      const card = state.sorterDeck.find(c => c.id === cardId && !c.sorted);
+      if (!card) return;
+
+      if (card.conj === targetConj) {
+        card.sorted = true;
+        state.selectedSorterCardId = null;
+        state.sorterScore += 1;
+        state.sorterStreak += 1;
+        document.getElementById("sorter-score").textContent = state.sorterScore;
+        document.getElementById("sorter-streak").textContent = `${state.sorterStreak} 🔥`;
+
+        const bucketList = document.getElementById(`bucket-items-${targetConj}`);
+        if (bucketList) {
+          const pill = document.createElement("span");
+          pill.className = "animate-pop inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-mono-latin font-bold bg-white border border-stone-300 text-stone-800 shadow-2xs";
+          pill.innerHTML = `${card.pres1} <span class="text-emerald-600">&#10003;</span>`;
+          bucketList.appendChild(pill);
+        }
+
+        showSorterFeedback(
+          `Correct! "${card.pres1}, ${card.inf}" (${card.meaning}) belongs to the ${CONJ_META[card.conj].name}.`,
+          "success"
+        );
+        renderSorterCards();
+      } else {
+        state.sorterStreak = 0;
+        document.getElementById("sorter-streak").textContent = `0 🔥`;
+        const cardEl = document.getElementById(`card-${card.id}`);
+        if (cardEl) {
+          cardEl.classList.remove("animate-shake");
+          void cardEl.offsetWidth;
+          cardEl.classList.add("animate-shake");
+        }
+        showSorterFeedback(
+          `Not quite! Look closely at "${card.pres1}, ${card.inf}" — check both the 1st principal part (${card.pres1}) and infinitive (${card.inf}).`,
+          "error"
+        );
+      }
+    }
+
+    function showSorterFeedback(msg, type) {
+      const banner = document.getElementById("sorter-feedback");
+      banner.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "text-emerald-900", "bg-rose-50", "border-rose-300", "text-rose-900", "bg-amber-50", "border-amber-300", "text-amber-900");
+      if (type === "success") banner.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+      else if (type === "warn") banner.classList.add("bg-amber-50", "border-amber-300", "text-amber-900");
+      else banner.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+      banner.textContent = msg;
+    }
+
+    function hideSorterFeedback() {
+      document.getElementById("sorter-feedback").classList.add("hidden");
+    }
+
+    function setBuilderTense(tense) {
+      state.builderTense = tense;
+      ["all", "present", "imperfect", "perfect"].forEach(t => {
+        const btn = document.getElementById(`tense-${t}`);
+        btn.className = t === tense
+          ? "px-2.5 py-1.5 rounded-lg bg-stone-800 text-white"
+          : "px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-stone-900";
+      });
+      nextBuilderChallenge();
+    }
+
+    function nextBuilderChallenge() {
+      const pool = getFilteredVerbs().filter(v => !v.builderSkip);
+      const usablePool = pool.length > 0 ? pool : VERBS_DB.filter(v => !v.builderSkip);
+      const verb = usablePool[Math.floor(Math.random() * usablePool.length)];
+
+      const tenses = state.builderTense === "all" ? ["present", "imperfect", "perfect"] : [state.builderTense];
+      const tense = tenses[Math.floor(Math.random() * tenses.length)];
+      const person = PERSONS[Math.floor(Math.random() * PERSONS.length)];
+      const target = getVerbDecomposition(verb, tense, person.idx);
+
+      state.currentChallenge = { verb, tense, person, target };
+      state.slots = { stem: null, vowel: null, ending: null };
+
+      document.getElementById("builder-level-badge").textContent = `Level ${verb.level}`;
+      document.getElementById("builder-conj-badge").textContent = CONJ_META[verb.conj].name;
+      document.getElementById("builder-tense-badge").textContent = tense.charAt(0).toUpperCase() + tense.slice(1) + " Tense";
+      document.getElementById("builder-english-prompt").textContent = formatEnglishPrompt(verb, tense, person.idx);
+      document.getElementById("builder-dict-entry").textContent = `${verb.pres1}, ${verb.inf}, ${verb.perf1} (${verb.conj === 'irreg' ? 'irreg.' : verb.conj})`;
+      document.getElementById("builder-person-label").textContent = person.label;
+
+      document.getElementById("builder-feedback").classList.add("hidden");
+      renderBuilderSlots();
+      renderBuilderTrays();
+    }
+
+    function renderBuilderTrays() {
+      const { verb, target } = state.currentChallenge;
+
+      const stemSet = new Set([target.stem, verb.presStem, verb.perfStem]);
+      if (verb.presStem.length > 2) stemSet.add(verb.presStem.slice(0, -1));
+      if (verb.conj === "1") stemSet.add(verb.presStem + "a");
+      if (verb.conj === "2") stemSet.add(verb.presStem + "e");
+      if (verb.conj === "4" || verb.conj === "3.5") stemSet.add(verb.presStem + "i");
+      const otherVerb = VERBS_DB.find(v => v.id !== verb.id && v.conj === verb.conj && !v.builderSkip) || VERBS_DB[0];
+      stemSet.add(otherVerb.presStem);
+
+      const stemOptions = Array.from(stemSet).filter(Boolean).sort(() => Math.random() - 0.5);
+      const baseVowels = ["Ø", "a", "e", "i", "u", "iu", "ie"];
+      if (!baseVowels.includes(target.vowel)) baseVowels.push(target.vowel);
+      const endingOptions = ["o", "m", "s", "t", "mus", "tis", "nt", "bam", "bas", "bat", "bamus", "batis", "bant", "i", "isti", "it", "imus", "istis", "erunt"];
+
+      renderBlockGroup("tray-stem", stemOptions, "stem", "bg-blue-50 border-blue-300 text-blue-900 hover:bg-blue-100");
+      renderBlockGroup("tray-vowel", baseVowels, "vowel", "bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100");
+      renderBlockGroup("tray-ending", endingOptions, "ending", "bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100");
+    }
+
+    function renderBlockGroup(containerId, items, category, colorClasses) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(val => {
+        const displayVal = val === "Ø" ? "Ø (none)" : (category === "stem" ? `${val}-` : `-${val}`);
+        return `
+          <button type="button"
+                  draggable="true"
+                  ondragstart="handleBlockDragStart(event, '${category}', '${val}')"
+                  onclick="placeBlockInSlot('${category}', '${val}')"
+                  class="drag-tile cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-xl border-2 font-mono-latin text-xs font-bold shadow-2xs ${colorClasses}">
+            ${displayVal}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function handleBlockDragStart(e, category, value) {
+      e.dataTransfer.setData("application/json", JSON.stringify({ category, value }));
+    }
+
+    function handleSlotDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add("drag-over");
+    }
+
+    function handleSlotDragLeave(e) {
+      e.currentTarget.classList.remove("drag-over");
+    }
+
+    function handleSlotDrop(e, slotName) {
+      e.preventDefault();
+      e.currentTarget.classList.remove("drag-over");
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData("application/json"));
+        if (payload.category === slotName) {
+          placeBlockInSlot(slotName, payload.value);
+        } else {
+          showBuilderFeedback(`That is a ${payload.category} block — drop it in the ${payload.category} slot!`, "warn");
+        }
+      } catch (err) {}
+    }
+
+    function placeBlockInSlot(slotName, value) {
+      state.slots[slotName] = value;
+      renderBuilderSlots();
+    }
+
+    function handleSlotClick(slotName) {
+      if (state.slots[slotName] !== null) {
+        state.slots[slotName] = null;
+        renderBuilderSlots();
+      }
+    }
+
+    function clearBuilderSlots() {
+      state.slots = { stem: null, vowel: null, ending: null };
+      document.getElementById("builder-feedback").classList.add("hidden");
+      renderBuilderSlots();
+    }
+
+    function renderBuilderSlots() {
+      const { stem, vowel, ending } = state.slots;
+
+      document.getElementById("slot-stem-content").innerHTML = stem
+        ? `<div class="animate-pop px-4 py-2 rounded-xl bg-blue-600 text-white font-mono-latin font-bold text-lg shadow">${stem}-</div><span class="text-[10px] text-blue-600 mt-1">Click to remove</span>`
+        : `<span class="text-sm text-blue-400 font-medium">Drop Stem Block Here</span>`;
+
+      document.getElementById("slot-vowel-content").innerHTML = vowel
+        ? `<div class="animate-pop px-4 py-2 rounded-xl bg-amber-500 text-stone-950 font-mono-latin font-bold text-lg shadow">${vowel === "Ø" ? "Ø" : "-" + vowel + "-"}</div><span class="text-[10px] text-amber-700 mt-1">Click to remove</span>`
+        : `<span class="text-sm text-amber-500 font-medium">Drop Vowel / Sign Block</span>`;
+
+      document.getElementById("slot-ending-content").innerHTML = ending
+        ? `<div class="animate-pop px-4 py-2 rounded-xl bg-emerald-600 text-white font-mono-latin font-bold text-lg shadow">-${ending}</div><span class="text-[10px] text-emerald-700 mt-1">Click to remove</span>`
+        : `<span class="text-sm text-emerald-500 font-medium">Drop Ending Block Here</span>`;
+
+      const sPart = stem || "_";
+      const vPart = vowel ? (vowel === "Ø" ? "" : vowel) : "_";
+      const ePart = ending || "_";
+      document.getElementById("builder-live-word").textContent = `${sPart}${vPart}${ePart}`;
+    }
+
+    function showBuilderHint() {
+      const { target, tense, verb } = state.currentChallenge;
+      let hint = "";
+      if (tense === "present") {
+        hint = `Hint: Use the present stem '${verb.presStem}-' + ${target.vowel === "Ø" ? "no connecting vowel (Ø)" : "connecting vowel '-" + target.vowel + "-'"} + ending '-${target.ending}'.`;
+      } else if (tense === "imperfect") {
+        hint = `Hint: Imperfect uses present stem '${target.stem}-' + ${target.vowel === "Ø" ? "no linking vowel (Ø)" : "linking vowel '-" + target.vowel + "-'"} + imperfect ending '-${target.ending}'.`;
+      } else {
+        hint = `Hint: Perfect uses the 3rd principal part stem '${target.stem}-' (from ${verb.perf1}) + Ø + perfect ending '-${target.ending}'.`;
+      }
+      showBuilderFeedback(hint, "warn");
+    }
+
+    function checkBuiltVerb() {
+      const { stem, vowel, ending } = state.slots;
+      if (!stem || !vowel || !ending) {
+        showBuilderFeedback("Fill all 3 slots first (use 'Ø (none)' if no connecting vowel is needed).", "warn");
+        return;
+      }
+
+      const { target } = state.currentChallenge;
+      const builtWord = stem + (vowel === "Ø" ? "" : vowel) + ending;
+
+      if ((stem === target.stem && vowel === target.vowel && ending === target.ending) || builtWord === target.full) {
+        state.builderScore += 1;
+        document.getElementById("builder-score").textContent = state.builderScore;
+        showBuilderFeedback(`Optime! "${target.full}" is exact. ${target.explanation}`, "success");
+      } else {
+        showBuilderFeedback(
+          `You built "${builtWord}", which doesn't match. Check your stem (${stem}-), vowel/sign (${vowel}), and ending (-${ending}).`,
+          "error"
+        );
+      }
+    }
+
+    function showBuilderFeedback(msg, type) {
+      const el = document.getElementById("builder-feedback");
+      el.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "border", "border-emerald-300", "bg-rose-50", "text-rose-900", "border-rose-300", "bg-amber-50", "text-amber-900", "border-amber-300");
+      el.classList.add("border");
+      if (type === "success") el.classList.add("bg-emerald-50", "text-emerald-900", "border-emerald-300");
+      else if (type === "warn") el.classList.add("bg-amber-50", "text-amber-900", "border-amber-300");
+      else el.classList.add("bg-rose-50", "text-rose-900", "border-rose-300");
+      el.textContent = msg;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFilterBar();
+      renderSorterBuckets();
+      dealSorterDeck();
+      nextBuilderChallenge();
+    });
+  </script>
 </body>
 </html>

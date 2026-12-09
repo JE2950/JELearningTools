@@ -87,6 +87,7 @@ Save in img/tools/. The filename is the tool's id from links.json.
 - **img/tools/lexicon-isle.jpg**: a tiny island with one palm tree and a lighthouse, like a model.
 - **img/tools/synonym-studio.jpg**: a fan of paint colour swatch cards.
 - **img/tools/word-jumble.jpg**: a small pile of blank wooden letter tiles.
+- **img/tools/pretest-practice.jpg**: a small stopwatch resting on a closed exam booklet.
 
 ### Across subjects (Across subjects style line)
 - **img/tools/ludus.jpg**: a gold trophy cup.

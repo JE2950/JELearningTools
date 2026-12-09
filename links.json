@@ -78,7 +78,7 @@
       "Escaperoom2"
     ]
   },
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "items": [
     {
       "id": "fuga-romana",
@@ -482,6 +482,28 @@
       "hidden": true,
       "repo": "POS",
       "added": "2026-12-04"
+    },
+    {
+      "id": "pretest-practice",
+      "title": "Senior school entrance tests",
+      "name": "Pre-Test Practice",
+      "desc": "Practise every question type in the Winchester GAT, Eton List Test, ISEB Pre-test and King's Scholarship. New questions each visit.",
+      "url": "https://je2950.github.io/Pretestplus/",
+      "subject": "english",
+      "type": "Revision",
+      "years": "Years 6–8",
+      "tags": [
+        "ISEB Pre-test",
+        "Winchester GAT",
+        "Eton List Test",
+        "King's Scholarship",
+        "verbal reasoning",
+        "non-verbal reasoning"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "Pretestplus",
+      "added": "2026-12-09"
     },
     {
       "id": "ludus",

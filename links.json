@@ -541,21 +541,21 @@
       "hidden": false,
       "repo": "explainers",
       "added": "2026-12-04"
-    }
+    },
     {
-  "id": "verb-builder",
-  "title": "Verb Builder",
-  "name": "Verb Builder",
-  "desc": "Sort verbs into their conjugations, then build verbs correctly using the right blocks.",
-  "url": "https://je2950.github.io/verbbuilder/",
-  "subject": "latin",
-  "type": "Revision",
-  "years": "",
-  "tags": [],
-  "status": "",
-  "hidden": false,
-  "repo": "verbbuilder",
-  "added": "2026-12-09"
-}
+      "id": "verb-builder",
+      "title": "Verb Builder",
+      "name": "Verb Builder",
+      "desc": "Sort verbs into their conjugations, then build verbs correctly using the right blocks.",
+      "url": "https://je2950.github.io/verbbuilder/",
+      "subject": "latin",
+      "type": "Revision",
+      "years": "",
+      "tags": [],
+      "status": "",
+      "hidden": false,
+      "repo": "verbbuilder",
+      "added": "2026-12-09"
+    }
   ]
 }

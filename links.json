@@ -556,6 +556,21 @@
       "hidden": false,
       "repo": "verbbuilder",
       "added": "2026-12-09"
+    },
+    {
+      "id": "noun-trainer",
+      "title": "Noun Trainer",
+      "name": "Noun Trainer",
+      "desc": "Sort nouns by declension and gender, build the case endings, then quiz yourself translating both ways.",
+      "url": "https://je2950.github.io/nountrainer/",
+      "subject": "latin",
+      "type": "Revision",
+      "years": "",
+      "tags": [],
+      "status": "",
+      "hidden": false,
+      "repo": "nountrainer",
+      "added": "2026-12-10"
     }
   ]
 }

@@ -521,7 +521,7 @@
         "quiz"
       ],
       "status": "",
-      "hidden": true,
+      "hidden": false,
       "repo": "PlayLudus",
       "added": "2026-12-04"
     },

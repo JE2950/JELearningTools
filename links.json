@@ -78,7 +78,7 @@
       "Escaperoom2"
     ]
   },
-  "updated": "2026-12-09",
+  "updated": "2027-01-01",
   "items": [
     {
       "id": "fuga-romana",
@@ -571,6 +571,32 @@
       "hidden": false,
       "repo": "nountrainer",
       "added": "2026-12-10"
+    },
+    {
+      "id": "french-lessons",
+      "title": "French lessons",
+      "name": "La route de Paris",
+      "desc": "A week of one-to-one French lessons for Years 2, 6 and 7. Words, arcade games, listening, grammar and writing clear the mist on the road to the Eiffel Tower.",
+      "url": "https://je2950.github.io/french-lessons/",
+      "subject": "french",
+      "type": "Tutor",
+      "years": "Years 2, 6 and 7",
+      "tags": [
+        "avoir",
+        "être",
+        "verbs",
+        "adjectives",
+        "near future",
+        "passé composé",
+        "colours",
+        "animals",
+        "numbers",
+        "listening"
+      ],
+      "status": "",
+      "hidden": false,
+      "repo": "french-lessons",
+      "added": "2027-01-01"
     }
   ]
 }

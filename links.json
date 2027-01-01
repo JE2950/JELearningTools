@@ -576,11 +576,11 @@
       "id": "french-lessons",
       "title": "French lessons",
       "name": "La route de Paris",
-      "desc": "A week of one-to-one French lessons for Years 2, 6 and 7. Words, arcade games, listening, grammar and writing clear the mist on the road to the Eiffel Tower.",
+      "desc": "French lessons for Years 2 to 8, term by term, for one pupil or a whole class. Words, arcade games, listening, grammar and writing clear the mist on the road to the Eiffel Tower.",
       "url": "https://je2950.github.io/French-lessons/",
       "subject": "french",
       "type": "Tutor",
-      "years": "Years 2, 6 and 7",
+      "years": "Years 2–8",
       "tags": [
         "avoir",
         "être",
